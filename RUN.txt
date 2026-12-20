@@ -1,14 +1,13 @@
-Handoff Ledger v1.1.0
+Handoff Ledger 2.0.0
 
-Open Handoff-Ledger.html directly in a modern browser. No setup is required.
-For a stable local origin, you can instead use Node.js 20 or newer.
-Extract this archive, open a terminal in the extracted folder and run
+Open Handoff-Ledger.html in Chrome. No installation or account is needed.
+Select Demo workspace, Try the demo, Extract commitments and Approve selected.
+Open Dependency graph. Select Maya's pricing sheet, then Review evidence.
+Record a synthetic claim and ask a different named reviewer to check it.
 
-  node server.mjs
+The optional local server needs Node 20 or newer. Run node server.mjs in
+the extracted folder. Visit http://127.0.0.1:3000 and use Ctrl+C to stop.
+The server and the standalone file have separate browser storage.
 
-Open http://127.0.0.1:3000 in your browser.
-Press Ctrl+C in the terminal to stop the server.
-Set PORT to use a different port.
-
-The sample workspace is stored in your browser. Changes remain on that device.
-Use Export to download a JSON snapshot.
+Use redacted text only. Stored records are local and unencrypted.
+Reviewer identity is self-reported. No external messages are sent.

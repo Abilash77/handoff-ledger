@@ -1,8 +1,11 @@
-# Codex Evidence Pack · Handoff Ledger
+# Archive · Handoff Ledger v1.1.0
+
+The model settings, agent use and results below apply to v1.1.0 only. See the [current Codex Evidence Pack](../evidence/README.md) for v2.
 
 [Repository](https://github.com/Abilash77/handoff-ledger) · [Runnable release](https://github.com/Abilash77/handoff-ledger/releases/tag/v1.1.0) · [Passed GitHub run](https://github.com/Abilash77/handoff-ledger/actions/runs/50625024856) · [Project instructions](../AGENTS.md)
 
-**The question behind this release**  
+**The question behind this release**
+
 If someone accepts a Friday deadline and another person changes it to Wednesday, what should the ledger show?
 
 The first build kept the original acceptance. The released version shows the new date, asks for confirmation again and records both dates in the history. [Replay output](replay.txt) demonstrates the difference with the same test on two Git snapshots.
