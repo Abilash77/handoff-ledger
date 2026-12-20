@@ -73,6 +73,10 @@ async function journey() {
   const option = [...get('#proof-item').options].find(o=>/pricing sheet/i.test(o.text));
   check(option, 'Missing pricing sheet evidence option');
   set('#proof-item', option.value);
+  get('#report-missing').click();
+  check(/Missing evidence/.test(get('#view').innerText),'Missing evidence should appear as a risk');
+  page('evidence');
+  set('#proof-item', option.value);
   if (!get('#confirmed').checked) get('#confirmed').click();
   check(get('#kind').selectedOptions[0].text === 'Note', 'Expected Note evidence type');
   set('#proof','Synthetic pricing review record 42');

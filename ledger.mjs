@@ -1,6 +1,6 @@
 // @ts-check
 /** @typedef {{quote:string,line:number,name:string,confidence:string,reason:string}} Source */
-/** @typedef {{id:string,title:string,owner:string,due:string,lane:string,notes:string,deliverable:string,deps:string[],unresolved:string,acceptedAt:string,evidence:string,status:'Open'|'In progress'|'Done',decision:'pending'|'approved'|'rejected',reviewer:string,verdictNote:string,updatedAt:string,source:Source|null}} Item */
+/** @typedef {{id:string,title:string,owner:string,due:string,lane:string,notes:string,deliverable:string,deps:string[],unresolved:string,acceptedAt:string,evidence:string,status:'Open'|'In progress'|'Done',decision:'pending'|'approved'|'rejected',reviewer:string,verdictNote:string,updatedAt:string,source:Source|null,missingProof?:boolean}} Item */
 /** @typedef {{at:string,id:string,title:string,action:string,detail:string}} HistoryEntry */
 /** @typedef {{version:2,items:Item[],audit:HistoryEntry[],settings:{monitor:boolean,staleDays:number}}} Workspace */
 
@@ -45,6 +45,7 @@ export function revise(prior,next,confirmed,now) {
   const changed = prior && termsKey(prior)!==termsKey(next);
   const preserve = prior && !changed && confirmed && prior.evidence===next.evidence && prior.status===next.status;
   const item = {...next,updatedAt:now,acceptedAt:confirmed && next.owner.trim() ? (!changed && prior?.acceptedAt || now) : '',
+    missingProof:changed ? false : next.missingProof,
     decision:preserve ? prior.decision : /** @type {const} */('pending'),
     reviewer:preserve ? prior.reviewer : '', verdictNote:preserve ? prior.verdictNote : ''};
   if (changed && prior?.acceptedAt && prior.evidence===next.evidence) {

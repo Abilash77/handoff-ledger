@@ -51,7 +51,7 @@ try {
   await run(390,844);
   await run(1366,900);
   if (process.env.CAPTURE_DEMO === '1') {
-    await run(390,844,'inbox');
+    await run(390,1750,'inbox');
     await run(1366,900,'graph');
   }
 } finally {

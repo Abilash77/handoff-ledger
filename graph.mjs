@@ -2,7 +2,7 @@
  * @typedef {{ id: string, title: string, owner: string, due: string, acceptedAt: string,
  * evidence: string, deliverable: string, updatedAt: string, status: 'Open'|'In progress'|'Done',
  * deps: string[], unresolved: string, decision: 'pending'|'approved'|'rejected',
- * reviewer: string, verdictNote: string }} Commitment
+ * reviewer: string, verdictNote: string, missingProof?:boolean }} Commitment
  * @typedef {{ blocked: boolean, blockers: string[], impact: string[], risks: string[],
  * verified: boolean, cycle: boolean }} Analysis
  */
@@ -41,6 +41,7 @@ function graphKey(value) {
 /** @param {Commitment} item */
 function reviewRisks(item) {
   const risks = [];
+  if(item.missingProof) risks.push('Missing evidence');
   const owner = graphKey(item.owner);
   if (!owner) risks.push('Unassigned');
   if (!Number.isFinite(Date.parse(item.acceptedAt))) risks.push('Awaiting acceptance');

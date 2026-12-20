@@ -210,8 +210,14 @@ function stats(){
 }
 function overview(){
   add(muted('Follow a promise from the conversation to reviewed evidence.'));
-  if(mode==='demo') add(box('hero',box('grow',eyebrow('60-second demo  /  Launch handoff'),title('Can Ravi publish yet?'),el('p','','Find the promise in a team chat. See what blocks launch, then review the proof.')),
-    button('Try the demo →',()=>{go('inbox');$('example').click();},'accent','tour')));
+  const sheet=db.items.find(x=>x.source?.name==='Launch sync · synthetic' && x.source.line===2);
+  const launch=db.items.find(x=>x.source?.name==='Launch sync · synthetic' && x.source.line===3);
+  if(mode==='demo'){
+    const steps=!sheet||!launch?['Can Ravi publish yet?','Find the promise in a team chat. See what blocks launch, then review the proof.','Try the demo →',()=>{go('inbox');$('example').click();}]:
+      analysis(launch).blocked?['Ravi is waiting on a prerequisite.','Inspect the graph. Follow the pricing sheet upstream and check its evidence.','Trace the blocker →',()=>go('graph',launch.id)]:
+      ['Check the next handoff.','Review downstream readiness and find the mobile layout task that still needs an owner.','Review follow-ups →',()=>go('automation')];
+    add(box('hero',box('grow',eyebrow('60-second demo  /  Launch handoff'),title(steps[0]),el('p','',steps[1])),button(steps[2],steps[3],'accent','tour')));
+  }
   else add(button('Import conversation →',()=>go('inbox'),'primary'));
   add(stats());
   const urgent=db.items.filter(x=>analysis(x).risks.length).sort((a,b)=>analysis(b).impact.length-analysis(a).impact.length);
@@ -231,7 +237,7 @@ function overview(){
 }
 function list(risks){
   const q=input('','search','search');q.placeholder='Search owner, title or source';
-  const values=['All','Blocked','Overdue','Unassigned','No due date','Awaiting acceptance','Awaiting review','Verified','Possible duplicate','Stale','Conflicting','Rejected'];
+  const values=['All','Blocked','Overdue','Unassigned','No due date','Awaiting acceptance','Awaiting review','Missing evidence','Verified','Possible duplicate','Stale','Conflicting','Rejected'];
   const choose=select(values.map(v=>[v,v]),filter||'All','filter');
   const table=box('panel');
   function draw(){
@@ -470,7 +476,7 @@ function evidence(){
     const evidence=kind.value==='File'?await fileProof(upload.files[0]):reference(proof.value,kind.value);
     if(!db.items.includes(x) || !choose.isConnected)throw Error('Workspace changed. Reopen the commitment.');
     const next=structuredClone(db);
-    const saved={...x,evidence,status:'Done',acceptedAt:x.acceptedAt||now(),decision:'pending',reviewer:'',verdictNote:'',updatedAt:now()};
+    const saved={...x,evidence,missingProof:false,status:'Done',acceptedAt:x.acceptedAt||now(),decision:'pending',reviewer:'',verdictNote:'',updatedAt:now()};
     validateItem(saved);
     next.items[next.items.findIndex(y=>y.id===x.id)]=saved;
     if(!x.acceptedAt)record(next,saved,'Owner acceptance',saved.owner);
@@ -479,6 +485,20 @@ function evidence(){
   }
   const left=box('panel',title('1 · Submit evidence'),check('Owner accepted these terms',confirmed),field('Evidence type',kind),proofLabel,fileLabel,
     muted('Links are recorded without fetching. File contents stay on your device.'),button('Record claim',claim,'primary','claim'));
+  if(mode==='demo' && x.source?.name==='Launch sync · synthetic' && x.source.line===2){
+    left.append(button('Use sample pricing note',()=>{
+      kind.value='Note';kind.onchange();
+      proof.value='Synthetic launch sheet, revision 3. Basic ₹500 and Plus ₹900. Both match the agreed launch prices.';
+    },'secondary'));
+  }
+  if(x.status!=='Done')left.append(button('Report completion without proof',()=>{
+    const next=structuredClone(db);
+    const item=next.items.find(y=>y.id===x.id);
+    item.missingProof=true;
+    item.updatedAt=now();
+    record(next,item,'Proof requested','Completion was reported without evidence. Work remains incomplete.');
+    save(next);go('risks');notify('Missing evidence flagged. The work is still incomplete.');
+  },'quiet','report-missing'));
   const right=box('panel',title('2 · Review evidence'));
   if(x.status!=='Done')right.append(muted('Record a claim before adding a decision.'));
   else{
@@ -493,6 +513,7 @@ function evidence(){
     }
     right.append(field('Reviewer name',reviewer),field('What did the reviewer check?',reason),
       box('actions',button('Verify evidence',()=>decide('approved'),'primary','verify'),button('Reject',()=>decide('rejected'),'secondary','reject')));
+    if(r.verified)right.append(button('Inspect downstream impact →',()=>go('graph',x.id)));
   }
   add(box('pair',left,right));
 }
@@ -526,7 +547,7 @@ function automation(){
     summary.replaceChildren(title('Daily summary · '+day()),muted('Updated '+scanTime+' · '+open.length+' unresolved · '+count('Overdue')+' overdue · '+open.filter(x=>analysis(x).blocked).length+' blocked · '+count('Awaiting review')+' awaiting proof review'));
     for(const x of open){
       const r=analysis(x);
-      const msg=r.blocked?'Please confirm when '+(x.unresolved||r.blockers.map(id=>byId(id)?.title).join(', '))+' will be ready for “'+x.title+'”.':
+      const msg=x.missingProof?'Please share a completion reference for “'+x.title+'”.':r.blocked?'Please confirm when '+(x.unresolved||r.blockers.map(id=>byId(id)?.title).join(', '))+' will be ready for “'+x.title+'”.':
         x.status==='Done'?(x.decision==='rejected'?'Please revise the evidence for “'+x.title+'”.':'Could a reviewer check the evidence for “'+x.title+'”?'):followUp(x);
       const draft=el('p','draft',msg);
       summary.append(box('row',box('grow',el('strong','',x.title),draft,muted(r.risks.join(' · '))),button('Copy draft',async()=>{
