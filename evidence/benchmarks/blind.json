@@ -1,0 +1,150 @@
+{
+  "rules": {
+    "tp": 25,
+    "fp": 2,
+    "fn": 0,
+    "tn": 13,
+    "precision": 0.9259,
+    "recall": 1,
+    "f1": 0.9615,
+    "falsePositiveRate": 0.1333,
+    "owner": 0.96,
+    "due": 0.96,
+    "failures": [
+      {
+        "line": 15,
+        "expected": {
+          "text": "Jon: I'll believe the rollout is green when I see it.",
+          "positive": false,
+          "owner": "",
+          "due": ""
+        },
+        "actual": {
+          "title": "Believe the rollout is green",
+          "owner": "Jon",
+          "due": "",
+          "deliverable": "rollout is green",
+          "dependency": "I see it",
+          "quote": "Jon: I'll believe the rollout is green when I see it.",
+          "line": 1,
+          "confidence": "Medium",
+          "reason": "No deadline"
+        }
+      },
+      {
+        "line": 17,
+        "expected": {
+          "text": "Lena: Tomorrow I'll verify the Linux upgrade path.",
+          "positive": true,
+          "owner": "Lena",
+          "due": "2026-12-22"
+        },
+        "actual": {
+          "title": "Verify the Linux upgrade path",
+          "owner": "Tomorrow I",
+          "due": "",
+          "deliverable": "Linux upgrade path",
+          "dependency": "",
+          "quote": "Lena: Tomorrow I'll verify the Linux upgrade path.",
+          "line": 1,
+          "confidence": "Medium",
+          "reason": "No deadline"
+        }
+      },
+      {
+        "line": 30,
+        "expected": {
+          "text": "Jon: No need to chase the vendor; their reply just landed.",
+          "positive": false,
+          "owner": "",
+          "due": ""
+        },
+        "actual": {
+          "title": "Chase the vendor; their reply just landed",
+          "owner": "No",
+          "due": "",
+          "deliverable": "vendor; their reply just landed",
+          "dependency": "",
+          "quote": "Jon: No need to chase the vendor; their reply just landed.",
+          "line": 1,
+          "confidence": "Medium",
+          "reason": "No deadline"
+        }
+      }
+    ]
+  },
+  "hybrid": {
+    "tp": 25,
+    "fp": 2,
+    "fn": 0,
+    "tn": 13,
+    "precision": 0.9259,
+    "recall": 1,
+    "f1": 0.9615,
+    "falsePositiveRate": 0.1333,
+    "owner": 0.96,
+    "due": 0.96,
+    "failures": [
+      {
+        "line": 15,
+        "expected": {
+          "text": "Jon: I'll believe the rollout is green when I see it.",
+          "positive": false,
+          "owner": "",
+          "due": ""
+        },
+        "actual": {
+          "title": "Believe the rollout is green",
+          "owner": "Jon",
+          "due": "",
+          "deliverable": "rollout is green",
+          "dependency": "I see it",
+          "quote": "Jon: I'll believe the rollout is green when I see it.",
+          "line": 1,
+          "confidence": "Medium",
+          "reason": "No deadline"
+        }
+      },
+      {
+        "line": 17,
+        "expected": {
+          "text": "Lena: Tomorrow I'll verify the Linux upgrade path.",
+          "positive": true,
+          "owner": "Lena",
+          "due": "2026-12-22"
+        },
+        "actual": {
+          "title": "Verify the Linux upgrade path",
+          "owner": "Tomorrow I",
+          "due": "",
+          "deliverable": "Linux upgrade path",
+          "dependency": "",
+          "quote": "Lena: Tomorrow I'll verify the Linux upgrade path.",
+          "line": 1,
+          "confidence": "Medium",
+          "reason": "No deadline"
+        }
+      },
+      {
+        "line": 30,
+        "expected": {
+          "text": "Jon: No need to chase the vendor; their reply just landed.",
+          "positive": false,
+          "owner": "",
+          "due": ""
+        },
+        "actual": {
+          "title": "Chase the vendor; their reply just landed",
+          "owner": "No",
+          "due": "",
+          "deliverable": "vendor; their reply just landed",
+          "dependency": "",
+          "quote": "Jon: No need to chase the vendor; their reply just landed.",
+          "line": 1,
+          "confidence": "Medium",
+          "reason": "No deadline"
+        }
+      }
+    ]
+  }
+}

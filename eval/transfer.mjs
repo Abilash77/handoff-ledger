@@ -1,4 +1,5 @@
-import {holdout} from './holdout.mjs';
+const blind=process.argv.includes('--blind');
+const {holdout}=await import(blind?'./blind.mjs':'./holdout.mjs');
 import {extract} from '../extract.mjs';
 import {writeFile} from 'node:fs/promises';
 function evaluate(useModel) {
@@ -20,4 +21,4 @@ function evaluate(useModel) {
 }
 const results={rules:evaluate(false),hybrid:evaluate(true)};
 for(const [name,{failures,...scores}] of Object.entries(results))console.log(name,scores);
-if(process.argv.includes('--save'))await writeFile(new URL('../evidence/benchmarks/transfer.json',import.meta.url),JSON.stringify(results,null,2)+'\n');
+if(process.argv.includes('--save'))await writeFile(new URL('../evidence/benchmarks/'+(blind?'blind':'transfer')+'.json',import.meta.url),JSON.stringify(results,null,2)+'\n');
