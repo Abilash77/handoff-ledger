@@ -1,6 +1,6 @@
 # Handoff Ledger · 2.0 work log
 
-Resume here and in [the evidence index](evidence/README.md). Work locally on codex/commitment-intelligence. The existing public release stays on v1.1.0 until new publication approval. Never send a follow-up or submit the form automatically.
+Resume here and in [the evidence index](evidence/README.md). The project owner approved publishing the tested v2 project and release to Abilash77/handoff-ledger. No competition form submission or external messaging is authorized.
 
 ## Recovery · 20 December 2026
 
@@ -8,6 +8,10 @@ Verified the clean nested Git project at eb4c154 and the same remote HEAD. There
 
 Passed 11 original tests and both Chrome checks. The historical replay reproduced stale approval on cff1e95 and passed on 49f18f9. The public release API listed three files. The recovered app tracks manual commitments and stores JSON locally. It lacks extraction, dependencies, independent review states and extraction benchmarks.
 
-## Next checkpoint
+## Release checkpoint · v2.0.0
 
-Check organizer material, compare product directions, design evidence policy and tests. Keep synthetic examples separate from real notes. Human validation and workshop date remain unknown.
+Completed discovery, product plan, architecture, typed domain modules, full browser journey, review, documentation and CI configuration. [Verification](evidence/test-results/README.md) records 35 tests, eight views across two widths and the historical replay. [Blind check](docs/testing/blind.md) records two false suggestions. The [decision ledger](evidence/model-usage/ledger.md) and [rubric](submission/rubric.md) summarize model usage and limitations.
+
+Before resuming publication, compare git rev-parse HEAD, origin/main, the v2.0.0 Git tag and the [release](https://github.com/Abilash77/handoff-ledger/releases/tag/v2.0.0). Check the workflow run and compare the four anonymous downloads with dist/SHA256SUMS.txt. Do not replace a published version. See [deployment notes](docs/architecture/deployment.md).
+
+Remaining user-specific items include the signed-in form, workshop-based deadline, eligibility, official eight-stage wording and real coordinator feedback. Keep the v1 evidence and synthetic labels intact. Next work should prioritize a consented pilot before broader feature expansion.
