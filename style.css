@@ -14,3 +14,20 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);c
 @media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
 .check{flex-direction:row;align-items:center;gap:9px}.check input{width:auto;accent-color:var(--green)}.awaiting-acceptance{background:#f0e4ef;color:#70446d}
 .table-wrap{position:relative}
+#revision,#storage-warning{padding:10px 12px;background:#fff1d5;border-radius:8px;color:#684724;font-size:13px;line-height:1.5}
+#drafts p,.event p,#copy-state{font-size:14px;line-height:1.55;color:var(--muted)}
+#drafts select,#drafts textarea{display:block;width:100%;margin:8px 0 15px;padding:12px;background:#faf9f4;border:1px solid var(--line);border-radius:10px;color:var(--ink);line-height:1.5}
+button:disabled{opacity:.5;cursor:default}
+td,.event{overflow-wrap:anywhere}td:first-child{width:40%}
+@media(max-width:650px){
+ .health-head{align-items:start;flex-wrap:wrap}
+ .table-wrap table,.table-wrap tbody{display:block}
+ .table-wrap thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .table-wrap tr{display:grid;grid-template-columns:1fr auto;gap:9px 6px;border-top:1px solid var(--line);padding:14px 0;align-items:center}
+ .table-wrap td{display:block;width:auto;min-width:0;padding:0;border:0}
+ .table-wrap td:first-child{grid-column:1/-1}
+ .table-wrap td:nth-child(2)::before{content:'Owner · ';color:var(--muted)}
+ .table-wrap td:nth-child(3)::before{content:'Due · ';color:var(--muted)}
+ .table-wrap td:last-child{text-align:right}
+ .edit{padding:8px}
+}

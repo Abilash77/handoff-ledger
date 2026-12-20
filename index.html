@@ -9,7 +9,7 @@
 </head>
 <body>
   <aside class="sidebar">
-    <div class="brand"><span class="mark" aria-hidden="true">↗</span><span>Handoff<br>Ledger</span></div>
+    <div class="brand"><span class="mark" aria-hidden="true">↗</span><span>Handoff <br>Ledger</span></div>
     <div class="side-label">WORKSPACE</div>
     <nav aria-label="Workspace">
       <button class="nav active" data-view="overview"><span>◫</span> Overview</button>
@@ -21,12 +21,13 @@
   <main>
     <header class="top"><div class="crumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><button id="export" class="secondary">↓ Export</button><button id="new" class="primary">＋ New commitment</button></div></header>
     <section class="content">
+      <p id="storage-warning" role="alert" hidden></p>
       <div class="eyebrow"><span class="live-dot"></span> OPERATIONS WORKSPACE</div>
       <h1 id="heading">Handoff overview</h1>
       <p id="subtitle" class="subtitle">A clear view of what was promised, who owns it, and what needs attention.</p>
       <section id="metrics" class="metrics" aria-label="Commitment summary"></section>
       <section id="health" class="health">
-        <div class="health-head"><div><div class="eyebrow muted">WORKSPACE HEALTH</div><h2>Commitment distribution</h2></div><span class="pill">Live view</span></div>
+        <div class="health-head"><div><div class="eyebrow muted">WORKSPACE HEALTH</div><h2>Commitment distribution</h2></div><button class="secondary" id="follow">Draft follow-ups ↗</button></div>
         <div id="bar" class="bar" role="img" aria-label="Commitment distribution"></div>
         <div id="legend" class="legend"></div>
       </section>
@@ -40,13 +41,22 @@
       <footer><span>Handoff Ledger</span><span>Local-first · No account required</span></footer>
     </section>
   </main>
-  <dialog id="editor">
+  <dialog id="drafts" aria-labelledby="draft-heading">
+    <div class="dialog-head"><div><div class="eyebrow muted">MANUAL FOLLOW-UP</div><h2 id="draft-heading">Request a confirmation</h2></div><button id="dismiss" class="secondary" aria-label="Close drafts">×</button></div>
+    <p>Choose an open handoff to preview a message. Notes and evidence stay private. Nothing is sent automatically.</p>
+    <label for="target">Commitment</label>
+    <select id="target"></select>
+    <textarea id="draft" aria-label="Follow-up message" rows="5" readonly></textarea>
+    <div class="dialog-actions"><span id="copy-state" role="status"></span><button class="primary" id="copy">Copy message</button></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="dialog-title">
     <form id="form">
       <div class="dialog-head"><div><div class="eyebrow muted">COMMITMENT</div><h2 id="dialog-title">New commitment</h2></div><button type="button" id="close" class="secondary" aria-label="Close">×</button></div>
       <label>Title <input name="title" required maxlength="120" placeholder="What was promised?"></label>
       <label>Handoff <input name="lane" placeholder="e.g. Sales → Finance"></label>
       <div class="form-grid"><label>Owner <input name="owner" placeholder="Name"></label><label>Due date <input name="due" type="date"></label></div>
       <label class="check"><input name="accepted" type="checkbox"> Owner has accepted this handoff</label>
+      <div id="revision" role="status" hidden></div>
       <label>Status <select name="status"><option>Open</option><option>In progress</option><option>Done</option></select></label>
       <label>Evidence <input name="evidence" placeholder="Link or reference proving completion"></label>
       <label>Notes <textarea name="notes" rows="2" placeholder="Additional context"></textarea></label>

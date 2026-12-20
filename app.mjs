@@ -1,18 +1,26 @@
-import {seed, risk, summarize, validate, isLedger, day} from './core.mjs';
+import {seed, risk, summarize, validate, isLedger, day, terms, changes, acceptanceTime, followUp} from './core.mjs';
 const $ = id => document.getElementById(id);
 const key = 'handoff-ledger-workspace-v1';
-let storageOK = true;
+let storageOK = true, protectedStorage = false;
 let data;
 try {
-  const saved = JSON.parse(localStorage.getItem(key) || 'null');
-  data = isLedger(saved) ? saved : seed();
-} catch { data = seed(); storageOK = false; }
+  const raw = localStorage.getItem(key);
+  data = raw === null ? seed() : JSON.parse(raw);
+  if (!isLedger(data)) throw new Error('Unrecognized workspace');
+} catch { data = seed(); protectedStorage = true; }
 let view = 'overview', editing = null;
 const colors = {'Overdue':'#c46339','Unassigned':'#d8a548','No due date':'#e4c987','Awaiting acceptance':'#a4789e','On track':'#4e8265','Complete':'#a8b8ae'};
 const labels = Object.keys(colors);
 function persist() {
-  try { localStorage.setItem(key, JSON.stringify(data)); storageOK = true; }
+  try {
+    if (protectedStorage) throw new Error('Preserve unreadable storage');
+    localStorage.setItem(key, JSON.stringify(data)); storageOK = true;
+  }
   catch { storageOK = false; }
+  $('storage-warning').hidden = storageOK;
+  $('storage-warning').textContent = protectedStorage
+    ? 'Saved data could not be read. This temporary demo leaves existing data untouched. Export any new work before closing.'
+    : 'Changes could not be saved in this browser. Export before closing.';
   document.querySelector('.side-bottom small').textContent = storageOK ? 'Stored in this browser' : 'Storage unavailable · export to save';
 }
 function el(tag, text, cls) {
@@ -31,7 +39,7 @@ function changeView(next) {
   const names = {overview:'Overview',commitments:'Commitments',activity:'Activity log'};
   $('heading').textContent = titles[view];
   $('crumb').textContent = names[view];
-  $('subtitle').textContent = {overview:'A clear view of what was promised, who owns it, and what needs attention.',commitments:'Review and update every promise in your workspace.',activity:'A chronological record of changes made in this browser.'}[view];
+  $('subtitle').textContent = {overview:'See who accepted the work, what changed and who needs a follow-up.',commitments:'Review and update every promise in your workspace.',activity:'Latest changes first. Confirmations are recorded manually.'}[view];
   $('metrics').hidden = view !== 'overview';
   $('health').hidden = view !== 'overview';
   $('ledger').hidden = view === 'activity';
@@ -44,6 +52,7 @@ function filterTo(label) {
   changeView('commitments');
 }
 function render() {
+  $('follow').disabled = !data.items.some(x=>x.status!=='Done');
   const counts = summarize(data.items);
   $('metrics').replaceChildren();
   for (const [label,value,hint,filter] of [
@@ -74,9 +83,10 @@ function render() {
   $('rows').replaceChildren(); $('empty').hidden = matching.length !== 0;
   for (const x of matching) {
     const tr = el('tr'), title = el('td');
-    title.append(el('strong',x.title),el('small',x.lane || 'No handoff specified'));
+    title.append(el('strong',x.title),el('small',(x.lane || 'No handoff specified')+' · '+x.status));
     const health = el('td'), r = risk(x);
     health.append(el('span',r,'badge '+r.toLowerCase().replaceAll(' ','-')));
+    if (x.owner && !x.acceptedAt && r!=='Awaiting acceptance') health.append(el('small','Acceptance pending'));
     const action = el('td'), b = el('button','Edit','edit');
     b.setAttribute('aria-label','Edit '+x.title); b.addEventListener('click',()=>openEditor(x.id)); action.append(b);
     tr.append(title,el('td',x.owner || '—'),el('td',x.due || '—'),health,action);
@@ -87,6 +97,7 @@ function render() {
   for (const event of [...data.audit].reverse()) {
     const row = el('div',undefined,'event');
     row.append(el('strong',event.action+' · '+event.title),el('small',new Date(event.at).toLocaleString()));
+    if (event.detail) row.append(el('p',event.detail));
     $('events').append(row);
   }
 }
@@ -96,6 +107,7 @@ function openEditor(id = null) {
   const item = data.items.find(x=>x.id===id);
   if (item) for (const field of ['title','lane','owner','due','status','evidence','notes']) f.elements[field].value = item[field];
   f.elements.accepted.checked = !!item?.acceptedAt;
+  $('revision').hidden = true;
   $('dialog-title').textContent = item ? 'Edit commitment' : 'New commitment';
   $('error').textContent = '';
   $('editor').showModal();
@@ -105,7 +117,9 @@ $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const values = Object.fromEntries([...new FormData(e.currentTarget)].map(([k,v])=>[k,String(v).trim()]));
   const prior = data.items.find(x=>x.id===editing);
-  values.acceptedAt = e.currentTarget.elements.accepted.checked ? ((prior?.owner === values.owner && prior.acceptedAt) || new Date().toISOString()) : '';
+  const at = new Date().toISOString();
+  const detail = changes(prior,values);
+  values.acceptedAt = acceptanceTime(prior,values,e.currentTarget.elements.accepted.checked,at);
   delete values.accepted;
   const errors = validate(values);
   if (errors.length) { $('error').textContent = errors.join(' '); return; }
@@ -116,12 +130,46 @@ $('form').addEventListener('submit',e=>{
   } else {
     data.items.unshift({...values,id:globalThis.crypto.randomUUID()});
   }
-  data.audit.push({at:new Date().toISOString(),action:editing?'Updated':'Created',title:values.title});
+  if (prior?.acceptedAt && (!values.acceptedAt || detail.length)) detail.push('Previous acceptance cleared');
+  if (values.acceptedAt && values.acceptedAt!==prior?.acceptedAt) detail.push('Acceptance recorded for '+values.owner);
+  if (prior?.status!==values.status) detail.push('Status set to '+values.status);
+  data.audit.push({at,id:editing || data.items[0].id,action:editing?'Updated':'Created',title:values.title,detail:detail.join(' · ')});
   persist(); $('editor').close(); render();
 });
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>changeView(b.dataset.view)));
 $('new').addEventListener('click',()=>openEditor());
-$('form').elements.owner.addEventListener('input',()=>{$('form').elements.accepted.checked = false;});
+for (const field of terms) $('form').elements[field].addEventListener('input',()=>{
+  const f = $('form').elements;
+  const prior = data.items.find(x=>x.id===editing);
+  const hadConfirmation = f.accepted.checked || prior?.acceptedAt;
+  f.accepted.checked = false;
+  if (!hadConfirmation) return;
+  if (f.status.value === 'Done') f.status.value = 'Open';
+  f.evidence.value = '';
+  $('revision').hidden = false;
+  $('revision').textContent = 'Terms changed. Confirm the new agreement before recording acceptance again. Old evidence has been cleared from this draft.';
+});
+function preview() {
+  $('draft').value = followUp(data.items.find(x=>x.id===$('target').value));
+  $('copy-state').textContent = '';
+}
+$('follow').addEventListener('click',()=>{
+  const open = data.items.filter(x=>x.status!=='Done').sort((a,b)=>Number(!!a.acceptedAt)-Number(!!b.acceptedAt));
+  $('target').replaceChildren(...open.map(x=>new Option(x.title+' · '+risk(x),x.id)));
+  preview();
+  $('drafts').showModal();
+});
+$('target').addEventListener('change',preview);
+$('dismiss').addEventListener('click',()=>$('drafts').close());
+$('copy').addEventListener('click',async()=>{
+  try {
+    await navigator.clipboard.writeText($('draft').value);
+    $('copy-state').textContent = 'Copied';
+  } catch {
+    $('draft').select();
+    $('copy-state').textContent = 'Use your device’s Copy command';
+  }
+});
 for (const id of ['close','cancel']) $(id).addEventListener('click',()=>$('editor').close());
 $('search').addEventListener('input',render);
 $('filter').addEventListener('change',render);

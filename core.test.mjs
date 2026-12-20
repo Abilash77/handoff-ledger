@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {day, shiftDay, risk, summarize, validate, seed, isLedger} from './core.mjs';
+import {day, shiftDay, risk, summarize, validate, seed, isLedger, changes, acceptanceTime, followUp} from './core.mjs';
 const today = '2026-12-20';
 const base = {title:'Review',lane:'A → B',owner:'Sam',due:today,status:'Open',evidence:'',notes:'',acceptedAt:'2026-12-20T10:00:00Z'};
 test('date shifts handle month and year boundaries',()=>{
@@ -39,7 +39,28 @@ test('demo is valid and summary accounts for every item',()=>{
 });
 test('invalid persisted data and duplicate IDs are rejected',()=>{
   const data = seed();
+  assert.equal(isLedger({...data,items:[null]}),false);
   assert.equal(isLedger(null),false);
   assert.equal(isLedger({...data,items:[data.items[0],data.items[0]]}),false);
   assert.equal(isLedger({...data,items:[{...data.items[0],status:'bad'}]}),false);
+});
+test('each material change requires new acceptance and timestamps it separately',()=>{
+  const now = '2026-12-22T11:00:00Z';
+  for (const patch of [{title:'More work'},{owner:'Kai'},{lane:'A → C'},{due:'2026-12-25'}]) {
+    const revised = {...base,...patch};
+    assert.equal(changes(base,revised).length,1);
+    assert.equal(acceptanceTime(base,revised,false,now),'');
+    assert.equal(acceptanceTime(base,revised,true,now),now);
+  }
+});
+test('notes and progress preserve an existing confirmation',()=>{
+  assert.equal(acceptanceTime(base,{...base,notes:'new',status:'In progress'},true,'later'),base.acceptedAt);
+});
+test('follow-up uses current terms and excludes internal notes and proof',()=>{
+  const revised = {...base,acceptedAt:'',notes:'private',evidence:'internal'};
+  const message = followUp(revised);
+  assert.match(message,/Sam, can you confirm ownership.*2026-12-20/);
+  assert.doesNotMatch(message,/private|internal/);
+  assert.match(followUp({...base,owner:'',acceptedAt:''}),/Who can take/);
+  assert.match(followUp({...base,due:''}),/suggest a delivery date/);
 });

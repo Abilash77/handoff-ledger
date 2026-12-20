@@ -39,11 +39,31 @@ export function seed(now = new Date()) {
     ['Approve support macros','Product → Support','Nina',5,'Open',''],
     ['Publish API handover notes','Engineering → Support','Dev',-3,'Done','Handover notes reviewed in team workspace']
   ];
-  return {version:1, items:rows.map((r,i)=>({id:'demo-'+i,title:r[0],lane:r[1],owner:r[2],due:shiftDay(r[3],now),status:r[4],evidence:r[5],notes:'',acceptedAt:[0,2,4,5].includes(i)?new Date(now).toISOString():''})), audit:[]};
+  return {version:1, items:rows.map((r,i)=>({id:'demo-'+i,title:r[0],lane:r[1],owner:r[2],due:shiftDay(r[3],now),status:r[4],evidence:r[5],notes:'',acceptedAt:[0,2,5].includes(i)?new Date(now).toISOString():''})), audit:[]};
 }
 export function isLedger(data) {
   return !!data && data.version === 1 && Array.isArray(data.items) && Array.isArray(data.audit)
+    && data.items.every(x=>x && typeof x.id === 'string' && x.id.trim() && ['title','lane','owner','due','status','evidence','notes','acceptedAt'].every(k=>typeof x[k] === 'string') && (!x.acceptedAt || Number.isFinite(Date.parse(x.acceptedAt))) && validate(x).length === 0)
     && new Set(data.items.map(x=>x.id)).size === data.items.length
-    && data.items.every(x=>x && typeof x.id === 'string' && ['title','lane','owner','due','status','evidence','notes','acceptedAt'].every(k=>typeof x[k] === 'string') && validate(x).length === 0)
     && data.audit.every(x=>x && typeof x.at === 'string' && typeof x.action === 'string' && typeof x.title === 'string');
+}
+
+export const terms = ['title','lane','owner','due'];
+export function changes(before, after) {
+  if (!before) return [];
+  const names = {title:'Work',lane:'Handoff',owner:'Owner',due:'Due date'};
+  return terms.filter(k=>before[k] !== after[k]).map(k=>
+    names[k]+' changed from '+(before[k] || 'unset')+' to '+(after[k] || 'unset'));
+}
+export function acceptanceTime(before, after, confirmed, now) {
+  if (!confirmed) return '';
+  return before?.acceptedAt && !changes(before,after).length ? before.acceptedAt : now;
+}
+export function followUp(item) {
+  const subject = item.title + (item.lane ? ' (' + item.lane + ')' : '');
+  const when = item.due ? ' by '+item.due : '';
+  if (item.status === 'Done') return subject+' is complete. Recorded owner: '+item.owner+'.';
+  if (!item.owner) return 'Who can take ownership of “'+subject+'”'+when+'? Please confirm a name and delivery date.';
+  const question = item.acceptedAt ? 'could you share progress and any blockers for' : 'can you confirm ownership of';
+  return 'Hi '+item.owner+', '+question+' “'+subject+'”'+when+'?'+(!item.due?' Please suggest a delivery date.':'');
 }
