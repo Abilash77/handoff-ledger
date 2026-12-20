@@ -39,6 +39,17 @@ try {
           form.elements.accepted.checked = true;
           form.requestSubmit();
           check(!get('editor').open,'save closes editor');
+          get('filter').value = 'All';
+          get('filter').dispatchEvent(new frame.contentWindow.Event('change'));
+          const edit = [...d.querySelectorAll('.edit')].find(b=>b.getAttribute('aria-label')==='Edit Verify browser workflow');
+          check(!!edit,'created commitment appears');
+          edit.click();
+          form.elements.status.value = 'Done';
+          form.requestSubmit();
+          check(get('editor').open && get('error').textContent.includes('evidence'),'completion requires evidence');
+          form.elements.evidence.value = 'Review reference 42';
+          form.requestSubmit();
+          check(!get('editor').open,'completion with evidence saves');
           d.querySelector('[data-view="activity"]').click();
           check(get('events').textContent.includes('Created · Verify browser workflow'),'activity recorded: '+get('events').textContent);
           frame.style.width = '1100px';
