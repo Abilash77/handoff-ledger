@@ -1,0 +1,420 @@
+{
+  "rules": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 17,
+    "tn": 11,
+    "precision": 0.875,
+    "recall": 0.2917,
+    "f1": 0.4375,
+    "falsePositiveRate": 0.0833,
+    "owner": 0.2917,
+    "due": 0.2917,
+    "failures": [
+      {
+        "line": 4,
+        "expected": {
+          "text": "Dinesh, please replace the old mockups in the brief by Wednesday.",
+          "positive": true,
+          "owner": "Dinesh",
+          "due": "2026-12-23"
+        },
+        "actual": null
+      },
+      {
+        "line": 6,
+        "expected": {
+          "text": "Leah: I might be able to draft the volunteer signup form by Thursday.",
+          "positive": true,
+          "owner": "Leah",
+          "due": "2026-12-24"
+        },
+        "actual": null
+      },
+      {
+        "line": 7,
+        "expected": {
+          "text": "Archive the duplicate ticket.",
+          "positive": true,
+          "owner": "",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 9,
+        "expected": {
+          "text": "Owen agreed to upload the interview notes by December 29.",
+          "positive": true,
+          "owner": "Owen",
+          "due": "2026-12-29"
+        },
+        "actual": null
+      },
+      {
+        "line": 10,
+        "expected": {
+          "text": "I need someone to book a captioner for the January demo.",
+          "positive": true,
+          "owner": "",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 15,
+        "expected": {
+          "text": "Mina's revised deadline for sharing the accessibility checklist is January 5, 2027, moved from December 30.",
+          "positive": true,
+          "owner": "Mina",
+          "due": "2027-01-05"
+        },
+        "actual": null
+      },
+      {
+        "line": 16,
+        "expected": {
+          "text": "Jules, could you pull the September returns report when you get a chance?",
+          "positive": true,
+          "owner": "Jules",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 18,
+        "expected": {
+          "text": "Bea: Put me down for labeling the storage bins.",
+          "positive": true,
+          "owner": "Bea",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 19,
+        "expected": {
+          "text": "Need a revised map of the accessible entrances by Dec 28.",
+          "positive": true,
+          "owner": "",
+          "due": "2026-12-28"
+        },
+        "actual": null
+      },
+      {
+        "line": 21,
+        "expected": {
+          "text": "Sofia has taken responsibility for reconciling the badge counts by Friday.",
+          "positive": true,
+          "owner": "Sofia",
+          "due": "2026-12-25"
+        },
+        "actual": null
+      },
+      {
+        "line": 22,
+        "expected": {
+          "text": "Can we get the final names into the seating chart by Thursday?",
+          "positive": true,
+          "owner": "",
+          "due": "2026-12-24"
+        },
+        "actual": null
+      },
+      {
+        "line": 24,
+        "expected": {
+          "text": "Evan: If the vendor replies, I can send an updated delivery schedule tomorrow.",
+          "positive": true,
+          "owner": "Evan",
+          "due": "2026-12-22"
+        },
+        "actual": null
+      },
+      {
+        "line": 25,
+        "expected": {
+          "text": "Farah, please confirm the projector booking with the library by January 4, 2027.",
+          "positive": true,
+          "owner": "Farah",
+          "due": "2027-01-04"
+        },
+        "actual": null
+      },
+      {
+        "line": 27,
+        "expected": {
+          "text": "Proofread the invite.",
+          "positive": true,
+          "owner": "",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 28,
+        "expected": {
+          "text": "Inez: Tuesday is too soon. I'll have the packing list ready on Thursday.",
+          "positive": true,
+          "owner": "Inez",
+          "due": "2026-12-24"
+        },
+        "actual": null
+      },
+      {
+        "line": 29,
+        "expected": {
+          "text": "Kai: I may have left my notebook at yesterday's rehearsal.",
+          "positive": false,
+          "owner": "",
+          "due": ""
+        },
+        "actual": {
+          "title": "Have left my notebook at yesterday's rehearsal",
+          "owner": "Kai",
+          "due": "",
+          "deliverable": "left my notebook at yesterday's rehearsal",
+          "dependency": "",
+          "quote": "Kai: I may have left my notebook at yesterday's rehearsal.",
+          "line": 1,
+          "confidence": "Low",
+          "reason": "Tentative wording · No deadline"
+        }
+      },
+      {
+        "line": 30,
+        "expected": {
+          "text": "Could Priya take a pass through the onboarding FAQ and flag stale answers by Wednesday?",
+          "positive": true,
+          "owner": "Priya",
+          "due": "2026-12-23"
+        },
+        "actual": null
+      },
+      {
+        "line": 36,
+        "expected": {
+          "text": "Sam to merge the three equipment lists before the team reconvenes.",
+          "positive": true,
+          "owner": "Sam",
+          "due": ""
+        },
+        "actual": null
+      }
+    ]
+  },
+  "hybrid": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 18,
+    "tn": 12,
+    "precision": 1,
+    "recall": 0.25,
+    "f1": 0.4,
+    "falsePositiveRate": 0,
+    "owner": 0.2083,
+    "due": 0.25,
+    "failures": [
+      {
+        "line": 4,
+        "expected": {
+          "text": "Dinesh, please replace the old mockups in the brief by Wednesday.",
+          "positive": true,
+          "owner": "Dinesh",
+          "due": "2026-12-23"
+        },
+        "actual": null
+      },
+      {
+        "line": 6,
+        "expected": {
+          "text": "Leah: I might be able to draft the volunteer signup form by Thursday.",
+          "positive": true,
+          "owner": "Leah",
+          "due": "2026-12-24"
+        },
+        "actual": null
+      },
+      {
+        "line": 7,
+        "expected": {
+          "text": "Archive the duplicate ticket.",
+          "positive": true,
+          "owner": "",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 9,
+        "expected": {
+          "text": "Owen agreed to upload the interview notes by December 29.",
+          "positive": true,
+          "owner": "Owen",
+          "due": "2026-12-29"
+        },
+        "actual": null
+      },
+      {
+        "line": 10,
+        "expected": {
+          "text": "I need someone to book a captioner for the January demo.",
+          "positive": true,
+          "owner": "",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 15,
+        "expected": {
+          "text": "Mina's revised deadline for sharing the accessibility checklist is January 5, 2027, moved from December 30.",
+          "positive": true,
+          "owner": "Mina",
+          "due": "2027-01-05"
+        },
+        "actual": null
+      },
+      {
+        "line": 16,
+        "expected": {
+          "text": "Jules, could you pull the September returns report when you get a chance?",
+          "positive": true,
+          "owner": "Jules",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 18,
+        "expected": {
+          "text": "Bea: Put me down for labeling the storage bins.",
+          "positive": true,
+          "owner": "Bea",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 19,
+        "expected": {
+          "text": "Need a revised map of the accessible entrances by Dec 28.",
+          "positive": true,
+          "owner": "",
+          "due": "2026-12-28"
+        },
+        "actual": null
+      },
+      {
+        "line": 21,
+        "expected": {
+          "text": "Sofia has taken responsibility for reconciling the badge counts by Friday.",
+          "positive": true,
+          "owner": "Sofia",
+          "due": "2026-12-25"
+        },
+        "actual": null
+      },
+      {
+        "line": 22,
+        "expected": {
+          "text": "Can we get the final names into the seating chart by Thursday?",
+          "positive": true,
+          "owner": "",
+          "due": "2026-12-24"
+        },
+        "actual": null
+      },
+      {
+        "line": 24,
+        "expected": {
+          "text": "Evan: If the vendor replies, I can send an updated delivery schedule tomorrow.",
+          "positive": true,
+          "owner": "Evan",
+          "due": "2026-12-22"
+        },
+        "actual": null
+      },
+      {
+        "line": 25,
+        "expected": {
+          "text": "Farah, please confirm the projector booking with the library by January 4, 2027.",
+          "positive": true,
+          "owner": "Farah",
+          "due": "2027-01-04"
+        },
+        "actual": null
+      },
+      {
+        "line": 27,
+        "expected": {
+          "text": "Proofread the invite.",
+          "positive": true,
+          "owner": "",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 28,
+        "expected": {
+          "text": "Inez: Tuesday is too soon. I'll have the packing list ready on Thursday.",
+          "positive": true,
+          "owner": "Inez",
+          "due": "2026-12-24"
+        },
+        "actual": null
+      },
+      {
+        "line": 30,
+        "expected": {
+          "text": "Could Priya take a pass through the onboarding FAQ and flag stale answers by Wednesday?",
+          "positive": true,
+          "owner": "Priya",
+          "due": "2026-12-23"
+        },
+        "actual": null
+      },
+      {
+        "line": 32,
+        "expected": {
+          "text": "Cedric: I'll own the handover memo for the new coordinator.",
+          "positive": true,
+          "owner": "Cedric",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 33,
+        "expected": {
+          "text": "Let's make sure the emergency contact sheet is printed by Wednesday morning.",
+          "positive": true,
+          "owner": "",
+          "due": "2026-12-23"
+        },
+        "actual": null
+      },
+      {
+        "line": 36,
+        "expected": {
+          "text": "Sam to merge the three equipment lists before the team reconvenes.",
+          "positive": true,
+          "owner": "Sam",
+          "due": ""
+        },
+        "actual": {
+          "title": "Sam to merge the three equipment lists before the team reconvenes",
+          "owner": "",
+          "due": "",
+          "deliverable": "to merge the three equipment lists before the team reconvenes",
+          "dependency": "",
+          "quote": "Sam to merge the three equipment lists before the team reconvenes.",
+          "line": 1,
+          "confidence": "Low",
+          "reason": "Possible task from local classifier · Confirm owner · No deadline"
+        }
+      }
+    ]
+  }
+}
