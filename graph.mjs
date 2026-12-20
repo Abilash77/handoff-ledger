@@ -28,20 +28,24 @@ function ancestors(index, deps) {
  * @param {string[]} deps
  */
 export function wouldCycle(items, id, deps) {
-  const index = new Map(items.map(item => [item.id, item]));
+  const index = new Map(items.map((item) => [item.id, item]));
   return ancestors(index, deps).has(id);
 }
 
 /** @param {string} value */
 function graphKey(value) {
-  return (value ?? '').normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu, '')
-    .trim().replace(/\s+/g, ' ').toLowerCase();
+  return (value ?? '')
+    .normalize('NFKC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
 }
 
 /** @param {Commitment} item */
 function reviewRisks(item) {
   const risks = [];
-  if(item.missingProof) risks.push('Missing evidence');
+  if (item.missingProof) risks.push('Missing evidence');
   const owner = graphKey(item.owner);
   if (!owner) risks.push('Unassigned');
   if (!Number.isFinite(Date.parse(item.acceptedAt))) risks.push('Awaiting acceptance');
@@ -66,18 +70,22 @@ function reviewRisks(item) {
  * @param {Map<string, Analysis>} results
  */
 function flagSimilarWork(items, results) {
-  const terms = items.map(item => ({
-    id: item.id, title: graphKey(item.title), output: graphKey(item.deliverable),
-    owner: graphKey(item.owner), due: item.due
+  const terms = items.map((item) => ({
+    id: item.id,
+    title: graphKey(item.title),
+    output: graphKey(item.deliverable),
+    owner: graphKey(item.owner),
+    due: item.due,
   }));
   for (const a of terms) {
-    const peers = terms.filter(b => a.id !== b.id &&
-      ((a.title && a.title === b.title) || (a.output && a.output === b.output)));
+    const peers = terms.filter(
+      (b) => a.id !== b.id && ((a.title && a.title === b.title) || (a.output && a.output === b.output))
+    );
     if (!peers.length) continue;
     const risks = results.get(a.id)?.risks;
     risks?.push('Possible duplicate');
     for (const field of /** @type {const} */ (['owner', 'due', 'output'])) {
-      if (a[field] && peers.some(b => b[field] && a[field] !== b[field])) {
+      if (a[field] && peers.some((b) => b[field] && a[field] !== b[field])) {
         const label = { owner: 'owner', due: 'deadline', output: 'deliverable' }[field];
         risks?.push('Conflicting ' + label);
       }
@@ -93,7 +101,7 @@ function flagSimilarWork(items, results) {
  * @returns {Map<string, Analysis>}
  */
 export function analyze(items, today, staleDays = 7) {
-  const index = new Map(items.map(item => [item.id, item]));
+  const index = new Map(items.map((item) => [item.id, item]));
   if (index.size !== items.length) throw new Error('Duplicate commitment ID');
   /** @type {Map<string, Analysis>} */
   const results = new Map();
@@ -115,7 +123,7 @@ export function analyze(items, today, staleDays = 7) {
   // Checking local eligibility across it avoids any dependence on input order.
   for (const [id, result] of results) {
     const parents = upstream.get(id) ?? [];
-    result.verified = eligible.has(id) && parents.every(parent => eligible.has(parent));
+    result.verified = eligible.has(id) && parents.every((parent) => eligible.has(parent));
     for (const parent of parents) results.get(parent)?.impact.push(id);
   }
 
@@ -127,14 +135,14 @@ export function analyze(items, today, staleDays = 7) {
     if (result.verified) continue;
     const { risks } = result;
     const parents = upstream.get(id) ?? [];
-    result.blockers = parents.filter(parent => !results.get(parent)?.verified);
+    result.blockers = parents.filter((parent) => !results.get(parent)?.verified);
     result.blocked = result.cycle || !!graphKey(item.unresolved) || result.blockers.length > 0;
     if (result.blockers.length) risks.push('Blocked by prerequisites');
-    if (result.blockers.some(parent => !index.has(parent))) risks.push('Missing dependency');
+    if (result.blockers.some((parent) => !index.has(parent))) risks.push('Missing dependency');
     if (!item.due) risks.push('No due date');
     else {
       if (item.due < today) risks.push('Overdue');
-      if (result.blockers.some(parent => (index.get(parent)?.due ?? '') > item.due)) {
+      if (result.blockers.some((parent) => (index.get(parent)?.due ?? '') > item.due)) {
         risks.push('Prerequisite due later');
       }
     }

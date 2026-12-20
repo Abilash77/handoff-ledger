@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
+    "format": "prettier --write app.mjs ledger.mjs graph.mjs extract.mjs style.css build.mjs server.mjs scripts/flow.js scripts/journey.mjs",
+    "lint": "prettier --check app.mjs ledger.mjs graph.mjs extract.mjs style.css build.mjs server.mjs scripts/flow.js scripts/journey.mjs",
     "test": "node --test",
     "check": "tsc --noEmit && node --check app.mjs && node --check server.mjs",
-    "evaluate": "node eval/run.mjs && node eval/transfer.mjs",
+    "evaluate": "node eval/run.mjs && node eval/transfer.mjs && node eval/transfer.mjs --blind",
     "browser": "node scripts/browser-check.mjs && node scripts/journey.mjs && node scripts/replay.mjs",
     "build": "node build.mjs"
   },
@@ -16,6 +18,7 @@
   },
   "devDependencies": {
     "axe-core": "4.11.1",
+    "prettier": "3.6.2",
     "typescript": "5.9.3"
   }
 }
