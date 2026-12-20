@@ -1,181 +1,520 @@
-import {seed, risk, summarize, validate, isLedger, day, terms, changes, acceptanceTime, followUp} from './core.mjs';
-const $ = id => document.getElementById(id);
-const key = 'handoff-ledger-workspace-v1';
-let storageOK = true, protectedStorage = false;
-let data;
-try {
-  const raw = localStorage.getItem(key);
-  data = raw === null ? seed() : JSON.parse(raw);
-  if (!isLedger(data)) throw new Error('Unrecognized workspace');
-} catch { data = seed(); protectedStorage = true; }
-let view = 'overview', editing = null;
-const colors = {'Overdue':'#c46339','Unassigned':'#d8a548','No due date':'#e4c987','Awaiting acceptance':'#a4789e','On track':'#4e8265','Complete':'#a8b8ae'};
-const labels = Object.keys(colors);
-function persist() {
-  try {
-    if (protectedStorage) throw new Error('Preserve unreadable storage');
-    localStorage.setItem(key, JSON.stringify(data)); storageOK = true;
-  }
-  catch { storageOK = false; }
-  $('storage-warning').hidden = storageOK;
-  $('storage-warning').textContent = protectedStorage
-    ? 'Saved data could not be read. This temporary demo leaves existing data untouched. Export any new work before closing.'
-    : 'Changes could not be saved in this browser. Export before closing.';
-  document.querySelector('.side-bottom small').textContent = storageOK ? 'Stored in this browser' : 'Storage unavailable · export to save';
+import {day,seed,followUp,isLedger,changes} from './core.mjs';
+import {analyze,wouldCycle} from './graph.mjs';
+import {empty,blank,assertWorkspace,record,migrate,revise,judge,reference,fileProof,termsKey,validateItem} from './ledger.mjs';
+import {extract} from './extract.mjs';
+
+const $=id=>document.getElementById(id);
+const uid=()=>crypto.randomUUID();
+const now=()=>new Date().toISOString();
+const noun=(n,word)=>n+' '+word+(n===1?'':'s');
+function el(tag,cls,...children){
+  const node=document.createElement(tag);
+  if(cls) node.className=cls;
+  node.append(...children.filter(v=>v!==null && v!==undefined));
+  return node;
 }
-function el(tag, text, cls) {
-  const e = document.createElement(tag);
-  if (text !== undefined) e.textContent = text;
-  if (cls) e.className = cls;
-  return e;
+const box=(cls,...children)=>el('div',cls,...children);
+const muted=text=>el('p','muted',text);
+const eyebrow=text=>el('div','eyebrow',text);
+const badge=(label,cls='')=>el('span','badge '+cls,label);
+const title=text=>el('h2','',text);
+function button(label,fn,cls='secondary',id=''){
+  const b=el('button',cls,label);
+  b.type='button';
+  if(id) b.id=id;
+  b.onclick=async()=>{
+    try{await fn();}catch(error){notify(error.message,true);}
+  };
+  return b;
 }
-function changeView(next) {
-  view = next;
-  document.querySelectorAll('.nav').forEach(b=>{
-    b.classList.toggle('active',b.dataset.view===view);
-    if (b.dataset.view===view) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
-  });
-  const titles = {overview:'Handoff overview',commitments:'Commitments',activity:'Activity log'};
-  const names = {overview:'Overview',commitments:'Commitments',activity:'Activity log'};
-  $('heading').textContent = titles[view];
-  $('crumb').textContent = names[view];
-  $('subtitle').textContent = {overview:'See who accepted the work, what changed and who needs a follow-up.',commitments:'Review and update every promise in your workspace.',activity:'Latest changes first. Confirmations are recorded manually.'}[view];
-  $('metrics').hidden = view !== 'overview';
-  $('health').hidden = view !== 'overview';
-  $('ledger').hidden = view === 'activity';
-  $('activity').hidden = view !== 'activity';
-  render();
+function input(value='',type='text',id=''){
+  const x=document.createElement(type==='area'?'textarea':'input');
+  if(type!=='area') x.type=type;
+  if(type==='checkbox') x.checked=!!value;
+  else x.value=value;
+  if(id) x.id=id;
+  x.maxLength=2000;
+  return x;
 }
-function filterTo(label) {
-  $('search').value = '';
-  $('filter').value = label;
-  changeView('commitments');
+function select(entries,current,id=''){
+  const node=el('select');
+  if(id) node.id=id;
+  for(const [value,label] of entries) node.add(new Option(label,value));
+  if(current!==undefined) node.value=current;
+  return node;
 }
-function render() {
-  $('follow').disabled = !data.items.some(x=>x.status!=='Done');
-  const counts = summarize(data.items);
-  $('metrics').replaceChildren();
-  for (const [label,value,hint,filter] of [
-    ['Total commitments',counts.Total,'Across all handoffs','All'],
-    ['Overdue',counts.Overdue,'Past the due date','Overdue'],
-    ['Unassigned',counts.Unassigned,'Needs an owner','Unassigned'],
-    ['Completed',counts.Complete,'Evidence recorded','Complete']
-  ]) {
-    const b = el('button',undefined,'metric'+(label==='Overdue'?' alert':''));
-    b.append(el('div',label,'label'),el('div',String(value),'value'),el('div',hint,'hint'));
-    b.addEventListener('click',()=>filterTo(filter)); $('metrics').append(b);
-  }
-  $('bar').replaceChildren(); $('legend').replaceChildren();
-  $('bar').setAttribute('aria-label',labels.map(k=>k+' '+counts[k]).join(', '));
-  for (const label of labels) {
-    if (counts[label]) {
-      const seg = el('div',undefined,'segment');
-      seg.style.flex = String(counts[label]); seg.style.background = colors[label]; $('bar').append(seg);
+const field=(label,control)=>el('label','field',label,control);
+const check=(label,control)=>el('label','check',control,label);
+const byId=id=>db.items.find(x=>x.id===id);
+const opt=items=>items.map(x=>[x.id,x.title+' · '+(x.owner||'Unassigned')]);
+function notify(message,error=false){
+  const n=$('modal').open?$('dialog-error'):$('notice');
+  n.textContent=message;
+  n.className=error?'error':'success';
+  if(error)n.scrollIntoView({block:'nearest'});
+}
+function download(data,name){
+  const link=el('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  link.download=name+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+function showDialog(heading,...nodes){
+  const m=$('modal');
+  const error=box('error');
+  error.id='dialog-error';
+  error.setAttribute('role','alert');
+  const h=title(heading);
+  h.id='dialog-title';
+  m.replaceChildren(box('between',h,button('Close',()=>m.close(),'quiet')), ...nodes,error);
+  m.showModal();
+}
+
+const legacy='handoff-ledger-workspace-v1';
+const keys={demo:'handoff-demo-v2',personal:'handoff-personal-v2'};
+let mode='demo',db,raw,protectedData=false;
+let page='overview',report,focusId='',drafts=[],batch=null,filter='',scanTime='';
+const pages={overview:'Overview',inbox:'Inbox',commitments:'Commitments',graph:'Dependency graph',evidence:'Evidence',risks:'Risk intelligence',timeline:'Timeline',automation:'Automation'};
+const marks=['◫','↓','≡','⑂','✓','!','◷','↻'];
+function demo(){
+  const result=migrate(seed());
+  result.audit=[];
+  const [access,pricing,launch,imports,macros,notes]=result.items;
+  pricing.title=pricing.deliverable='Share revised budget';
+  launch.deps=[pricing.id];
+  macros.deps=[launch.id];
+  access.updatedAt=new Date(Date.now()-9*86400000).toISOString();
+  notes.reviewer='Mira';
+  notes.decision='approved';
+  notes.verdictNote='Checked the support guide against the handover checklist.';
+  for(const x of result.items) record(result,x,'Demo record',x.owner+' · '+x.status+(x===notes?' · Verified by Mira':''));
+  return result;
+}
+function load(){
+  protectedData=false;
+  try{
+    raw=localStorage.getItem(keys[mode]);
+    if(raw!==null) db=assertWorkspace(JSON.parse(raw));
+    else if(mode==='demo') db=demo();
+    else {
+      const prior=localStorage.getItem(legacy);
+      if(prior===null) db=empty();
+      else{
+        const old=JSON.parse(prior);
+        if(!isLedger(old)) throw Error('Unsupported v1 data');
+        db=migrate(old);
+      }
     }
-    const entry = el('span');
-    const sw = el('i',undefined,'swatch'); sw.style.background = colors[label];
-    entry.append(sw,document.createTextNode(label+' '+counts[label])); $('legend').append(entry);
+  }catch{
+    protectedData=true;
+    db=mode==='demo'?demo():empty();
   }
-  const query = $('search').value.trim().toLowerCase(), filter = $('filter').value;
-  const matching = data.items.filter(x=>(filter==='All'||risk(x)===filter) &&
-    [x.title,x.owner,x.lane,x.notes].join(' ').toLowerCase().includes(query));
-  $('count').textContent = matching.length+' of '+data.items.length;
-  $('rows').replaceChildren(); $('empty').hidden = matching.length !== 0;
-  for (const x of matching) {
-    const tr = el('tr'), title = el('td');
-    title.append(el('strong',x.title),el('small',(x.lane || 'No handoff specified')+' · '+x.status));
-    const health = el('td'), r = risk(x);
-    health.append(el('span',r,'badge '+r.toLowerCase().replaceAll(' ','-')));
-    if (x.owner && !x.acceptedAt && r!=='Awaiting acceptance') health.append(el('small','Acceptance pending'));
-    const action = el('td'), b = el('button','Edit','edit');
-    b.setAttribute('aria-label','Edit '+x.title); b.addEventListener('click',()=>openEditor(x.id)); action.append(b);
-    tr.append(title,el('td',x.owner || '—'),el('td',x.due || '—'),health,action);
-    $('rows').append(tr);
-  }
-  $('events').replaceChildren();
-  if (!data.audit.length) $('events').append(el('p','No changes yet. Create or edit a commitment to record activity.','empty'));
-  for (const event of [...data.audit].reverse()) {
-    const row = el('div',undefined,'event');
-    row.append(el('strong',event.action+' · '+event.title),el('small',new Date(event.at).toLocaleString()));
-    if (event.detail) row.append(el('p',event.detail));
-    $('events').append(row);
-  }
+  storageWarning();
 }
-function openEditor(id = null) {
-  editing = id;
-  const f = $('form'); f.reset();
-  const item = data.items.find(x=>x.id===id);
-  if (item) for (const field of ['title','lane','owner','due','status','evidence','notes']) f.elements[field].value = item[field];
-  f.elements.accepted.checked = !!item?.acceptedAt;
-  $('revision').hidden = true;
-  $('dialog-title').textContent = item ? 'Edit commitment' : 'New commitment';
-  $('error').textContent = '';
-  $('editor').showModal();
-  f.elements.title.focus();
+function storageWarning(){
+  $('warning').hidden=!protectedData;
+  $('warning').textContent='Storage unavailable, changed elsewhere or unreadable. This session is temporary. Export before refreshing. Saved data remains untouched.';
 }
-$('form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const values = Object.fromEntries([...new FormData(e.currentTarget)].map(([k,v])=>[k,String(v).trim()]));
-  const prior = data.items.find(x=>x.id===editing);
-  const at = new Date().toISOString();
-  const detail = changes(prior,values);
-  values.acceptedAt = acceptanceTime(prior,values,e.currentTarget.elements.accepted.checked,at);
-  delete values.accepted;
-  const errors = validate(values);
-  if (errors.length) { $('error').textContent = errors.join(' '); return; }
-  if (editing) {
-    const index = data.items.findIndex(x=>x.id===editing);
-    if (index < 0) { $('error').textContent = 'Commitment no longer exists.'; return; }
-    data.items[index] = {...values,id:editing};
-  } else {
-    data.items.unshift({...values,id:globalThis.crypto.randomUUID()});
+function save(next){
+  assertWorkspace(next);
+  if(!protectedData){
+    try{
+      if(localStorage.getItem(keys[mode])!==raw) throw Error('Concurrent change');
+      const encoded=JSON.stringify(next);
+      localStorage.setItem(keys[mode],encoded);
+      raw=encoded;
+    }catch{protectedData=true;storageWarning();}
   }
-  if (prior?.acceptedAt && (!values.acceptedAt || detail.length)) detail.push('Previous acceptance cleared');
-  if (values.acceptedAt && values.acceptedAt!==prior?.acceptedAt) detail.push('Acceptance recorded for '+values.owner);
-  if (prior?.status!==values.status) detail.push('Status set to '+values.status);
-  data.audit.push({at,id:editing || data.items[0].id,action:editing?'Updated':'Created',title:values.title,detail:detail.join(' · ')});
-  persist(); $('editor').close(); render();
-});
-document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>changeView(b.dataset.view)));
-$('new').addEventListener('click',()=>openEditor());
-for (const field of terms) $('form').elements[field].addEventListener('input',()=>{
-  const f = $('form').elements;
-  const prior = data.items.find(x=>x.id===editing);
-  const hadConfirmation = f.accepted.checked || prior?.acceptedAt;
-  f.accepted.checked = false;
-  if (!hadConfirmation) return;
-  if (f.status.value === 'Done') f.status.value = 'Open';
-  f.evidence.value = '';
-  $('revision').hidden = false;
-  $('revision').textContent = 'Terms changed. Confirm the new agreement before recording acceptance again. Old evidence has been cleared from this draft.';
-});
-function preview() {
-  $('draft').value = followUp(data.items.find(x=>x.id===$('target').value));
-  $('copy-state').textContent = '';
+  db=next;
 }
-$('follow').addEventListener('click',()=>{
-  const open = data.items.filter(x=>x.status!=='Done').sort((a,b)=>Number(!!a.acceptedAt)-Number(!!b.acceptedAt));
-  $('target').replaceChildren(...open.map(x=>new Option(x.title+' · '+risk(x),x.id)));
-  preview();
-  $('drafts').showModal();
-});
-$('target').addEventListener('change',preview);
-$('dismiss').addEventListener('click',()=>$('drafts').close());
-$('copy').addEventListener('click',async()=>{
-  try {
-    await navigator.clipboard.writeText($('draft').value);
-    $('copy-state').textContent = 'Copied';
-  } catch {
-    $('draft').select();
-    $('copy-state').textContent = 'Use your device’s Copy command';
+function refresh(){
+  report=analyze(db.items,day(),db.settings.staleDays);
+  scanTime=new Date().toLocaleTimeString();
+}
+function go(next,id='',query=''){
+  page=next;focusId=id;filter=query;
+  render();
+  window.scrollTo(0,0);
+  $('heading').focus({preventScroll:true});
+}
+function render(){
+  refresh();
+  $('notice').replaceChildren();
+  $('nav').replaceChildren(...Object.entries(pages).map(([id,label],i)=>{
+    const b=button(label,()=>go(id),'nav');
+    b.dataset.page=id;
+    const icon=el('span','icon',marks[i]);
+    icon.setAttribute('aria-hidden','true');
+    b.prepend(icon);
+    if(id===page)b.setAttribute('aria-current','page');
+    return b;
+  }));
+  const switcher=select([['demo','Demo workspace'],['personal','My workspace']],mode,'workspace');
+  switcher.setAttribute('aria-label','Select workspace');
+  switcher.onchange=()=>{
+    mode=switcher.value; drafts=[];batch=null;
+    try{localStorage.setItem('handoff-mode',mode);}catch{}
+    load();go('overview');
+  };
+  $('mode').replaceChildren(switcher,badge(mode==='demo'?'Synthetic data':'Local only','mint'));
+  const actions=[button('Export',()=>download(db,'handoff-'+mode+'-'+day())),button('+ New commitment',()=>edit(),'primary','new')];
+  if(mode==='demo') actions.unshift(button('Reset demo',()=>{
+    if(confirm('Replace this demo and its pending suggestions with the original examples? Your personal workspace will stay intact.')){
+      drafts=[];batch=null;save(demo());go('overview');
+    }
+  },'quiet'));
+  $('actions').replaceChildren(...actions);
+  const heading=el('h1','',page==='overview'?'Handoff overview':pages[page]);
+  heading.tabIndex=-1;heading.id='heading';
+  document.title=heading.textContent+' · Handoff Ledger';
+  $('view').replaceChildren(heading);
+  ({overview,inbox,commitments:()=>list(false),graph,evidence,risks:()=>list(true),timeline,automation})[page]();
+}
+const add=(...nodes)=>$('view').append(...nodes);
+const analysis=x=>report.get(x.id);
+function state(x){
+  const r=analysis(x);
+  if(r.verified)return badge('Verified','mint');
+  if(x.decision==='rejected')return badge('Rejected','red');
+  if(r.blocked)return badge('Blocked','red');
+  if(x.status==='Done')return badge('Claimed','amber');
+  if(!x.owner)return badge('Unassigned','amber');
+  if(x.due && x.due<day())return badge('Overdue','red');
+  return x.acceptedAt?badge('Accepted','mint'):badge('Awaiting acceptance','amber');
+}
+function line(x,risks=false){
+  const r=analysis(x);
+  const text=box('grow',button(x.title,()=>edit(x),'link'),muted((x.owner||'No owner')+'  ·  '+(x.due||'No deadline')+'  ·  '+x.status.replace('Done','Claimed')));
+  if(risks) text.append(box('flags',...r.risks.map(s=>badge(s,'amber'))));
+  return box('row',text,state(x),button('Details',()=>details(x),'quiet'));
+}
+function stats(){
+  const arr=db.items;
+  const tests=[
+    ['Commitments',arr.length,'commitments',''],
+    ['Blocked',arr.filter(x=>analysis(x).blocked).length,'risks','Blocked'],
+    ['Awaiting review',arr.filter(x=>x.status==='Done' && x.decision==='pending').length,'risks','Awaiting review'],
+    ['Verified',arr.filter(x=>analysis(x).verified).length,'commitments','Verified']
+  ];
+  return box('metrics',...tests.map(([label,count,p,q])=>{
+    const b=button(label,()=>go(p,'',q),'metric');
+    b.append(el('strong','',String(count)));
+    return b;
+  }));
+}
+function overview(){
+  add(muted('Follow a promise from the conversation to reviewed evidence.'));
+  if(mode==='demo') add(box('hero',box('grow',eyebrow('60-second demo  /  Launch handoff'),title('Can Ravi publish yet?'),el('p','','Find the promise in a team chat. See what blocks launch, then review the proof.')),
+    button('Try the demo →',()=>{go('inbox');$('example').click();},'accent','tour')));
+  else add(button('Import conversation →',()=>go('inbox'),'primary'));
+  add(stats());
+  const urgent=db.items.filter(x=>analysis(x).risks.length).sort((a,b)=>analysis(b).impact.length-analysis(a).impact.length);
+  const left=box('panel',box('between',title('Needs attention'),button('All risks →',()=>go('risks'),'quiet')),
+    ...urgent.slice(0,5).map(x=>line(x)));
+  if(!urgent.length)left.append(muted('No open alerts. Add a commitment or import a conversation.'));
+  const right=box('panel',eyebrow('Downstream impact'),title('What’s waiting?'));
+  const gates=db.items.filter(x=>!analysis(x).verified && analysis(x).impact.length).sort((a,b)=>analysis(b).impact.length-analysis(a).impact.length);
+  for(const x of gates.slice(0,3)){
+    const b=button(x.title,()=>go('graph',x.id),'impact');
+    b.append(muted(noun(analysis(x).impact.length,'dependent')+' waiting'));
+    right.append(b);
   }
-});
-for (const id of ['close','cancel']) $(id).addEventListener('click',()=>$('editor').close());
-$('search').addEventListener('input',render);
-$('filter').addEventListener('change',render);
-$('export').addEventListener('click',()=>{
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-  const a = el('a'); a.href = url; a.download = 'handoff-ledger-'+day()+'.json'; a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-});
-persist(); changeView('overview');
+  if(!gates.length)right.append(muted('No open internal dependencies.'));
+  right.append(button('View dependency graph',()=>go('graph')));
+  add(box('columns',left,right));
+}
+function list(risks){
+  const q=input('','search','search');q.placeholder='Search owner, title or source';
+  const values=['All','Blocked','Overdue','Unassigned','No due date','Awaiting acceptance','Awaiting review','Verified','Possible duplicate','Stale','Conflicting','Rejected'];
+  const choose=select(values.map(v=>[v,v]),filter||'All','filter');
+  const table=box('panel');
+  function draw(){
+    const matches=db.items.filter(x=>{
+      const r=analysis(x);
+      const flags=[state(x).textContent,...r.risks,r.blocked?'Blocked':''];
+      return (!risks||r.risks.length) && (choose.value==='All'||flags.some(s=>s.includes(choose.value))) &&
+        [x.title,x.owner,x.lane,x.notes,x.source?.quote,x.deliverable].join(' ').toLowerCase().includes(q.value.toLowerCase());
+    });
+    table.replaceChildren(eyebrow(matches.length+' of '+db.items.length),...matches.map(x=>line(x,true)));
+    if(!matches.length)table.append(muted('No matching commitments.'));
+  }
+  q.oninput=choose.onchange=draw;draw();
+  add(box('pair',field('Search',q),field('Filter',choose)),table);
+}
+function details(x){
+  const r=analysis(x);
+  showDialog(x.title,state(x),muted(x.owner+' · '+(x.due||'No due date')),el('p','',x.deliverable||x.title),
+    x.source?sourceCard(x.source):muted('Manual record'),muted(r.risks.join(' · ')||'No active risk'),
+    el('p','',x.evidence||'No completion evidence'),muted(x.reviewer?x.reviewer+' · '+x.verdictNote:'No review recorded'),
+    box('actions',button('Edit terms',()=>{$('modal').close();edit(x);}),...['graph','evidence','timeline'].map(p=>button(pages[p],()=>{$('modal').close();go(p,x.id);},'quiet'))));
+}
+function sourceCard(s){
+  return box('source',eyebrow(s.name+' · line '+s.line+' · '+s.confidence),el('blockquote','',s.quote),muted(s.reason));
+}
+
+const sample=['Maya: Quick check before the release.','Maya: I will send the pricing sheet by tomorrow.','Ravi: I will publish the launch page by Friday after the pricing sheet.','Team: Someone needs to check the mobile layout.','Leah: Maybe I can review the copy next week.','Maya: Thanks everyone!'].join('\n');
+function inbox(){
+  add(muted('Import one message per line. Check the suggestions before adding anything to the ledger.'));
+  const text=input(batch?.text||'','area','transcript');
+  text.maxLength=49152;text.rows=7;
+  text.placeholder='Maya: I will send the pricing sheet by tomorrow.';
+  const date=input(batch?.date||day(),'date','meeting');
+  const file=input('','file','upload');file.accept='.txt,.md,.log';
+  let name=batch?.name||'Pasted text';
+  const container=box('stack');container.id='candidates';
+  function invalidate(){drafts=[];batch=null;container.replaceChildren();}
+  text.oninput=()=>{name='Pasted text';invalidate();};
+  date.oninput=invalidate;
+  file.onchange=async()=>{
+    const f=file.files[0];
+    if(!f)return;
+    try{
+      if(!/\.(txt|md|log)$/i.test(f.name)||!f.size||f.size>49152)throw Error('Choose a UTF-8 TXT, MD or LOG file up to 48 KiB.');
+      const content=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+      if(content.includes('\0'))throw Error('Binary files are unsupported.');
+      invalidate();text.value=content;name=f.name;
+    }catch(err){notify(err.message,true);}
+  };
+  function run(){
+    invalidate();
+    if(!date.value || !text.value.trim())throw Error('Enter your conversation and its meeting date.');
+    if(new Blob([text.value]).size>49152 || text.value.split(/[\r\n]/).length>500) throw Error('Use up to 500 lines and 48 KiB per batch.');
+    const started=performance.now();
+    const found=extract(text.value,date.value);
+    if(found.length>100)throw Error('More than 100 suggestions. Split the conversation into smaller batches.');
+    batch={text:text.value,date:date.value,name,elapsed:(performance.now()-started).toFixed(1)};
+    drafts=found.map(c=>({...blank(uid()),title:c.title,deliverable:c.deliverable,owner:c.owner,due:c.due,unresolved:c.dependency,
+      source:{name,line:c.line,quote:c.quote,confidence:c.confidence,reason:c.reason},include:c.confidence!=='Low'||!c.owner}));
+    for(const x of drafts){
+      if(!x.unresolved)continue;
+      const matches=[...drafts,...db.items].filter(y=>x!==y && y.deliverable.toLowerCase()===x.unresolved.toLowerCase());
+      if(matches.length===1){x.deps=[matches[0].id];x.unresolved='';}
+    }
+    draw();
+  }
+  function approve(){
+    const included=drafts.filter(x=>x.include);
+    if(!included.length) throw Error('Select at least one suggestion.');
+    if(included.length+db.items.length>250)throw Error('The workspace supports 250 commitments.');
+    const next=structuredClone(db);
+    const items=included.map(({include,...x})=>({...x,updatedAt:now()}));
+    next.items.unshift(...items);
+    for(const x of items){
+      validateItem(x);
+      if(x.deps.some(id=>!next.items.some(y=>y.id===id)))throw Error('Include the linked prerequisite or choose another one.');
+      if(wouldCycle(next.items,x.id,x.deps))throw Error('Circular dependency. Review your prerequisite choices.');
+      const s=x.source;
+      record(next,x,'Source · line '+s.line,s.name+' · '+s.quote);
+      record(next,x,'Extracted',x.original+' · '+s.confidence+' · '+s.reason);
+      record(next,x,'Added after review',[x.owner||'No owner',x.due||'No deadline',x.deliverable,x.unresolved,...x.deps.map(id=>next.items.find(y=>y.id===id).title)].filter(Boolean).join(' · '));
+    }
+    save(next);drafts=[];batch=null;go('overview');
+    notify(noun(items.length,'commitment')+' added. Open Dependency graph to inspect what is blocked.');
+  }
+  function draw(){
+    if(!batch)return;
+    container.replaceChildren(box('between',title(noun(drafts.length,'suggestion')),badge('Local extraction · '+batch.elapsed+' ms','mint')));
+    if(!drafts.length){container.append(muted('No candidates detected. Try one promise per line or add a commitment manually.'));return;}
+    const flags=analyze([...drafts,...db.items],day());
+    for(const x of drafts){
+      x.original??=[x.title,x.owner||'No owner',x.due||'No deadline',x.deliverable,x.unresolved].filter(Boolean).join(' · ');
+      const take=input(x.include,'checkbox');take.onchange=()=>x.include=take.checked;
+      const form=box('pair');
+      for(const [k,label] of [['title','Promise'],['owner','Owner'],['due','Due date'],['deliverable','Deliverable'],['unresolved','External blocker']]){
+        const ctl=input(x[k],k==='due'?'date':'text');
+        if(k==='title')ctl.maxLength=120;
+        if(!x[k])ctl.placeholder=k==='owner'?'Owner needed':'Optional';
+        ctl.oninput=()=>x[k]=ctl.value.trim();
+        form.append(field(label,ctl));
+      }
+      const dep=select([['','No linked prerequisite'],...opt([...drafts,...db.items].filter(y=>y.id!==x.id))],x.deps[0]||'');
+      dep.onchange=()=>x.deps=dep.value?[dep.value]:[];
+      form.append(field('Waits for',dep));
+      const risk=flags.get(x.id).risks.filter(v=>v!=='Awaiting acceptance');
+      container.append(box('panel candidate',box('between',check('Include',take),badge(x.source.confidence+' confidence',x.source.confidence==='High'?'mint':'amber')),
+        sourceCard(x.source),box('flags',...risk.map(s=>badge(s,'amber'))),form));
+    }
+    container.append(box('between tray',muted('Suggestions are temporary. Adding them does not confirm ownership.'),button('Approve selected',approve,'primary','approve')));
+  }
+  const loadExample=button('Load example',()=>{invalidate();text.value=sample;name='Launch sync · synthetic';date.value=day();},'secondary','example');
+  add(box('panel',box('between',title('Conversation'),loadExample),field('Transcript or team chat',text),
+    box('pair',field('Meeting date',date),field('UTF-8 · TXT, MD or LOG · 48 KiB',file)),
+    box('between',muted('Processed here. Only approved excerpts are saved.'),button('Extract commitments',run,'primary','extract'))),container);
+  draw();
+}
+function edit(prior){
+  const x=prior||blank(uid());
+  const form=box('pair');
+  const controls={};
+  for(const [k,label] of [['title','Promise'],['lane','Team handoff'],['owner','Owner'],['due','Due date'],['deliverable','Deliverable'],['unresolved','External blocker'],['notes','Private notes']]){
+    const ctl=input(x[k],k==='due'?'date':'text',k);controls[k]=ctl;
+    if(k==='title')ctl.maxLength=120;
+    form.append(field(label,ctl));
+  }
+  const status=select([['Open','Open'],['In progress','In progress'],...(x.status==='Done'?[['Done','Claimed']]:[])],x.status,'status');
+  form.append(field('Progress',status));
+  const accepted=input(x.acceptedAt,'checkbox','accepted');
+  const deps=db.items.filter(y=>y.id!==x.id).map(y=>[y,input(x.deps.includes(y.id),'checkbox')]);
+  const choices=el('details','',el('summary','','Prerequisites ('+x.deps.length+')'),...deps.map(([y,ctl])=>check(y.title,ctl)));
+  const reset=muted('Record completion in Evidence.');
+  const invalidate=()=>{
+    accepted.checked=false;
+    if(status.value==='Done')status.value='Open';
+    reset.textContent='Terms changed. Previous acceptance, evidence and review will clear on save.';
+  };
+  for(const [k,ctl] of Object.entries(controls))if(k!=='notes')ctl.oninput=invalidate;
+  for(const [,ctl] of deps)ctl.onchange=invalidate;
+  function submit(){
+    const next=structuredClone(db);
+    const values={...x,status:status.value,deps:deps.filter(([,ctl])=>ctl.checked).map(([y])=>y.id)};
+    for(const [k,ctl] of Object.entries(controls))values[k]=ctl.value.trim();
+    if(accepted.checked && !values.owner)throw Error('Name the owner before recording acceptance.');
+    if(wouldCycle(next.items,x.id,values.deps))throw Error('This creates a circular dependency.');
+    const changed=prior && termsKey(x)!==termsKey(values);
+    if(changed || status.value!=='Done')values.evidence='';
+    const saved=revise(prior,values,accepted.checked,now());
+    if(prior)next.items[next.items.findIndex(y=>y.id===x.id)]=saved;
+    else next.items.unshift(saved);
+    const diff=changes(prior,saved);
+    if(changed)diff.push('Current terms revised. Previous approval cleared.');
+    if(prior && prior.deliverable!==saved.deliverable)diff.push('Deliverable changed to '+saved.deliverable);
+    if(saved.acceptedAt!==x.acceptedAt)diff.push(saved.acceptedAt?'Accepted by '+saved.owner:'Previous acceptance cleared');
+    if(!prior || saved.status!==x.status)diff.push('Status '+saved.status);
+    record(next,saved,prior?'Updated':'Created',diff.join(' · ')||'Details saved');
+    save(next);$('modal').close();go('commitments');
+  }
+  showDialog(prior?'Edit commitment':'New commitment',form,choices,check('Owner accepted the current terms',accepted),reset,button('Save commitment',submit,'primary','save'));
+}
+function graph(){
+  add(muted('Select any node to trace its prerequisites and downstream impact. Only reviewed evidence clears a dependency.'));
+  if(!db.items.length)return add(muted('Add a commitment to see its relationships.'));
+  const graph=box('graph');graph.id='graph';
+  const ordered=[...db.items].sort((a,b)=>analysis(b).impact.length-analysis(a).impact.length);
+  const target=byId(focusId)||db.items.find(x=>x.deps.length)||ordered[0];
+  function node(x){
+    const b=button(x.title,()=>go('graph',x.id),'node'+(x===target?' selected':''));
+    b.append(muted(x.owner||'No owner'),state(x));
+    return b;
+  }
+  const column=(label,items)=>box('stack',eyebrow(label),...(items.length?items.map(node):[muted('None')]));
+  const before=column('Prerequisites',target.deps.map(byId));
+  if(target.unresolved)before.append(badge(target.unresolved,'red'));
+  graph.append(before,el('span','arrow','→'),column('Selected',[target]),el('span','arrow','→'),column('Direct dependents',db.items.filter(y=>y.deps.includes(target.id))));
+  const info=analysis(target);
+  const choose=select(opt(ordered),target.id,'focus-item');choose.onchange=()=>go('graph',choose.value);
+  add(box('panel',field('Explore a commitment',choose),graph,box('flags',...info.risks.map(v=>badge(v,'amber'))),
+    muted('Waiting on · '+(info.blockers.map(id=>byId(id)?.title).join(' → ')||target.unresolved||'Nothing')),
+    muted('Downstream impact · '+(info.impact.map(id=>byId(id)?.title).join(', ')||'No downstream work')),
+    box('actions',button('Edit dependencies',()=>edit(target)),button('Review evidence',()=>go('evidence',target.id),'primary'))));
+  add(box('panel',title('All commitments'),...ordered.map(x=>box('row',button(x.title,()=>go('graph',x.id),'link grow'),badge(noun(analysis(x).impact.length,'dependent')),state(x)))));
+}
+
+function evidence(){
+  add(muted('A claim stays pending until a different named reviewer accepts the proof. Names and decisions are recorded locally.'));
+  if(!db.items.length)return add(muted('Add a commitment first.'));
+  const x=byId(focusId)||db.items[0];
+  const choose=select(opt(db.items),x.id,'proof-item');
+  choose.onchange=()=>go('evidence',choose.value);
+  const r=analysis(x);
+  const panel=box('panel',box('between',title('Current agreement'),state(x)),field('Commitment',choose),
+    muted((x.owner||'No owner')+' · '+(x.due||'No deadline')+' · '+(x.deliverable||x.title)));
+  if(x.source)panel.append(sourceCard(x.source));
+  if(r.blocked)panel.append(el('p','error','Blocked. Resolve upstream evidence or external dependencies before verification.'));
+  if(!x.owner)panel.append(button('Assign owner',()=>edit(x)));
+  if(x.evidence)panel.append(eyebrow('Submitted proof'),el('p','source',x.evidence));
+  if(x.reviewer)panel.append(muted(x.decision+' · '+x.reviewer+' · '+x.verdictNote));
+  add(panel);
+  const confirmed=input(x.acceptedAt,'checkbox','confirmed');
+  const kind=select(['Note','URL','Commit','Pull request','Document','File'].map(s=>[s,s]),'Note','kind');
+  const proof=input('','area','proof');
+  proof.placeholder='Describe what you checked or paste an HTTPS link.';
+  const upload=input('','file','proof-file');upload.accept='.txt,.md,.csv,.png,.jpg,.jpeg,.pdf';
+  const fileLabel=field('File fingerprint only · up to 5 MiB',upload);
+  const proofLabel=field('Completion note or link',proof);
+  fileLabel.hidden=true;
+  kind.onchange=()=>{fileLabel.hidden=kind.value!=='File';proofLabel.hidden=!fileLabel.hidden;};
+  async function claim(){
+    if(!x.owner || !confirmed.checked)throw Error('Confirm that a named owner accepted the work.');
+    if(kind.value==='File' && !upload.files.length)throw Error('Choose an evidence file.');
+    const evidence=kind.value==='File'?await fileProof(upload.files[0]):reference(proof.value,kind.value);
+    if(!db.items.includes(x) || !choose.isConnected)throw Error('Workspace changed. Reopen the commitment.');
+    const next=structuredClone(db);
+    const saved={...x,evidence,status:'Done',acceptedAt:x.acceptedAt||now(),decision:'pending',reviewer:'',verdictNote:'',updatedAt:now()};
+    validateItem(saved);
+    next.items[next.items.findIndex(y=>y.id===x.id)]=saved;
+    if(!x.acceptedAt)record(next,saved,'Owner acceptance',saved.owner);
+    record(next,saved,'Claimed',evidence);
+    save(next);go('evidence',x.id);notify('Claim recorded. Review required.');
+  }
+  const left=box('panel',title('1 · Submit evidence'),check('Owner accepted these terms',confirmed),field('Evidence type',kind),proofLabel,fileLabel,
+    muted('Links are recorded without fetching. File contents stay on your device.'),button('Record claim',claim,'primary','claim'));
+  const right=box('panel',title('2 · Review evidence'));
+  if(x.status!=='Done')right.append(muted('Record a claim before adding a decision.'));
+  else{
+    const reviewer=input('','text','reviewer'),reason=input('','area','reason');
+    function decide(outcome){
+      const next=structuredClone(db);
+      const updated=judge(x,outcome,reviewer.value,reason.value,r.blocked);
+      next.items[next.items.findIndex(y=>y.id===x.id)]=updated;
+      record(next,updated,outcome==='approved'?'Verified':'Rejected',updated.reviewer+' · '+updated.verdictNote);
+      save(next);go('evidence',x.id);notify(outcome==='approved'?'Verified by '+updated.reviewer+'. Dependency status updated.':'Evidence rejected. The commitment stays open for review.');
+    }
+    right.append(field('Reviewer name',reviewer),field('What did the reviewer check?',reason),
+      box('actions',button('Verify evidence',()=>decide('approved'),'primary','verify'),button('Reject',()=>decide('rejected'),'secondary','reject')));
+  }
+  add(box('pair',left,right));
+}
+function timeline(){
+  add(muted('Latest activity first. Expand a commitment’s history by filtering below.'));
+  const choose=select([['','All commitments'],...opt(db.items)],focusId);
+  choose.onchange=()=>go('timeline',choose.value);
+  const events=db.audit.filter(a=>!focusId || focusId===a.id).reverse();
+  const list=box('panel',field('Show history for',choose));
+  for(const a of events){
+    list.append(box('event',eyebrow(new Date(a.at).toLocaleString()),el('h3','',a.action+' · '+a.title),muted(a.detail)));
+  }
+  if(!events.length)list.append(muted('No events yet.'));
+  add(list);
+}
+function automation(){
+  const s=db.settings;
+  const monitor=input(s.monitor,'checkbox');
+  const days=input(String(s.staleDays),'number');days.min='1';days.max='90';
+  function configure(){
+    if(!days.value||!days.checkValidity())throw Error('Choose a whole number of days from 1 to 90.');
+    save({...db,settings:{monitor:monitor.checked,staleDays:Number(days.value)}});render();notify('Monitoring settings saved.');
+  }
+  const summary=box('panel');summary.id='summary';
+  add(muted('Review the daily summary, then copy any draft you want to send. No messages leave this device automatically.'),
+    box('panel',title('Local monitoring'),check('Refresh deadline alerts every minute while open',monitor),
+      field('Flag inactivity after this many days',days),box('actions',button('Save settings',configure,'primary'),button('Run now',()=>{refresh();digest();}))),summary);
+  function digest(){
+    const open=db.items.filter(x=>!analysis(x).verified);
+    const count=term=>open.filter(x=>analysis(x).risks.includes(term)).length;
+    summary.replaceChildren(title('Daily summary · '+day()),muted('Updated '+scanTime+' · '+open.length+' unresolved · '+count('Overdue')+' overdue · '+open.filter(x=>analysis(x).blocked).length+' blocked · '+count('Awaiting review')+' awaiting proof review'));
+    for(const x of open){
+      const r=analysis(x);
+      const msg=r.blocked?'Please confirm when '+(x.unresolved||r.blockers.map(id=>byId(id)?.title).join(', '))+' will be ready for “'+x.title+'”.':
+        x.status==='Done'?(x.decision==='rejected'?'Please revise the evidence for “'+x.title+'”.':'Could a reviewer check the evidence for “'+x.title+'”?'):followUp(x);
+      const draft=el('p','draft',msg);
+      summary.append(box('row',box('grow',el('strong','',x.title),draft,muted(r.risks.join(' · '))),button('Copy draft',async()=>{
+        try{await navigator.clipboard.writeText(msg);notify('Draft copied.');}
+        catch{const range=document.createRange();range.selectNodeContents(draft);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);notify('Use your device’s Copy command.');}
+      })));
+    }
+  }
+  digest();updateSummary=digest;
+}
+let updateSummary=()=>{};
+try{
+  const selected=localStorage.getItem('handoff-mode');
+  if(selected==='personal' || (selected===null && localStorage.getItem(legacy)!==null))mode='personal';
+}catch{}
+load();render();
+setInterval(()=>{
+  if(!db.settings.monitor || $('modal').open)return;
+  refresh();
+  if(page==='automation')updateSummary();
+  if(page==='overview' && document.activeElement===document.body)render();
+},60000);

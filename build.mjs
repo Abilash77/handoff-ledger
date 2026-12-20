@@ -4,13 +4,21 @@ import path from 'node:path';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(root,'dist');
 await mkdir(out,{recursive:true});
-for (const file of ['index.html','style.css','app.mjs','core.mjs','server.mjs','RUN.txt']) {
+const modules=['core','extract','ledger','graph'];
+for (const file of ['index.html','style.css','app.mjs',...modules.map(m=>m+'.mjs'),'server.mjs','RUN.txt']) {
   await copyFile(path.join(root,file),path.join(out,file));
 }
-// Only the two local modules are bundled. Fail if a future import needs a bundler.
+// Isolate each local module. Support named imports and declaration exports only.
 const read = file => readFile(path.join(root,file),'utf8');
-const [html, css, core, app] = await Promise.all(['index.html','style.css','core.mjs','app.mjs'].map(read));
-const source = core.replace(/^export /gm,'')+'\n'+app.replace(/^import [^\n]+ from '\.\/core\.mjs';/m,'');
+const [html, css, app] = await Promise.all(['index.html','style.css','app.mjs'].map(read));
+const chunks=[];
+for(const name of modules){
+  const body=await read(name+'.mjs');
+  const imports=app.match(new RegExp("^import ({[^}]+}) from '\\./"+name+"\\.mjs';",'m'));
+  if(!imports)throw Error('Missing local module '+name);
+  chunks.push('const '+imports[1]+'=(()=>{\n'+body.replace(/^export /gm,'')+'\nreturn '+imports[1]+';})();');
+}
+const source=chunks.join('\n')+'\n'+app.replace(/^import .* from '\.\/(core|extract|ledger|graph)\.mjs';/gm,'');
 if (/^(import|export) /m.test(source) || /<\/script/i.test(source)) throw Error('Unexpected module syntax');
 const standalone = html
   .replace('<link rel="stylesheet" href="./style.css">',()=>'<style>'+css+'</style>')

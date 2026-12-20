@@ -23,7 +23,7 @@ try {
     '--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check',
     '--disable-background-networking','--user-data-dir='+profile,'--virtual-time-budget=5000','--dump-dom',page
   ],{timeout:45000,maxBuffer:5_000_000,windowsHide:true});
-  if (!stdout.includes('6 of 6') || !stdout.includes('Confirm onboarding access') || !stdout.includes('Awaiting acceptance')) {
+  if (!stdout.includes('Can Ravi publish yet?') || !stdout.includes('Confirm onboarding access') || !stdout.includes('Synthetic data')) {
     throw new Error('Rendered dashboard did not contain the expected demo data.');
   }
   console.log('Browser smoke check passed: '+(page===offline?'standalone HTML':'localhost'));

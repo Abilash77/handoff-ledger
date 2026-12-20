@@ -2,68 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172a26">
-  <title>Handoff Ledger — Commitment workspace</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142e29">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Handoff Ledger</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand"><span class="mark" aria-hidden="true">↗</span><span>Handoff <br>Ledger</span></div>
-    <div class="side-label">WORKSPACE</div>
-    <nav aria-label="Workspace">
-      <button class="nav active" data-view="overview"><span>◫</span> Overview</button>
-      <button class="nav" data-view="commitments"><span>☷</span> Commitments</button>
-      <button class="nav" data-view="activity"><span>◷</span> Activity log</button>
-    </nav>
-    <div class="side-bottom"><span class="local-dot"></span> Local workspace<br><small>Stored in this browser</small></div>
+  <aside>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#d8ef9b"/><path d="M11 24h13v10m9-14H20V10M10 30l12-12m0 8 12-12" fill="none" stroke="#142e29" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Handoff Ledger</div>
+    <nav id="nav" aria-label="Workspace"></nav>
+    <div class="privacy">Stored on this device<br><small>No account or cloud sync</small></div>
   </aside>
   <main>
-    <header class="top"><div class="crumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><button id="export" class="secondary">↓ Export</button><button id="new" class="primary">＋ New commitment</button></div></header>
-    <section class="content">
-      <p id="storage-warning" role="alert" hidden></p>
-      <div class="eyebrow"><span class="live-dot"></span> OPERATIONS WORKSPACE</div>
-      <h1 id="heading">Handoff overview</h1>
-      <p id="subtitle" class="subtitle">A clear view of what was promised, who owns it, and what needs attention.</p>
-      <section id="metrics" class="metrics" aria-label="Commitment summary"></section>
-      <section id="health" class="health">
-        <div class="health-head"><div><div class="eyebrow muted">WORKSPACE HEALTH</div><h2>Commitment distribution</h2></div><button class="secondary" id="follow">Draft follow-ups ↗</button></div>
-        <div id="bar" class="bar" role="img" aria-label="Commitment distribution"></div>
-        <div id="legend" class="legend"></div>
-      </section>
-      <section id="ledger" class="ledger">
-        <div class="ledger-head"><div><div class="eyebrow muted">WORK QUEUE</div><h2>Commitment ledger</h2></div><span id="count" class="pill"></span></div>
-        <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search commitments…" aria-label="Search commitments"></label><select id="filter" aria-label="Filter by risk"><option value="All">All states</option><option>Overdue</option><option>Unassigned</option><option>No due date</option><option>Awaiting acceptance</option><option>On track</option><option>Complete</option></select></div>
-        <div class="table-wrap"><table><thead><tr><th>Commitment</th><th>Owner</th><th>Due date</th><th>Health</th><th><span class="sr-only">Action</span></th></tr></thead><tbody id="rows"></tbody></table></div>
-        <p id="empty" class="empty" hidden>No commitments match this view.</p>
-      </section>
-      <section id="activity" class="ledger" hidden><div class="eyebrow muted">AUDIT TRAIL</div><h2>Activity log</h2><div id="events"></div></section>
-      <footer><span>Handoff Ledger</span><span>Local-first · No account required</span></footer>
-    </section>
+    <header><div id="mode"></div><div id="actions"></div></header>
+    <div class="content">
+      <div id="warning" role="alert" hidden></div>
+      <div id="notice" role="status"></div>
+      <div id="view"></div>
+    </div>
   </main>
-  <dialog id="drafts" aria-labelledby="draft-heading">
-    <div class="dialog-head"><div><div class="eyebrow muted">MANUAL FOLLOW-UP</div><h2 id="draft-heading">Request a confirmation</h2></div><button id="dismiss" class="secondary" aria-label="Close drafts">×</button></div>
-    <p>Choose an open handoff to preview a message. Notes and evidence stay private. Nothing is sent automatically.</p>
-    <label for="target">Commitment</label>
-    <select id="target"></select>
-    <textarea id="draft" aria-label="Follow-up message" rows="5" readonly></textarea>
-    <div class="dialog-actions"><span id="copy-state" role="status"></span><button class="primary" id="copy">Copy message</button></div>
-  </dialog>
-  <dialog id="editor" aria-labelledby="dialog-title">
-    <form id="form">
-      <div class="dialog-head"><div><div class="eyebrow muted">COMMITMENT</div><h2 id="dialog-title">New commitment</h2></div><button type="button" id="close" class="secondary" aria-label="Close">×</button></div>
-      <label>Title <input name="title" required maxlength="120" placeholder="What was promised?"></label>
-      <label>Handoff <input name="lane" placeholder="e.g. Sales → Finance"></label>
-      <div class="form-grid"><label>Owner <input name="owner" placeholder="Name"></label><label>Due date <input name="due" type="date"></label></div>
-      <label class="check"><input name="accepted" type="checkbox"> Owner has accepted this handoff</label>
-      <div id="revision" role="status" hidden></div>
-      <label>Status <select name="status"><option>Open</option><option>In progress</option><option>Done</option></select></label>
-      <label>Evidence <input name="evidence" placeholder="Link or reference proving completion"></label>
-      <label>Notes <textarea name="notes" rows="2" placeholder="Additional context"></textarea></label>
-      <p id="error" role="alert" class="error"></p>
-      <div class="dialog-actions"><button type="button" id="cancel" class="secondary">Cancel</button><button class="primary" type="submit">Save commitment</button></div>
-    </form>
-  </dialog>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <noscript>Enable JavaScript to open the local workspace.</noscript>
   <script type="module" src="./app.mjs"></script>
 </body>
 </html>
