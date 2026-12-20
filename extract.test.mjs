@@ -64,3 +64,32 @@ test('treats markup as source text and bounds titles without dropping source', (
   assert.equal(item.quote,text);
   assert.ok(item.title.includes('<b>HTML</b>'));
 });
+
+test('new vocabulary can occupy the same imperative frame without becoming a confirmed assignment', () => {
+  const rows = extract('Calibrate an altimeter.\nMeasured the bearings.\nDisregard the proposal.\nThanks!');
+  assert.deepEqual(rows.map(x => [x.title,x.owner,x.confidence]), [['Calibrate an altimeter','','Low']]);
+  assert.deepEqual(extract('Calibrate an altimeter.', '2026-01-01', false), []);
+});
+test('distinguishes addressed requests, delegation and self-assignments', () => {
+  const rows = extract([
+    'Jae: André, would you unlock the gate tomorrow?',
+    'We need somebody to water the seedlings.',
+    'Robin: Thanks for the update. I’ll have the projector ready today.',
+    'If the rain stops, Uma can lead the walk.'
+  ].join('\n'), '2027-01-31');
+  assert.deepEqual(rows.map(x => [x.owner,x.due,x.dependency]), [
+    ['André','2027-02-01',''], ['','',''], ['Robin','2027-01-31',''], ['Uma','','rain stops']
+  ]);
+});
+test('month names use the next occurrence unless the year is explicit', () => {
+  const due = value => extract('Van: I will sign by '+value, '2027-11-12')[0].due;
+  assert.equal(due('Feb. 29th'),'2028-02-29');
+  assert.equal(due('February 29, 2027'),'');
+  assert.equal(due('March 1 2027'),'2027-03-01');
+  assert.equal(due('Nov 12'),'2027-11-12');
+});
+test('partial deadline revisions and reported ownership stay tentative', () => {
+  const [item, reported] = extract("Ari's updated due date for ordering parts is now July 2, changed from June 30.\nJo has volunteered to handle printing.", '2027-03-01');
+  assert.deepEqual([item.owner,item.title,item.due,item.confidence], ['Ari','Ordering parts','2027-07-02','Low']);
+  assert.deepEqual([reported.owner,reported.title,reported.confidence], ['Jo','Handle printing','Low']);
+});

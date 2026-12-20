@@ -1,0 +1,49 @@
+{
+  "rules": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 2,
+    "tn": 12,
+    "precision": 1,
+    "recall": 0.9167,
+    "f1": 0.9565,
+    "falsePositiveRate": 0,
+    "owner": 0.9167,
+    "due": 0.9167,
+    "failures": [
+      {
+        "line": 7,
+        "expected": {
+          "text": "Archive the duplicate ticket.",
+          "positive": true,
+          "owner": "",
+          "due": ""
+        },
+        "actual": null
+      },
+      {
+        "line": 27,
+        "expected": {
+          "text": "Proofread the invite.",
+          "positive": true,
+          "owner": "",
+          "due": ""
+        },
+        "actual": null
+      }
+    ]
+  },
+  "hybrid": {
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "falsePositiveRate": 0,
+    "owner": 1,
+    "due": 1,
+    "failures": []
+  }
+}

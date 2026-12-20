@@ -12,7 +12,10 @@ const proposals = [
   'Draft release notes', 'Share a summary', 'Review this request',
   'Update the schedule', 'Prepare a report', 'Publish release notes',
   'Fix onboarding', 'Check the invoice', 'Send a reminder', 'Write the docs',
-  'Follow up on renewal', 'Set up a call'
+  'Follow up on renewal', 'Set up a call',
+  'Sanitize the test database', 'Reconcile the monthly expenses',
+  'Photograph the damaged parts', 'Organize a planning session',
+  'Schedule an inspection', 'Collect the ballots', 'We will have units available'
 ];
 const chatter = [
   'I will be there', 'I will be away', 'I will miss you', 'I will see you',
@@ -24,20 +27,24 @@ const chatter = [
   'Can you see this', 'Did you review it', 'I sent updates', 'Already fixed',
   'The schedule changed', 'The report looks good', 'Release is live',
   'Onboarding went well', 'The invoice is paid', 'Reminder sent',
-  'How are you', 'Great call'
+  'How are you', 'Great call', 'I might have forgotten something',
+  'Saw the message', 'Love the colors', 'Thanks for a great evening',
+  'What a day', 'The folder is empty', 'Forget the whole thing'
 ];
 
 /** @param {string} text */
 function features(text) {
   const words = text.toLowerCase().match(/[a-z]+/g) || [];
-  // Binary counts prevent repeated words from swamping a short utterance.
-  const result = new Set(words);
-  words.forEach((word, i) => result.add((words[i - 1] || '^') + ' ' + word));
+  const result = new Set(['^ ' + words[0]]);
+  // Share information across unfamiliar action verbs and topical vocabulary.
+  if (/^(?:the|a|an)$/.test(words[1])) result.add('^ verb article');
+  const head = text.toLowerCase().match(/\b(?:will|shall|can|could|should|may|might|must|let me) (?:you )?([a-z]+)/);
+  if (head) result.add('predicate ' + head[1]);
   return result;
 }
 
 // Positive-feature Naive Bayes with add-one smoothing and equal class priors.
-// Learn once at module load. No fitting on the conversation or evaluation set.
+// Learn once at module load. Only the synthetic training rows provide counts.
 function train() {
   const counts = new Map();
   for (const [label, examples] of [chatter, proposals].entries()) {
@@ -55,15 +62,23 @@ function train() {
   return weights;
 }
 const model = train();
-/** @param {string} text */
-function scoreLine(text) {
-  let score = 0;
-  for (const key of features(text)) score += model.get(key) || 0;
-  return score;
+/** @param {string} words */
+function likelyImperative(words) {
+  if (/\b(?:am|is|are|was|were|has|had|needs|says|thanks)\b/i.test(words)) return false;
+  // A cancellation, quoted example or multi-sentence note should not become
+  // a new assignment merely because it begins with a verb and an article.
+  if (/^(?:cancel|ignore|disregard|skip|drop|stop|revoke)\b|[.!?] |^["'“]/i.test(words)) return false;
+  const first = words.split(' ', 1)[0].toLowerCase();
+  const opening = model.get('^ ' + first) || 0;
+  if (opening < 0 || /^(?:i|we|it|he|she|they|you|a|an|the|that|this|what|when|how|if|maybe|someone)$/i.test(first)) return false;
+  if (!opening && /(?:ed|ing)$/.test(first)) return false;
+  const shape = features(words).has('^ verb article') ? model.get('^ verb article') || 0 : 0;
+  return opening + shape >= 0.6;
 }
 
 const weekdays = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
-const dateToken = /(?<!\bafter )\b(?:(?:by|on|due)\s+)?(today|tomorrow|tonight|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d{4}-\d{2}-\d{2}|next week|soon)\b/gi;
+const months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const dateToken = /(?<!\bafter )\b(?:(?:by|on|due)\s+)?(today|tomorrow|tonight|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d{4}-\d{2}-\d{2}|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?|next week|soon)\b(?: (?:morning|evening|afternoon))?/gi;
 /** @param {string} value */
 function validDay(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value))
@@ -76,6 +91,15 @@ function localDay() {
 /** @param {string} token @param {string} today */
 function resolveDay(token, today) {
   if (/^\d/.test(token)) return validDay(token) ? token : '';
+  const month = months.indexOf(token.slice(0,3));
+  if (month !== -1) {
+    const [day, year] = token.match(/\d+/g) || [];
+    if (!day) return '';
+    const suffix = '-' + String(month + 1).padStart(2,'0') + '-' + day.padStart(2,'0');
+    const inferred = Number(today.slice(0,4)) + Number(suffix < today.slice(4));
+    const date = (year || String(inferred)) + suffix;
+    return validDay(date) ? date : '';
+  }
   const date = new Date(today);
   const weekday = weekdays.indexOf(token.replace(/^(next|this) /, ''));
   let days;
@@ -90,51 +114,64 @@ function resolveDay(token, today) {
 }
 
 const unknown = /^(?:i|we|you|they|he|she|it|someone|somebody|anyone|everyone|team|all|tbd|unknown|unassigned|action(?: item)?|todo|task)$/i;
-const named = /^@?([\p{L}][\p{L}\p{M}'-]*(?: [\p{L}][\p{L}\p{M}'-]*){0,2}) (will|must|needs? to|plans? to|can|could|should|might|may|shall) (.+)$/iu;
+const named = /^@?([\p{L}][\p{L}\p{M}'-]*(?: [\p{L}][\p{L}\p{M}'-]*){0,2}?) (will|must|needs? to|plans? to|can|could|should|might|may|shall|(?:has |have )?(?:agreed|promised|committed|volunteered) to|(?:has |have )?(?:taken|accepted) responsibility for|is responsible for|to) (.+)$/iu;
+const address = /^@?([\p{L}][\p{L}\p{M}'-]*(?: [\p{L}][\p{L}\p{M}'-]*)?), (?=please |(?:can|could|would) you )/iu;
+const revision = /^(?:([\p{L}'-]+)'s )?(?:(?:new|revised|updated) )?(?:deadline|due date) for (.+?) (?:is now|is|has moved to) (.+)$/iu;
 const rejected = /\b(?:won't|can't|cannot|couldn't|wouldn't|don't|didn't|not|never|cancelled|canceled|already)\b/i;
 /** @param {string} quote @param {number} line @param {string} today @param {boolean} useModel */
 function parseLine(quote, line, today, useModel) {
   const source = quote.trim().replace(/\s+/g, ' ').replace(/^[*-] /, '').replace(/[’‘]/g, "'");
   const header = source.match(/^(?:\[\d\d?:\d\d(?::\d\d)?\] )?@?([\p{L}\p{M} .'-]{1,60}): ?/u);
   const speaker = header?.[1].trim() || '';
-  const sentence = source.slice(header?.[0].length || 0)
-    .replace(/'ll\b/gi, ' will').replace(/[.!?]+$/, '');
+  const utterance = source.slice(header?.[0].length || 0).replace(/'ll\b/gi, ' will');
+  // Prefer a self-assignment over preceding context, retaining the whole source.
+  const sentence = (utterance.split(/[.!?] (?=I (?:will|shall|can|plan to) )/i).find(part => /^I (?:will|shall|can|plan to) /i.test(part)) || utterance)
+    .replace(/[.!?]+$/, '');
   if (!sentence || rejected.test(sentence)) return;
-  const prefix = sentence.match(/^(?:after|once|when) ([^,]+), /i);
+  const prefix = sentence.match(/^(?:after|once|when|if) ([^,]+), /i);
   const body = sentence.slice(prefix?.[0].length || 0)
     .replace(/^(?:actually|update|correction|instead)[,:] /i, '').replace(/ instead$/i, '');
 
   const hedge = /^(?:maybe|perhaps|probably|possibly|i think)[:,]? /i;
-  const words = body.replace(hedge, '');
-  const promise = words.match(named);
-  const request = words.match(/^(?:(?:can|could|would) (?:you|someone) |please |let me |let's |(?:todo|action item): )(.+)$/i);
+  const recipient = body.match(address);
+  const words = body.slice(recipient?.[0].length || 0).replace(hedge, '');
+  const change = words.match(revision);
+  const promise = /^(?:i|we) need (?:someone|somebody|anyone) to /i.test(words) ? null : words.match(named);
+  const request = words.match(/^(?:(?:can|could|would) (?:you|someone|we) |please |let me |let's |(?:we |i )?need (?:(?:someone|somebody|anyone) to )?|put me down for |(?:todo|action item): )(.+)$/i);
+  const assignment = words.match(/^(?:Can|Could|Would|can|could|would) @?(\p{Lu}[\p{L}'-]*) (.+)$/u);
   const task = /^(?:todo|action(?: item)?|task)$/i.test(speaker);
-  const score = useModel ? scoreLine(body) : 0;
-  const first = body.split(' ', 1)[0].toLowerCase();
   let action, owner = '', tentative = false;
-  if (promise) {
+  if (change) {
+    owner = change[1] || '';
+    action = change[2] + ' by ' + change[3].replace(/,? (?:moved|changed|revised) from .+$/i,'');
+    tentative = true;
+  } else if (promise) {
     const [, subject, modal, object] = promise;
-    if (/^(?:it|there|that|this|the|who|what|when|why|how)\b/i.test(subject) || /^be\b/i.test(object)) return;
-    if (useModel && scoreLine(object) <= -0.65 && score < 1) return;
+    if (/^(?:it|there|that|this|the|who|what|when|why|how)\b/i.test(subject)) return;
+    if (modal === 'to' && !/^\p{Lu}[\p{L}'-]*$/u.test(subject)) return;
+    if (/^be (?!able to )/i.test(object) || /^(?:might|may|could|should)$/i.test(modal) && /^have /i.test(object)) return;
     owner = /^i$/i.test(subject) ? speaker : subject;
     tentative = !/^(?:will|shall|must|needs? to)$/i.test(modal) || hedge.test(body)
       || /^(?:try|probably|maybe|possibly|hopefully)\b/i.test(object) || quote.trim().endsWith('?');
-    if (tentative && score < -0.5) return;
-    action = object;
-  } else if (request || task) {
-    if (!task && score < -0.5) return;
-    if (/^let me /i.test(words)) owner = speaker;
-    action = request?.[1] || words;
+    action = object.replace(/^be able to /i,'');
+  } else if (request || assignment || task) {
+    owner = recipient?.[1] || assignment?.[1] || '';
+    if (/^(?:let me |put me down for )/i.test(words)) owner = speaker;
+    action = request?.[1] || assignment?.[2] || words;
     tentative = true;
-  } else if (score >= 1 && model.get('^ ' + first) > 0 && !quote.trim().endsWith('?')) {
+  } else if (useModel && likelyImperative(words) && !quote.trim().endsWith('?')) {
     action = words;
     tentative = true;
   } else return;
 
+  // Avoid vetoing a known frame just because its domain nouns are unfamiliar.
+  const verb = action.split(' ',1)[0].toLowerCase();
+  if (useModel && !task && !change && (model.get('predicate ' + verb) || 0) < 0) return;
   if (unknown.test(owner) || /\b(?:or|and)\b/i.test(owner)) owner = '';
   const dates = [...action.matchAll(dateToken)];
   const due = dates.length === 1 ? resolveDay(dates[0][1].toLowerCase(), today) : '';
-  const work = action.replace(dateToken, '').trim().replace(/\s+/g, ' ');
+  const work = action.replace(dateToken, '').trim().replace(/\s+/g, ' ')
+    .replace(/,? (?:when you (?:get|have) (?:a chance|time)|if (?:that|it)'?s helpful)$/i, '');
   const dependencyMatch = work.match(/ (?:after|once|when|pending|depends on|blocked by|waiting for) (.+)$/i);
   const dependency = [prefix?.[1] || '', dependencyMatch?.[1] || ''].filter(Boolean)
     .map(value => value.replace(/^(a|an|the) /i, '')).join(' and ');
@@ -144,7 +181,7 @@ function parseLine(quote, line, today, useModel) {
   const deliverable = phrase.replace(/^\S+(?: (?:the|an|a))? */i, '');
   const confidence = tentative || !owner ? 'Low' : due ? 'High' : 'Medium';
   const reasons = [];
-  if (tentative) reasons.push(promise ? 'Tentative wording' : request || task ? 'Request or offer' : 'Possible task from local classifier');
+  if (tentative) reasons.push(change ? 'Proposed date change' : promise ? 'Tentative wording' : request || assignment || task ? 'Request or offer' : 'Possible task from local classifier');
   if (!owner) reasons.push('Confirm owner');
   if (!due) reasons.push(dates.length ? 'Clarify date' : 'No deadline');
   return {title, owner, due, deliverable, dependency, quote, line, confidence,

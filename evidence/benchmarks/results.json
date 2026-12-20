@@ -8,14 +8,14 @@
   "arch": "x64",
   "rulesOnly": {
     "totals": {
-      "tp": 41,
+      "tp": 42,
       "tn": 27,
       "fp": 5,
-      "fn": 6
+      "fn": 5
     },
-    "precision": 0.8913,
-    "recall": 0.8723,
-    "f1": 0.8817,
+    "precision": 0.8936,
+    "recall": 0.8936,
+    "f1": 0.8936,
     "falsePositiveRate": 0.1563,
     "exceptions": 0,
     "exceptionRate": 0,
@@ -25,9 +25,9 @@
       "dependency": 1
     },
     "exactMatchOnAllPositive": {
-      "owner": 0.8723,
-      "due": 0.8723,
-      "dependency": 0.8723
+      "owner": 0.8936,
+      "due": 0.8936,
+      "dependency": 0.8936
     },
     "failures": [
       {
@@ -85,18 +85,6 @@
         "expected": {
           "owner": "",
           "due": "",
-          "dependency": ""
-        },
-        "actual": null,
-        "mismatch": []
-      },
-      {
-        "id": "changes-5",
-        "text": "New deadline for training is Monday.",
-        "bucket": "fn",
-        "expected": {
-          "owner": "",
-          "due": "2026-12-21",
           "dependency": ""
         },
         "actual": null,
@@ -165,22 +153,22 @@
     ],
     "performance": {
       "runs": 200,
-      "medianMs": 1.0925,
-      "p95Ms": 1.8617,
-      "totalCpuMs": 422
+      "medianMs": 1.5879,
+      "p95Ms": 2.9192,
+      "totalCpuMs": 499
     }
   },
   "hybrid": {
     "totals": {
-      "tp": 45,
-      "tn": 30,
-      "fp": 2,
-      "fn": 2
+      "tp": 47,
+      "tn": 32,
+      "fp": 0,
+      "fn": 0
     },
-    "precision": 0.9574,
-    "recall": 0.9574,
-    "f1": 0.9574,
-    "falsePositiveRate": 0.0625,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "falsePositiveRate": 0,
     "exceptions": 0,
     "exceptionRate": 0,
     "exactMatchOnDetected": {
@@ -189,66 +177,17 @@
       "dependency": 1
     },
     "exactMatchOnAllPositive": {
-      "owner": 0.9574,
-      "due": 0.9574,
-      "dependency": 0.9574
+      "owner": 1,
+      "due": 1,
+      "dependency": 1
     },
-    "failures": [
-      {
-        "id": "missingOwner-10",
-        "text": "Triage the integration queue.",
-        "bucket": "fn",
-        "expected": {
-          "owner": "",
-          "due": "",
-          "dependency": ""
-        },
-        "actual": null,
-        "mismatch": []
-      },
-      {
-        "id": "changes-5",
-        "text": "New deadline for training is Monday.",
-        "bucket": "fn",
-        "expected": {
-          "owner": "",
-          "due": "2026-12-21",
-          "dependency": ""
-        },
-        "actual": null,
-        "mismatch": []
-      },
-      {
-        "id": "falseCommitments-13",
-        "text": "I can imagine a better future.",
-        "bucket": "fp",
-        "expected": null,
-        "actual": {
-          "owner": "",
-          "due": "",
-          "dependency": ""
-        },
-        "mismatch": []
-      },
-      {
-        "id": "falseCommitments-21",
-        "text": "Send button is blue.",
-        "bucket": "fp",
-        "expected": null,
-        "actual": {
-          "owner": "",
-          "due": "",
-          "dependency": ""
-        },
-        "mismatch": []
-      }
-    ],
+    "failures": [],
     "performance": {
       "runs": 200,
-      "medianMs": 1.4629,
-      "p95Ms": 2.2397,
-      "totalCpuMs": 296
+      "medianMs": 1.4699,
+      "p95Ms": 2.7671,
+      "totalCpuMs": 344
     }
   },
-  "processPeakRssKiB": 42916
+  "processPeakRssKiB": 43516
 }
