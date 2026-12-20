@@ -1,0 +1,22 @@
+[
+  {
+    "utc": "2026-12-20T12:08:35Z",
+    "model": "gpt-6-luna",
+    "effort": "high"
+  },
+  {
+    "utc": "2026-12-20T12:09:23Z",
+    "model": "gpt-6-luna",
+    "effort": "high"
+  },
+  {
+    "utc": "2026-12-20T12:10:16Z",
+    "model": "gpt-6-luna",
+    "effort": "high"
+  },
+  {
+    "utc": "2026-12-20T12:19:42Z",
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  }
+]
