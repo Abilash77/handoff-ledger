@@ -1,28 +1,21 @@
-# Submission brief
+# Handoff Ledger submission
 
-## Project
-Handoff Ledger
+| Requested item | Public link |
+| --- | --- |
+| Project | [GitHub repository](https://github.com/Abilash77/handoff-ledger) |
+| Engineering history | [Commits](https://github.com/Abilash77/handoff-ledger/commits/main/) and [AGENTS.md](https://github.com/Abilash77/handoff-ledger/blob/main/AGENTS.md) |
+| Codex Evidence Pack | [Eight stages and model settings](https://github.com/Abilash77/handoff-ledger/blob/v1.1.0/docs/evidence.md) |
+| Runnable release | [Handoff Ledger v1.1.0](https://github.com/Abilash77/handoff-ledger/releases/tag/v1.1.0) |
+| Automated checks | [GitHub Actions](https://github.com/Abilash77/handoff-ledger/actions/workflows/verify.yml) |
 
-## Problem
-When work moves between teams, a task can have an owner without the receiving person having accepted it. Missing acceptance and completion evidence make handoffs difficult to trust.
+## Short description
 
-## Solution
-Handoff Ledger provides a local-first workspace that separates assignment, acceptance and completion. It identifies overdue or unassigned work, records changes and exports a JSON snapshot.
+Someone accepts a Friday handoff. Then the deadline changes to Wednesday. Handoff Ledger catches the gap between the old agreement and the new request. It clears stale acceptance, records the revision, drafts a private follow-up and requires evidence to close the work. The demo runs locally in one browser file.
 
-## Demo script
-1. Open the overview and point to the overdue and unassigned counts.
-2. Select Unassigned, then edit the import mapping commitment.
-3. Assign an owner and record acceptance after confirmation.
-4. Set the status to Done without evidence to show the validation message.
-5. Add an evidence reference, save and inspect the activity log.
-6. Export the workspace JSON.
+## Demo
 
-## Engineering
-The app uses native browser modules and a Node.js server. Business rules have automated tests. Headless Chrome checks cover rendering, filtering, creation, persistence and responsive page width. GitHub Actions is configured to run tests and build checks.
+Use **Review launch checklist**. Change its deadline, save, then show the new request under **Draft follow-ups**. Point out both dates in **Activity log**. Finish by showing how completion requires renewed acceptance and proof.
 
-## Submission checklist
-- Publish the repository publicly and confirm the commit history and AGENTS.md are visible.
-- Attach the runnable release archive or provide a hosted URL.
-- Include docs/evidence.md and add the actual session reasoning-effort setting if available.
-- Confirm the organizer's eight stage names and the workshop-based deadline.
-- Complete the organizer's submission form.
+## What the evidence shows
+
+The [regression replay](replay.txt) runs the same Chrome scenario against two commits. It reproduces the old problem and checks the correction. The examples are synthetic and no claims about real-world adoption or time saved are made.
