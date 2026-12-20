@@ -1,0 +1,13 @@
+Handoff Ledger v1.0.0
+
+Requires Node.js 20 or newer.
+Extract this archive, open a terminal in the extracted folder, and run:
+
+  node server.mjs
+
+Open http://127.0.0.1:3000 in your browser.
+Press Ctrl+C in the terminal to stop the server.
+Set PORT to use a different port.
+
+The sample workspace is stored in your browser. Changes remain on that device.
+Use Export to download a JSON snapshot.
