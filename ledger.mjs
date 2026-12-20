@@ -18,16 +18,21 @@ export function blank(id) {
 export function termsKey(x) {
   return JSON.stringify([x.title,x.owner,x.due,x.lane,x.deliverable,x.unresolved,[...x.deps].sort()]);
 }
+/** @param {string} value */
+export function visible(value) {
+  return value.normalize('NFKC').replace(/[\p{Default_Ignorable_Code_Point}\p{Cc}]/gu,'').trim().replace(/\s+/g,' ').toLowerCase();
+}
 /** @param {Item} x */
 export function validateItem(x) {
+  if (!visible(x.title)) throw Error('Enter visible work to track.');
   if (!x.title.trim() || x.title.length>120 || !x.id) throw Error('Enter a title of 1 to 120 characters.');
   if (!['Open','In progress','Done'].includes(x.status) || !['approved','rejected','pending'].includes(x.decision)) throw Error('Invalid state.');
   if (x.due && (!/^\d{4}-\d{2}-\d{2}$/.test(x.due) || !Number.isFinite(Date.parse(x.due)) || new Date(x.due).toISOString().slice(0,10)!==x.due)) throw Error('Check the deadline.');
-  if (x.acceptedAt && (!x.owner.trim() || !Number.isFinite(Date.parse(x.acceptedAt)))) throw Error('Acceptance requires a named owner and date.');
-  if (x.status==='Done' && (!x.acceptedAt || !x.evidence.trim())) throw Error('Confirm owner acceptance and add evidence before claiming completion.');
+  if (x.acceptedAt && (!visible(x.owner) || !Number.isFinite(Date.parse(x.acceptedAt)))) throw Error('Acceptance requires a named owner and date.');
+  if (x.status==='Done' && (!x.acceptedAt || !visible(x.evidence.replace(/^Note · /,'')))) throw Error('Confirm owner acceptance and add evidence before claiming completion.');
   if (x.decision!=='pending') {
-    if (x.status!=='Done' || !x.reviewer.trim() || !x.verdictNote.trim()) throw Error('A claim, reviewer and decision reason are required.');
-    if (x.owner.trim().toLowerCase()===x.reviewer.trim().toLowerCase()) throw Error('The reviewer must differ from the owner.');
+    if (x.status!=='Done' || !visible(x.reviewer) || !visible(x.verdictNote)) throw Error('A claim, reviewer and decision reason are required.');
+    if (visible(x.owner)===visible(x.reviewer)) throw Error('The reviewer must differ from the owner.');
   }
   if (new Set(x.deps).size!==x.deps.length || x.deps.includes(x.id)) throw Error('Invalid prerequisite.');
 }
@@ -59,7 +64,7 @@ export function judge(item,decision,reviewer,reason,blocked) {
 /** @param {string} text @param {string} kind */
 export function reference(text,kind) {
   const value=text.trim();
-  if (!value) throw Error('Enter a reference.');
+  if (!visible(value)) throw Error('Enter a visible reference.');
   if (kind==='Note') return 'Note · '+value;
   if (!['URL','Document','Commit','Pull request'].includes(kind)) throw Error('Choose an evidence type.');
   let u;

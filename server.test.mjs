@@ -15,6 +15,7 @@ test('local server serves the app and rejects unknown paths', async t=>{
     assert.ok(response.headers.get('content-type').includes(type));
     assert.ok((await response.text()).length);
   }
+  assert.deepEqual(await (await fetch(url+'/health')).json(),{status:'ok'});
   assert.equal((await fetch(url+'/package.json')).status,404);
   assert.equal((await fetch(url+'/',{method:'POST'})).status,404);
 });

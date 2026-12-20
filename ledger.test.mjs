@@ -27,6 +27,10 @@ test('revisions invalidate decisions while private notes preserve approval',()=>
   assert.equal(edit({deliverable:'extra work'}).evidence,'');
 });
 test('reject unsupported evidence destinations and malformed records',()=>{
+  assert.throws(()=>reference('\u200b','Note'));
+  assert.throws(()=>validateItem({...completed,evidence:'Note · \u200b'}));
+  assert.throws(()=>judge(completed,'approved','Ｄｅｖ','Reviewed',false));
+  assert.throws(()=>judge(completed,'approved','Priya','\u2060',false));
   for(const url of ['javascript:alert(1)','http://example.com','https://user:pwd@example.com']) assert.throws(()=>reference(url,'URL'));
   assert.throws(()=>reference('https://github.com.example.org/org/repo/pull/2','Pull request'));
   assert.ok(reference('https://github.com/org/repo/pull/2','Pull request'));

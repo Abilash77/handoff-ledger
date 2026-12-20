@@ -73,7 +73,7 @@ function showDialog(heading,...nodes){
 
 const legacy='handoff-ledger-workspace-v1';
 const keys={demo:'handoff-demo-v2',personal:'handoff-personal-v2'};
-let mode='demo',db,raw,protectedData=false;
+let mode='demo',db,raw,protectedData=false,temporaryEdits=false;
 let page='overview',report,focusId='',drafts=[],batch=null,filter='',scanTime='';
 const pages={overview:'Overview',inbox:'Inbox',commitments:'Commitments',graph:'Dependency graph',evidence:'Evidence',risks:'Risk intelligence',timeline:'Timeline',automation:'Automation'};
 const marks=['◫','↓','≡','⑂','✓','!','◷','↻'];
@@ -93,6 +93,7 @@ function demo(){
 }
 function load(){
   protectedData=false;
+  temporaryEdits=false;
   try{
     raw=localStorage.getItem(keys[mode]);
     if(raw!==null) db=assertWorkspace(JSON.parse(raw));
@@ -124,8 +125,11 @@ function save(next){
       const encoded=JSON.stringify(next);
       localStorage.setItem(keys[mode],encoded);
       raw=encoded;
-    }catch{protectedData=true;storageWarning();}
-  }
+    }catch(err){
+      if(err.message==='Concurrent change')throw Error('Another tab changed this workspace. Save your draft separately and reload before retrying. Nothing was overwritten.');
+      throw Error('Save failed. Browser storage may be full. Your changes are still in the form.');
+    }
+  }else temporaryEdits=true;
   db=next;
 }
 function refresh(){
@@ -153,6 +157,7 @@ function render(){
   const switcher=select([['demo','Demo workspace'],['personal','My workspace']],mode,'workspace');
   switcher.setAttribute('aria-label','Select workspace');
   switcher.onchange=()=>{
+    if((temporaryEdits||drafts.length) && !confirm('Switch workspaces and discard any temporary changes and pending suggestions?')){switcher.value=mode;return;}
     mode=switcher.value; drafts=[];batch=null;
     try{localStorage.setItem('handoff-mode',mode);}catch{}
     load();go('overview');
@@ -279,7 +284,7 @@ function inbox(){
   function run(){
     invalidate();
     if(!date.value || !text.value.trim())throw Error('Enter your conversation and its meeting date.');
-    if(new Blob([text.value]).size>49152 || text.value.split(/[\r\n]/).length>500) throw Error('Use up to 500 lines and 48 KiB per batch.');
+    if(new Blob([text.value]).size>49152 || text.value.split(/\r\n?|\n/).length>500) throw Error('Use up to 500 lines and 48 KiB per batch.');
     const started=performance.now();
     const found=extract(text.value,date.value);
     if(found.length>100)throw Error('More than 100 suggestions. Split the conversation into smaller batches.');
@@ -289,7 +294,8 @@ function inbox(){
     for(const x of drafts){
       if(!x.unresolved)continue;
       const matches=[...drafts,...db.items].filter(y=>x!==y && y.deliverable.toLowerCase()===x.unresolved.toLowerCase());
-      if(matches.length===1){x.deps=[matches[0].id];x.unresolved='';}
+      x.dependencyText=x.unresolved;
+      if(matches.length===1){x.deps=[matches[0].id];x.unresolved='';x.inferred=true;}
     }
     draw();
   }
@@ -298,7 +304,15 @@ function inbox(){
     if(!included.length) throw Error('Select at least one suggestion.');
     if(included.length+db.items.length>250)throw Error('The workspace supports 250 commitments.');
     const next=structuredClone(db);
-    const items=included.map(({include,...x})=>({...x,updatedAt:now()}));
+    for(const x of included){
+      if(!x.inferred)continue;
+      const choices=[...included,...db.items].filter(y=>y!==x && y.deliverable.toLowerCase()===x.dependencyText.toLowerCase());
+      if(choices.length!==1 || choices[0].id!==x.deps[0]){
+        x.inferred=false;x.deps=[];x.unresolved=x.dependencyText;
+        draw();throw Error('A suggested prerequisite changed. Review the restored external blocker.');
+      }
+    }
+    const items=included.map(({include,inferred,dependencyText,...x})=>({...x,updatedAt:now()}));
     next.items.unshift(...items);
     for(const x of items){
       validateItem(x);
@@ -321,15 +335,27 @@ function inbox(){
       x.original??=[x.title,x.owner||'No owner',x.due||'No deadline',x.deliverable,x.unresolved].filter(Boolean).join(' · ');
       const take=input(x.include,'checkbox');take.onchange=()=>x.include=take.checked;
       const form=box('pair');
+      let blocker;
       for(const [k,label] of [['title','Promise'],['owner','Owner'],['due','Due date'],['deliverable','Deliverable'],['unresolved','External blocker']]){
         const ctl=input(x[k],k==='due'?'date':'text');
         if(k==='title')ctl.maxLength=120;
         if(!x[k])ctl.placeholder=k==='owner'?'Owner needed':'Optional';
-        ctl.oninput=()=>x[k]=ctl.value.trim();
+        if(k==='unresolved')blocker=ctl;
+        ctl.oninput=()=>{
+          x[k]=ctl.value.trim();
+          if(k==='title'||k==='owner'){
+            for(const option of container.querySelectorAll('option'))if(option.value===x.id)option.textContent=x.title+' · '+(x.owner||'Unassigned');
+          }
+        };
         form.append(field(label,ctl));
       }
       const dep=select([['','No linked prerequisite'],...opt([...drafts,...db.items].filter(y=>y.id!==x.id))],x.deps[0]||'');
-      dep.onchange=()=>x.deps=dep.value?[dep.value]:[];
+      dep.onchange=()=>{
+        x.inferred=false;
+        x.deps=dep.value?[dep.value]:[];
+        if(!dep.value && x.dependencyText && !x.unresolved)blocker.value=x.unresolved=x.dependencyText;
+        else if(dep.value && x.dependencyText===x.unresolved)blocker.value=x.unresolved='';
+      };
       form.append(field('Waits for',dep));
       const risk=flags.get(x.id).risks.filter(v=>v!=='Awaiting acceptance');
       container.append(box('panel candidate',box('between',check('Include',take),badge(x.source.confidence+' confidence',x.source.confidence==='High'?'mint':'amber')),
@@ -378,6 +404,9 @@ function edit(prior){
     else next.items.unshift(saved);
     const diff=changes(prior,saved);
     if(changed)diff.push('Current terms revised. Previous approval cleared.');
+    if(x.unresolved!==saved.unresolved)diff.push('External blocker changed from '+(x.unresolved||'none')+' to '+(saved.unresolved||'none'));
+    const names=ids=>ids.map(id=>byId(id).title).join(', ')||'none';
+    if(names(x.deps)!==names(saved.deps))diff.push('Prerequisites changed from '+names(x.deps)+' to '+names(saved.deps));
     if(prior && prior.deliverable!==saved.deliverable)diff.push('Deliverable changed to '+saved.deliverable);
     if(saved.acceptedAt!==x.acceptedAt)diff.push(saved.acceptedAt?'Accepted by '+saved.owner:'Previous acceptance cleared');
     if(!prior || saved.status!==x.status)diff.push('Status '+saved.status);
@@ -419,6 +448,7 @@ function evidence(){
   const r=analysis(x);
   const panel=box('panel',box('between',title('Current agreement'),state(x)),field('Commitment',choose),
     muted((x.owner||'No owner')+' · '+(x.due||'No deadline')+' · '+(x.deliverable||x.title)));
+  panel.append(muted('Handoff · '+(x.lane||'Unspecified')),muted('Prerequisites · '+([...x.deps.map(id=>byId(id).title),x.unresolved].filter(Boolean).join(', ')||'None')));
   if(x.source)panel.append(sourceCard(x.source));
   if(r.blocked)panel.append(el('p','error','Blocked. Resolve upstream evidence or external dependencies before verification.'));
   if(!x.owner)panel.append(button('Assign owner',()=>edit(x)));
@@ -457,6 +487,7 @@ function evidence(){
       const next=structuredClone(db);
       const updated=judge(x,outcome,reviewer.value,reason.value,r.blocked);
       next.items[next.items.findIndex(y=>y.id===x.id)]=updated;
+      if(outcome==='approved' && !analyze(next.items,day()).get(x.id).verified)throw Error('The current evidence does not satisfy the review requirements.');
       record(next,updated,outcome==='approved'?'Verified':'Rejected',updated.reviewer+' · '+updated.verdictNote);
       save(next);go('evidence',x.id);notify(outcome==='approved'?'Verified by '+updated.reviewer+'. Dependency status updated.':'Evidence rejected. The commitment stays open for review.');
     }
@@ -511,6 +542,7 @@ try{
   const selected=localStorage.getItem('handoff-mode');
   if(selected==='personal' || (selected===null && localStorage.getItem(legacy)!==null))mode='personal';
 }catch{}
+window.addEventListener('beforeunload',e=>{if(temporaryEdits){e.preventDefault();e.returnValue=true;}});
 load();render();
 setInterval(()=>{
   if(!db.settings.monitor || $('modal').open)return;
