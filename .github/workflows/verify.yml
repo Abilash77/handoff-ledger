@@ -15,6 +15,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npm run lint
+      - run: node scripts/links.mjs
       - run: npm test
       - run: npm run evaluate
       - run: node build.mjs
