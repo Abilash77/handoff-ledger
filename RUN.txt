@@ -1,7 +1,8 @@
-Handoff Ledger v1.0.0
+Handoff Ledger v1.1.0
 
-Requires Node.js 20 or newer.
-Extract this archive, open a terminal in the extracted folder, and run:
+Open Handoff-Ledger.html directly in a modern browser. No setup is required.
+For a stable local origin, you can instead use Node.js 20 or newer.
+Extract this archive, open a terminal in the extracted folder and run
 
   node server.mjs
 

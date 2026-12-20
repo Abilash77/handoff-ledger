@@ -6,11 +6,21 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - run: node --test
       - run: node build.mjs
       - run: node --check app.mjs
       - run: node --check dist/server.mjs
+      - name: Check offline and served pages in Chrome
+        run: |
+          export BROWSER_PATH="$(command -v google-chrome)"
+          node scripts/browser-check.mjs
+          node scripts/interaction-check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Handoff-Ledger
+          path: dist/Handoff-Ledger.html
+          if-no-files-found: error
