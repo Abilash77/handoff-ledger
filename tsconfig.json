@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "allowJs": true, "checkJs": true, "noEmit": true,
+    "strict": true, "target": "ES2022", "module": "ESNext"
+  },
+  "include": ["ledger.mjs", "graph.mjs"]
+}
