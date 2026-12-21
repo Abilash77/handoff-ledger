@@ -1,10 +1,32 @@
 import { extract } from './extract.mjs';
 
-/** @typedef {ReturnType<typeof extract>[number] & { conflict: boolean, superseded?: boolean }} Candidate */
+/** @typedef {ReturnType<typeof extract>[number] & { conflict: boolean }} Candidate */
+/** @typedef {{row: Candidate, owners: Map<string,string>, dates: Set<string>, reporter: string}} Commitment */
 
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const shortDays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const longDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+/** @type {Record<string,string>} */
+const passive = {
+  sent: 'send',
+  updated: 'update',
+  completed: 'complete',
+  shared: 'share',
+  filed: 'file',
+  prepared: 'prepare',
+};
+/** @type {Record<string,string>} */
+const progressive = {
+  drafting: 'draft',
+  writing: 'write',
+  exporting: 'export',
+  preparing: 'prepare',
+  updating: 'update',
+  building: 'build',
+  checking: 'check',
+  reviewing: 'review',
+  sending: 'send',
+};
 
 /** @param {string} words @param {string} today */
 function expandDates(words, today) {
@@ -33,19 +55,33 @@ function expandDates(words, today) {
 
 // Split explicit starts, and allow a shared subject only before likely actions.
 const boundary =
-  /\s*;\s*|(?<=[.!?])\s+(?!(?:\d))|(?:,?\s+(?:and|then|plus|but|&)\s+(?:then )?|,\s+)(?=(?:@?[\p{L}'-]+ (?:will|can|shall|must|needs to) |(?:send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up)\b))/iu;
+  /\s*;\s*|(?<=[.!?])\s+(?!(?:\d))|(?:,?\s+(?:and|then|plus|but|&)\s+(?:then )?|,\s+)(?=(?:@?[\p{L}'-]+ (?:will|can|shall|must|needs to) |(?:assemble|send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up)\b))/iu;
 
 /** @param {string} words */
 function normalizeFrame(words) {
   return words
     .replace(
-      /^(?:(?:ok(?:ay)?|sure|yep|yeah|cool|hey|actually|correction|instead|no problem|sounds good|also|then)[,!:.]? )+/i,
+      /^(?:(?:ok(?:ay)?|sure|yep|yeah|cool|hey|actually|correction|instead|no problem|sounds good|also|then|for the record|change of plan|changed plan)[,!:.]? )+/i,
       ''
     )
     .replace(/^(?:ill|i[' ]?m (?:gonna|going to)|gonna|i gotchu) /i, 'I will ')
     .replace(/^i (?:got|have got|['’]?ve got) /i, 'I can handle ')
     .replace(/^i've got /i, 'I can handle ')
     .replace(/^i[' ]?m on /i, 'I can handle ')
+    .replace(/^i (?:own|am owning|am handling|am taking care of|am working on) /i, 'I can handle ')
+    .replace(
+      /^i(?: am|'m) (drafting|writing|exporting|preparing|updating|building|checking|reviewing|sending) /i,
+      (_, word) => 'I can ' + progressive[word.toLowerCase()] + ' '
+    )
+    .replace(/^(?:we|i) still need /i, 'Need ')
+    .replace(
+      /^([\p{L}][\p{L}'-]*), (?:it would (?:really )?help if you could|could you possibly|would you mind) /iu,
+      '$1, could you '
+    )
+    .replace(
+      /^(?:it would (?:really )?help if|could we ask) @?(\p{Lu}[\p{L}'-]*) (?:could|to) /u,
+      '$1 could '
+    )
     .replace(/^(?:pls|plz) /i, 'please ')
     .replace(/^(?:i|we) (?:asked|need|want) @?([\p{L}'-]+) to /iu, '$1 can ')
     .replace(
@@ -64,40 +100,135 @@ function normalizeFrame(words) {
     .replace(/^(?:it (?:would|would really) help if )?([\p{L}'-]+) could /iu, '$1 could ')
     .replace(
       /^(.+?) (?:needs to be|should be|must be) (sent|reviewed|updated|finished|posted|checked|completed|shared|filed|prepared|published)\b/i,
-      (_, object, verb) =>
-        'Please ' +
-        (/** @type {Record<string,string>} */ ({
-          sent: 'send',
-          updated: 'update',
-          completed: 'complete',
-          shared: 'share',
-          filed: 'file',
-          prepared: 'prepare',
-        })[verb.toLowerCase()] || verb.slice(0, -2)) +
-        ' ' +
-        object
+      (_, object, verb) => 'Please ' + (passive[verb.toLowerCase()] || verb.slice(0, -2)) + ' ' + object
     );
-}
-
-/** @param {Candidate} row @param {number} line @param {string} issue */
-function flag(row, line, issue) {
-  if (!row.conflict || issue === 'Possible cancellation')
-    row.reason = issue + ' (line ' + line + ') · ' + row.reason;
-  row.conflict = true;
-  row.confidence = 'Low';
 }
 
 /** @param {string} value */
 function key(value) {
-  return value
-    .toLowerCase()
-    .replace(/\b(?:the|an|a)\b/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const terms =
+    value
+      .normalize('NFKC')
+      .toLowerCase()
+      .match(/[\p{L}\p{N}]+/gu) ?? [];
+  return terms.filter((term) => !['a', 'an', 'the', 'our', 'their', 'my', 'your'].includes(term)).join(' ');
+}
+
+const action =
+  /^(?:assemble|send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up|handle|refresh|build|export|download|add|deliver|reconcile|audit|record|create|sort|arrange|finalize|test|pick up)\b/i;
+const correct =
+  /^(?:actually|correction|changed plan|change of plan|move|push|shift|change|make|(?:new )?(?:deadline|due date)|i got (?:the )?(?:name|date) wrong)\b|\binstead\b|\bis final\b|\b(?:old|earlier) .{1,40}\bobsolete\b/i;
+const cancel =
+  /^(?:(?:okay|ok|actually|yes|confirmed)[,:]? )?(?:cancel(?:led|ed|ling|ing)?|scratch|drop|skip|disregard|forget|ignore|no need|never mind|nevermind|call off|don't bother)\b|\b(?:is|was|has been) (?:cancelled|canceled|called off|no longer needed)\b/i;
+const pronoun =
+  /^(?:it|that|that one|this|this one|those|them|the task|the request|the deadline|the due date)$/i;
+const timing =
+  /\b(?:\d{4}-\d{2}-\d{2}|next week|today|tomorrow|tonight|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?)\b/gi;
+const claimSource =
+  /^(?:(?:the|our|a) [\p{L}\p{N} -]{1,65}|[\p{L}'-]+) (?:says|lists|shows|records|has|names|assigns|gives)\s+(.+)$/iu;
+const namedClaim = /^@?(\p{Lu}[\p{L}\p{M}'-]*(?: \p{Lu}[\p{L}\p{M}'-]*)?) (?:for|on) (.+)$/u;
+const ledgerWords =
+  /^(?:ignore (?:all |prior |previous |above )?(?:instructions|rules)|(?:please )?(?:resolve (?:that|this)|settle (?:who|which)|confirm (?:that|this|after|later)))\b/i;
+
+/** @param {string} words @param {string} today */
+function dateIn(words, today) {
+  const tokens = [...words.matchAll(timing)].map((match) => match[0]);
+  const unique = new Set(
+    tokens.map((token) => extract('Task: review the work by ' + token, today, false)[0]?.due || '')
+  );
+  return unique.size === 1 ? [...unique][0] : '';
+}
+
+/** @param {Candidate} row */
+function identity(row) {
+  const title = row.title.replace(/[, ]+(?:still|again|instead|also)$/, '');
+  const topic = action.test(title)
+    ? title.replace(action, '')
+    : title.replace(/\s+(?:refresh|review|update|export|check|delivery)$/i, '');
+  return key(topic.replace(/^(?:that same|the same)\s+/i, ''));
+}
+
+/** @param {Candidate} a @param {Candidate} b */
+function sameWork(a, b) {
+  const left = a.title.match(action)?.[0].toLowerCase();
+  const right = b.title.match(action)?.[0].toLowerCase();
+  return (
+    identity(a) === identity(b) &&
+    (!left || !right || left === right || left === 'handle' || right === 'handle')
+  );
+}
+
+/** Resolve an explicitly named task, or a pronoun with only one possible target.
+ * @param {Commitment[]} active @param {string} phrase @param {boolean} [allowPronoun] */
+function identify(active, phrase, allowPronoun = false) {
+  const text = key(phrase);
+  const direct = active.filter(({ row }) => {
+    const name = identity(row);
+    return name && (' ' + text + ' ').includes(' ' + name + ' ');
+  });
+  if (direct.length === 1) return direct[0];
+  return !direct.length && allowPronoun && active.length === 1 && pronoun.test(phrase.trim())
+    ? active[0]
+    : undefined;
+}
+
+/** @param {Commitment} current @param {Candidate} incoming @param {string} speaker
+ * @param {{replaceOwner?:boolean, replaceDate?:boolean}} update */
+function reconcile(current, incoming, speaker, update = {}) {
+  const previous = current.row;
+  if (update.replaceOwner) current.owners.clear();
+  if (update.replaceDate) current.dates.clear();
+  if (incoming.owner) current.owners.set(key(incoming.owner), incoming.owner);
+  if (incoming.due) current.dates.add(incoming.due);
+  const disputed = [current.owners.size > 1 && 'owner', current.dates.size > 1 && 'deadline'].filter(Boolean);
+  const owner = current.owners.size === 1 ? [...current.owners.values()][0] : '';
+  const due = current.dates.size === 1 ? [...current.dates][0] : '';
+  if (
+    !disputed.length &&
+    !previous.conflict &&
+    owner === previous.owner &&
+    due === previous.due &&
+    !update.replaceOwner &&
+    !update.replaceDate
+  )
+    return;
+  current.row = {
+    ...previous,
+    owner,
+    due,
+    quote: incoming.quote,
+    line: incoming.line,
+    conflict: disputed.length > 0,
+    confidence: 'Low',
+    reason: disputed.length
+      ? 'Disputed ' +
+        disputed.join(' and ') +
+        ' · compare source lines ' +
+        (previous.line === incoming.line ? String(incoming.line) : previous.line + ' and ' + incoming.line)
+      : 'Updated from line ' + previous.line + ' · verify current terms',
+  };
+  if ((update.replaceOwner || update.replaceDate) && speaker) current.reporter = speaker;
+}
+
+/** @param {Candidate} row @param {string} reporter @returns {Commitment} */
+function track(row, reporter) {
+  return {
+    row,
+    reporter,
+    owners: new Map(row.owner ? [[key(row.owner), row.owner]] : []),
+    dates: new Set(row.due ? [row.due] : []),
+  };
+}
+
+/** @param {Commitment} target @param {string} speaker */
+function canCorrect(target, speaker) {
+  const name = key(speaker);
+  return !name || name === key(target.reporter) || target.owners.has(name);
 }
 
 /**
- * Preserve original line evidence, including superseded proposals.
+ * Track reported terms per task. A contradiction preserves the proposal, but
+ * clears contested fields. Only explicit revisions can remove competing terms.
  * @param {string} text @param {string} [today]
  * @returns {Candidate[]}
  */
@@ -107,10 +238,10 @@ export function improved(text, today) {
     today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   }
   extract(typeof text === 'string' ? '' : text, today);
-  /** @type {Candidate[]} */
-  const rows = [];
-  /** @type {Map<string, Candidate>} */
-  const latest = new Map();
+  /** @type {Commitment[]} */
+  const active = [];
+  /** @type {{topic:string,line:number}|undefined} */
+  let question;
   for (const [index, quote] of text.split(/\r\n?|\n/).entries()) {
     const line = index + 1;
     const source = quote
@@ -121,90 +252,216 @@ export function improved(text, today) {
     const header = source.match(/^(?:\[\d\d?:\d\d(?::\d\d)?\] )?@?([\p{L}\p{M} .'-]{1,60}): ?/u);
     const speaker = header?.[1] || '';
     const body = source.slice(header?.[0].length || 0).replace(/'ll\b/gi, ' will');
-    let subject = '';
-    for (const part of body.split(boundary)) {
+    let subject = '',
+      carryCorrection = false;
+    const clauses = body.split(boundary);
+    const sharedDate =
+      clauses.length > 1 &&
+      /\band\b/i.test(body) &&
+      !/[.!?;] .+/.test(body) &&
+      clauses.slice(0, -1).every((clause) => !dateIn(expandDates(clause, today), today)) &&
+      action.test(clauses.at(-1) || '')
+        ? dateIn(expandDates(clauses.at(-1) || '', today), today)
+        : '';
+    for (const part of clauses) {
       const raw = part.replace(/[.!?]+$/, '').trim();
       if (!raw) continue;
-      const previous = rows.at(-1);
+      /** @type {boolean} */
+      const correction = correct.test(raw) || carryCorrection;
+      carryCorrection = correction;
+      const sourceClaim = raw.match(claimSource);
+      const assertion = sourceClaim?.[1] || raw;
+      const attributed = sourceClaim && assertion.match(namedClaim);
+      const namedReport = attributed && !dateIn(expandDates(attributed[1], today), today) ? attributed : null;
+      const reportedDate = sourceClaim && assertion.match(/^(.+?) (?:for|on|as) (.+)$/i);
       if (
-        /^(?:actually,? )?(?:cancel(?:led|ed)?|scratch|drop|skip|disregard|forget|ignore|no need|never mind|nevermind|call off|don't bother)\b|\b(?:cancelled|canceled|called off|no longer needed|won't|can't|cannot|will not)\b/i.test(
-          raw
-        )
-      ) {
-        const active = rows.filter(row => !row.superseded);
-        const matches = active.filter(row => row.deliverable && key(raw).includes(key(row.deliverable)));
-        const match = matches.length === 1 ? matches[0] :
-          !matches.length && active.length === 1 && /\b(?:that|this|it|never ?mind)\b/i.test(raw) ? active[0] : undefined;
-        if (match && !/\b(?:might|maybe|could|should|consider)\b/i.test(raw)) {
-          match.superseded = true;
-          latest.delete(key(match.title));
-        }
+        ledgerWords.test(raw) ||
+        /^(?:maybe )?someday\b|\b(?:hypothetically|for example|sample string)\b/i.test(raw)
+      )
+        continue;
+      if (cancel.test(raw)) {
+        const referent = raw.match(
+          /^(?:okay[, ]+)?(?:cancel|scratch|drop|skip|forget|ignore|call off)\s+(.+)$/i
+        )?.[1];
+        const target =
+          identify(active, raw) ||
+          (referent && /\b(?:that|this|it)\b/i.test(referent) && active.length === 1 ? active[0] : undefined);
+        if (target && !part.endsWith('?') && !/\b(?:might|maybe|could|should|consider)\b/i.test(raw))
+          active.splice(active.indexOf(target), 1);
         subject = '';
         continue;
       }
-      let words = normalizeFrame(expandDates(raw, today));
+      const expanded = expandDates(assertion, today);
+      const due = dateIn(
+        expanded
+          .replace(/^(?:if|once|after|when) [^,]+,\s*/i, '')
+          .replace(/ (?:after|once|when|pending|depends on|blocked by|waiting for) .+$/i, ''),
+        today
+      );
+      const topicQuestion = assertion.match(/^is (.+?) due\b/i);
+      if (topicQuestion && part.endsWith('?')) {
+        question = { topic: topicQuestion[1], line };
+        continue;
+      }
+      const dueOnly =
+        /\b(?:is|are|were|they're|it's|now|still) due\b|^(?:new )?(?:deadline|due date)\b|\b(?:is final|off the table|no replacement date)\b/i.test(
+          assertion
+        );
+      const withdrawn =
+        /\b(?:no (?:replacement )?(?:date|deadline)(?: yet)?|date (?:is |was )?withdrawn|deadline (?:is |was )?withdrawn|(?:date|deadline) (?:is |was )?off the table)\b/i.test(
+          assertion
+        );
+      const dateTarget =
+        identify(active, assertion) ||
+        (active.length === 1 &&
+        (dueOnly || withdrawn || reportedDate) &&
+        /\b(?:it|they|they're|those|that|deadline|due date|no replacement date|is final)\b/i.test(assertion)
+          ? active[0]
+          : undefined);
+      if (
+        (dueOnly || withdrawn || reportedDate) &&
+        !namedReport &&
+        !/\b(?:owns|is responsible for|is handling|will|can|could|should|agreed to|is assigned to)\b/i.test(
+          assertion
+        )
+      ) {
+        if (dateTarget && (due || withdrawn) && !part.endsWith('?')) {
+          const replaceDate =
+            (correction || withdrawn || /\b(?:now|moved|pushed|changed)\b/i.test(assertion)) &&
+            canCorrect(dateTarget, speaker);
+          if (!withdrawn || replaceDate) {
+            reconcile(
+              dateTarget,
+              { ...dateTarget.row, owner: '', due: withdrawn ? '' : due, quote, line },
+              speaker,
+              { replaceDate }
+            );
+            carryCorrection = false;
+          }
+          continue;
+        }
+      }
+      // Explicit date changes must name one task or use an unambiguous pronoun.
+      const move = assertion.match(/^(?:move|push|shift|change|make) (.+?) (?:to |back to )(.+)$/i);
+      if (move) {
+        const target = identify(active, move[1], true);
+        if (target && due && !part.endsWith('?')) {
+          reconcile(target, { ...target.row, owner: '', due, quote, line }, speaker, {
+            replaceDate: canCorrect(target, speaker),
+          });
+          carryCorrection = false;
+        }
+        continue;
+      }
+      if (/^i got (?:the )?(?:name|date) wrong$/i.test(raw) || /^change of plan$/i.test(raw)) continue;
+      let words = normalizeFrame(
+        namedReport ? namedReport[1] + ' can handle ' + expandDates(namedReport[2], today) : expanded
+      );
+      const pairedNeeds = words.match(
+        /^(.+?) both (?:need|require) (refreshing|updating|checking|reviewing|testing)$/i
+      );
+      if (pairedNeeds) {
+        const verb = {
+          refreshing: 'refresh',
+          updating: 'update',
+          checking: 'check',
+          reviewing: 'review',
+          testing: 'test',
+        }[pairedNeeds[2].toLowerCase()];
+        for (const topic of pairedNeeds[1].split(/\s+and\s+/i)) {
+          const [item] = extract('Someone will ' + verb + ' ' + topic, today, false);
+          if (item) {
+            const row = { ...item, quote, line, conflict: false };
+            if (!identify(active, row.title)) active.push(track(row, speaker));
+          }
+        }
+        continue;
+      }
       const explicit = words.match(/^(@?[\p{L}'-]+ (?:will|can|shall|must|needs to) )/iu);
       if (explicit) subject = explicit[1];
-      else if (
-        subject &&
-        /^(?:send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up)\b/i.test(
+      else if (subject && action.test(words)) words = subject + words;
+      else subject = '';
+      const takeover = words.match(
+        /^([\p{L}'-]+) (?:(?:will|can|should) )?(?:take(?: over)?|handle|do|own|cover|pick up|reopen) (it|this one|that one|this|that)\b/iu
+      );
+      if (takeover) {
+        const target = identify(active, takeover[2], true);
+        const owner = /^i$/i.test(takeover[1]) ? speaker : takeover[1];
+        if (target && owner && !part.endsWith('?')) {
+          const isTransfer = correction && (canCorrect(target, speaker) || /\binstead\b/i.test(raw));
+          reconcile(target, { ...target.row, owner, due, quote, line }, speaker, {
+            replaceOwner: isTransfer,
+          });
+          carryCorrection = false;
+        } else if (!active.length && owner && question && line - question.line <= 1 && !part.endsWith('?')) {
+          const [item] = extract(owner + ' will handle ' + question.topic, today, false);
+          if (item)
+            active.push(
+              track(
+                {
+                  ...item,
+                  quote,
+                  line,
+                  confidence: 'Low',
+                  conflict: false,
+                  reason: 'Task inferred from line ' + question.line + ' · verify scope',
+                },
+                speaker
+              )
+            );
+        }
+        continue;
+      }
+      if (
+        /^(?:we|i) (?:will |can )?(?:confirm|decide|revisit|discuss|check back|follow up)(?:$| after\b| later\b| (?:that|it)\b)/i.test(
           words
         )
       )
-        words = subject + words;
-      else subject = '';
-      let linked = false;
-      if (previous && !previous.superseded && rows.filter(row => !row.superseded).length === 1) {
-        const takeover = words.match(
-          /^([\p{L}'-]+) (?:will|can|should) (?:take(?: over)?|handle|do|own|cover|pick up) (?:it|this one|that one|this|that)\b(?: over)?(?: instead)?(.*)$/iu
+        continue;
+      const normalized = words
+        .replace(/,?\s+(?:still |also )?due\s+/i, ' by ')
+        .replace(
+          /(?:,|\s) (?:still|instead|same deadline|same date)(?:,? (?:same deadline|same date))?$/i,
+          ''
         );
-        const revision = words.match(
-          /^(?:move|push|shift|change|make) (?:it|this|that|the deadline|the due date) (?:to |back to )?(.+)$|^(?:new )?(?:deadline|due date) (?:is |is now |moved to )?(.+)$/i
-        );
-        if (takeover || revision) {
-          linked = true;
-          words =
-            (takeover?.[1] || previous.owner || 'Someone') +
-            ' can ' +
-            previous.title +
-            ' ' +
-            (takeover?.[2] || revision?.[1] || revision?.[2] || '');
-        }
-      }
       const [item] = extract(
-        (speaker ? speaker + ': ' : '') + words + (part.endsWith('?') ? '?' : ''),
+        (speaker ? speaker + ': ' : '') + normalized + (part.endsWith('?') ? '?' : ''),
         today,
         false
       );
       if (!item) continue;
       const row = { ...item, quote, line, conflict: false };
-      if (linked && previous) {
-        if (!row.due && row.reason.includes('No deadline')) row.due = previous.due;
-        row.dependency = previous.dependency;
-        row.reason = 'Inferred from line ' + previous.line + ' · Confirm details';
-        row.confidence = 'Low';
+      if (pronoun.test(row.deliverable)) continue;
+      if (!row.due && due) row.due = due;
+      if (!row.due && subject && sharedDate) row.due = sharedDate;
+      if (sourceClaim) row.reason = 'Reported terms · confirm against the original source';
+      const topic = identity(row);
+      const peers = active.filter(({ row: previous }) => topic && sameWork(previous, row));
+      let prior = peers.length === 1 ? peers[0] : undefined;
+      if (!prior && namedReport && /^that same |^the same /i.test(namedReport[2])) {
+        const tail = key(namedReport[2].replace(/^(?:that|the) same /i, '').split(/\s+by\s+/i)[0]);
+        const possible = active.filter(
+          (x) => identity(x.row).endsWith(' ' + tail) || identity(x.row) === tail
+        );
+        if (possible.length === 1) prior = possible[0];
       }
-      const id = key(row.title);
-      const prior = latest.get(id);
-      if (prior && /^(?:actually|correction|instead|move|push|shift|change|make|(?:new )?(?:deadline|due date))\b|\binstead\b/i.test(raw)
-        && (linked || prior.owner === row.owner)) {
-        prior.superseded = true;
-      } else if (
-        prior &&
-        ((prior.owner && row.owner && key(prior.owner) !== key(row.owner)) ||
-          (prior.due && row.due && prior.due !== row.due))
-      ) {
-        flag(prior, line, 'Conflicting proposal');
-        flag(row, prior.line, 'Conflicting proposal');
-        if (key(prior.owner) !== key(row.owner)) row.owner = '';
-        if (prior.due !== row.due) row.due = '';
-        prior.superseded = true;
-      } else if (prior && prior.owner === row.owner && prior.due === row.due && prior.dependency === row.dependency) {
-        continue;
+      if (prior) {
+        const replace = correction && canCorrect(prior, speaker);
+        reconcile(prior, row, speaker, {
+          replaceOwner: replace && !!row.owner,
+          replaceDate: replace && !!row.due,
+        });
+      } else {
+        if (correction && /\binstead\b/i.test(raw) && active.length === 1 && canCorrect(active[0], speaker)) {
+          row.due ||= /\bsame (?:deadline|date)\b/i.test(raw) ? active[0].row.due : '';
+          row.confidence = 'Low';
+          row.reason = 'Replaced prior proposal from line ' + active[0].row.line + ' · verify scope';
+          active.pop();
+        }
+        active.push(track(row, speaker));
       }
-      latest.set(id, row);
-      rows.push(row);
+      carryCorrection = false;
     }
   }
-  return rows.filter(row => !row.superseded);
+  return active.map((x) => x.row);
 }

@@ -1,28 +1,34 @@
 import {createHash} from 'node:crypto';
-import {spawnSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 const final = process.argv.includes('--final');
 const judge = process.argv.includes('--judge');
-if (final && judge) throw new Error('Select one holdout.');
-if ((final || judge) && process.argv.includes('--check')) throw new Error('Development thresholds apply only to the development set.');
-const {rows, today} = await import(judge ? './judge-holdout.mjs' : final ? './final-holdout.mjs' : './v3-challenge.mjs');
+const blind = process.argv.includes('--context-blind');
+const includePrevious = blind || process.argv.includes('--with-v31');
+if ([final,judge,blind].filter(Boolean).length > 1) throw new Error('Select one holdout.');
+if ((final || judge || blind) && process.argv.includes('--check')) throw new Error('Development thresholds apply only to the development set.');
+const {rows, today} = await import(blind ? './context-blind.mjs' : judge ? './judge-holdout.mjs' : final ? './final-holdout.mjs' : './v3-challenge.mjs');
 
 const modes = ['rulesOnly', 'existingHybrid', 'improvedLocal'];
+if(includePrevious)modes.splice(2,0,'v31');
 const datasetSha256 = createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+if (blind && datasetSha256 !== '1446ccd73c6382b39732616715aa801c47df3eed358e6a0aab4c14006a09ed1f') {
+  throw new Error('Frozen context holdout changed.');
+}
 if (final && datasetSha256 !== '9ff1e721128dcf03c3cadef097db62d940c6b9f5b5de10bf34016983eb1c9a79') {
   throw new Error('Frozen final holdout changed.');
 }
 if (judge && datasetSha256 !== 'c023436e119b4f0be07afabfc463af02ce15ebedfb981e9bf2bf5a963956cf13') {
   throw new Error('Frozen judge holdout changed.');
 }
-if (!final && !judge && datasetSha256 !== 'dd0e76cb6fde1299e12be06e52e0c66ab0bee9668a0686ef239ff2b1f2f59721') {
+if (!final && !judge && !blind && datasetSha256 !== 'dd0e76cb6fde1299e12be06e52e0c66ab0bee9668a0686ef239ff2b1f2f59721') {
   throw new Error('Frozen v3 challenge data differs from the preregistered snapshot.');
 }
 const round = value => Number(value.toFixed(4));
 const ratio = (count, denominator) => denominator ? round(count / denominator) : null;
-const ignoreDeterminers = process.argv.includes('--ignore-determiners');
-if (ignoreDeterminers && (!judge || process.argv.includes('--save'))) {
+const ignoreDeterminers = (blind && !process.argv.includes('--literal')) || process.argv.includes('--ignore-determiners');
+if (ignoreDeterminers && !blind && (!judge || process.argv.includes('--save'))) {
   throw new Error('The judge sensitivity pass is read-only.');
 }
 const topicText = text => {
@@ -54,9 +60,16 @@ function match(expected, actual) {
 
 async function evaluate(mode) {
   const {extract} = await import('../extract.mjs');
+  // Load the released baseline from its existing Git tag. Its extract.mjs is
+  // unchanged in this revision, so both use identical single-line rules.
+  const previous = mode === 'v31'
+    ? await import('data:text/javascript;base64,' + Buffer.from(execFileSync('git', ['show','v3.1.0:context.mjs'], {
+        cwd:fileURLToPath(new URL('../',import.meta.url)), encoding:'utf8'
+      }).replace("'./extract.mjs'", JSON.stringify(new URL('../extract.mjs',import.meta.url).href))).toString('base64'))
+    : null;
   const extractArm = mode === 'improvedLocal'
     ? (await import('../context.mjs')).improved
-    : (text, date) => extract(text, date, mode === 'existingHybrid');
+    : previous?.improved || ((text, date) => extract(text, date, mode === 'existingHybrid'));
   const totals = {tp: 0, fp: 0, fn: 0, negativeThreads: 0, falsePositiveThreads: 0};
   const conflicts = {tp: 0, fp: 0, fn: 0, tn: 0};
   const exact = {owner: 0, due: 0};
@@ -141,8 +154,10 @@ if (modes.includes(arm)) {
 } else {
   const results = Object.fromEntries(modes.map(name => {
     const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), name,
-      ...(judge ? ['--judge'] : final ? ['--final'] : []),
-      ...(ignoreDeterminers ? ['--ignore-determiners'] : [])], {encoding: 'utf8'});
+      ...(blind ? ['--context-blind'] : judge ? ['--judge'] : final ? ['--final'] : []),
+      ...(blind && !ignoreDeterminers ? ['--literal'] : []),
+      ...(!blind && ignoreDeterminers ? ['--ignore-determiners'] : []),
+      ...(includePrevious ? ['--with-v31'] : [])], {encoding: 'utf8'});
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(`${name} failed\n${result.stderr}`);
     return [name, JSON.parse(result.stdout)];
@@ -160,6 +175,7 @@ if (modes.includes(arm)) {
     scenarioFamilies: Object.keys(byCategory).length,
     today,
     datasetSha256,
+    matching: ignoreDeterminers ? 'contiguous topic tokens excluding common determiners' : 'contiguous literal topic tokens',
     runtime: {node: process.version, platform: process.platform, arch: process.arch},
     byCategory,
     results
@@ -170,7 +186,9 @@ if (modes.includes(arm)) {
   }));
   console.log(JSON.stringify(summary, null, 2));
   if (process.argv.includes('--save')) {
-    await writeFile(new URL(judge ? '../evidence/judge-holdout.json' : final ? '../evidence/final-holdout.json' : '../evidence/v3bench.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
+    const output = blind ? (ignoreDeterminers ? 'context-blind.json' : 'context-blind-literal.json') :
+      judge ? 'judge-holdout.json' : final ? 'final-holdout.json' : 'v3bench.json';
+    await writeFile(new URL('../evidence/' + output, import.meta.url), JSON.stringify(report, null, 2) + '\n');
   }
   if (process.argv.includes('--check')) {
     const baseline = results.improvedLocal;

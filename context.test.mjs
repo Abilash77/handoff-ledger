@@ -38,9 +38,7 @@ test('explicit revisions keep only current terms and require review', () => {
   );
   assert.deepEqual(
     rows.map((r) => [r.owner, r.due, r.conflict]),
-    [
-      ['Sam', '2028-03-03', false],
-    ]
+    [['Sam', '2028-03-03', false]]
   );
   assert.ok(rows.every((r) => r.confidence === 'Low' && !('acceptedAt' in r)));
 });
@@ -67,4 +65,54 @@ test('informal and reported work retain attribution', () => {
     ]
   );
   assert.equal(rows[0].confidence, 'Low');
+});
+
+test('conflicting source claims clear only disputed fields and survive a repeat', () => {
+  const text = [
+    'Ari: The sales board lists Vega for the route report by Tuesday.',
+    'Bo: The rollout board lists Imani for the route report by Thursday.',
+    'Ari: Vega owns the route report by Tuesday.',
+  ].join('\n');
+  const result = improved(text, day);
+  assert.equal(result.length, 1);
+  assert.deepEqual(
+    [result[0].owner, result[0].due, result[0].conflict, result[0].confidence],
+    ['', '', true, 'Low']
+  );
+  assert.match(result[0].reason, /source lines/);
+  assert.ok(text.split('\n').includes(result[0].quote));
+});
+
+test('an explicit correction replaces old terms, including the referenced date', () => {
+  const revised = improved(
+    'Mara: I will send the rate card Tuesday.\nMara: Correction, the rate card is due Friday.',
+    day
+  );
+  assert.deepEqual(
+    revised.map((row) => [row.owner, row.due, row.conflict]),
+    [['Mara', '2028-03-03', false]]
+  );
+  const unknown = improved(
+    "Mara: I will send the rate card Tuesday.\nMara: The deadline is withdrawn and there's no new date.",
+    day
+  );
+  assert.equal(unknown[0].due, '');
+});
+
+test('two actions on one artifact remain separate, and vague ownership is not invented', () => {
+  const text = 'Mara: I will draft the team rota.\nAri: I will review the team rota.\nBo: I can take that.';
+  const result = improved(text, day);
+  assert.deepEqual(
+    result.map((row) => [row.owner, row.conflict]),
+    [
+      ['Mara', false],
+      ['Ari', false],
+    ]
+  );
+});
+
+test('cancellation and completion status produce no replacement task', () => {
+  const text =
+    'Mara: I can send the retention report Friday.\nMara: Scratch the retention report. It already went out.';
+  assert.deepEqual(improved(text, day), []);
 });
