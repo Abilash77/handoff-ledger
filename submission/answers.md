@@ -4,7 +4,7 @@ These answer blocks are organized by topic for the signed-in form. The form's ex
 
 ## Project and repository
 
-Handoff Ledger helps launch, incident follow-up and client delivery coordinators track commitments from their source conversation through acceptance and reviewed completion. The submission candidate is v2.0.0. [GitHub repository](https://github.com/Abilash77/handoff-ledger)
+Handoff Ledger helps launch, incident follow-up and client delivery coordinators track commitments from their source conversation through acceptance and reviewed completion. The submission candidate is v3.0. [GitHub repository](https://github.com/Abilash77/handoff-ledger)
 
 ## Problem
 
@@ -12,7 +12,7 @@ When the owner, deliverable or due date changes, agreement to the earlier terms 
 
 ## Solution and differentiation
 
-The Inbox uses an offline classifier and deterministic rules to suggest commitments. A coordinator checks the source and approves the suggestions. The ledger records acceptance of current terms and requires fresh acceptance after material changes. A dependency can clear after a human reviews the claimed evidence and records an acceptance decision with a rationale. Follow-ups surface missing decisions and the Timeline records the sequence. The product hypothesis is that connecting these steps in one workspace reduces coordination work. [Product discovery](../docs/product/discovery.md)
+The Inbox uses an offline classifier and deterministic rules to suggest commitments. A coordinator checks the source and approves the suggestions. The ledger records acceptance of current terms and requires fresh acceptance after material changes. A dependency can clear after a human reviews the claimed evidence and records an acceptance decision with a rationale. Follow-ups surface missing decisions and the Timeline records the sequence. The What-If Simulator traces downstream risk and shows corrective actions while preserving actual decisions. Structured workspace backups include integrity checks. The product hypothesis is that connecting these steps in one workspace reduces coordination work. [Product discovery](../docs/product/discovery.md)
 
 ## How Codex was used
 
@@ -20,8 +20,8 @@ Codex helped define acceptance criteria, implement the workflow, diagnose stale 
 
 ## Runnable artifact
 
-The proposed v2.0.0 checkout uses Node.js 20 or later. Run `npm ci`, `npm test`, `npm run check` and `npm run build`. Open `dist/Handoff-Ledger.html` for the offline demo, or run `npm start` for the local server. Set `BROWSER_PATH` to a Chromium-family browser for browser checks. [Contribution guide](../CONTRIBUTING.md)
+The v3.0 checkout uses Node.js 20 or later. Run `npm ci`, `npm test`, `npm run check` and `npm run build`. Open the [live demo](https://abilash77.github.io/handoff-ledger/) or open `dist/Handoff-Ledger.html` for the offline demo, or run `npm start` for the local server. Set `BROWSER_PATH` to a Chromium-family browser for browser checks. [Contribution guide](../CONTRIBUTING.md)
 
 ## Demo and evidence limits
 
-The synthetic demo follows Maya's pricing sheet, Ravi's dependent launch page and a mobile layout task awaiting an owner. Check the demo script for the review sequence. The workflow and regression checks provide engineering evidence. User adoption, coordination time savings and real-world extraction reliability remain to be evaluated. [One-minute demo](demo-script.md) · [Product discovery](../docs/product/discovery.md)
+The synthetic demo follows Maya's pricing sheet, Ravi's dependent launch page and a mobile layout task awaiting an owner. Check the demo script for the review sequence. The workflow and regression checks provide engineering evidence. User adoption, coordination time savings and real-world extraction reliability remain to be evaluated. A timed, counterbalanced paired pilot is prepared for 5–10 consenting participants. [Pilot protocol](../docs/pilot/README.md) [One-minute demo](demo-script.md) · [Product discovery](../docs/product/discovery.md)

@@ -1,12 +1,11 @@
-# Handoff Ledger · One-minute video
+# Handoff Ledger · One-minute demo
 
-Use a fresh demo workspace and the built-in synthetic example. Rehearse the claim and review forms so the reference and rationale can be entered promptly.
+Open the live demo before recording. Use the built-in synthetic workspace and rehearse the review fields. [Open Handoff Ledger](https://abilash77.github.io/handoff-ledger/)
 
 | Time | On screen | Narration |
 | --- | --- | --- |
-| 0:00–0:07 | Inbox → **Load example** | Maya owes Ravi a pricing sheet before he can publish the launch page. |
-| 0:07–0:20 | Select **Extract commitments**. Review the source excerpt and approve the relevant suggestions. Show the mobile layout item with no owner. | Local extraction suggests commitments. I check the source before approval. The mobile layout still needs an owner. |
-| 0:20–0:31 | Open **Dependency graph**, then **Evidence**. Record a pricing-sheet claim with a demo reference. Show that Ravi is still blocked. | Ravi depends on Maya's sheet. I record a claim. The dependency stays blocked while review is pending. |
-| 0:31–0:46 | Record explicit acceptance of the evidence with the rationale “The referenced sheet covers the launch prices.” Return to the graph to show the dependency clearing. | A reviewer checks the referenced sheet and accepts the evidence with a rationale. That clears the pricing-sheet dependency. |
-| 0:46–0:55 | Show follow-ups, then **Timeline**. | Follow-ups show the missing owner. Timeline shows the claim and review decision. |
-| 0:55–1:00 | Show the [final comparison](../docs/testing/blind.md). | Both approaches reached 96.15% F1 on 40 synthetic lines. The human check still matters. |
+| 0:00–0:10 | Load the sample and show the source and suggested commitments. | Maya owes Ravi a pricing sheet before he can publish the launch page. The source also mentions a mobile layout pass with no named owner. |
+| 0:10–0:23 | Show the reviewed commitments and the graph. Open the What-If Simulator and select Maya's commitment and a failed dependency scenario. | Local extraction suggests commitments for human approval. I can simulate a prerequisite failure and see which work is affected and what actions could help. |
+| 0:23–0:33 | Show Ravi in the simulated impact, then return to the real workspace. | Ravi's launch page is affected in the simulation. The ledger still shows the original commitments. |
+| 0:33–0:47 | Show the pending pricing-sheet evidence claim and record acceptance with the rationale “The referenced sheet covers the launch prices.” | A completion claim leaves Ravi's dependency blocked. After checking the sheet, the reviewer accepts it and records a reason. |
+| 0:47–1:00 | Return to the graph, then show Timeline. | The dependency clears, and Timeline records the decision. This sample runs in the browser and needs no account. |
