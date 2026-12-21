@@ -18,6 +18,7 @@ Maintain a local-first commitment workspace with no runtime packages. Keep owner
 - Keep the single-file build independent of remote assets. Never publish browser exports, private session transcripts or credentials.
 
 ## Commands
+- V3 adds context.mjs and integrity.mjs. Keep scenarios read-only and restored approvals pending. Run `node eval/v3.mjs --check` without modifying the frozen challenge. After Pages deployment run `node scripts/live.mjs` with BROWSER_PATH set.
 - `npm ci --ignore-scripts` installs developer tooling only.
 - `npm run check`, `npm run lint` and `npm run evaluate` check contracts, style and extraction.
 - Set BROWSER_PATH before `npm run browser`. Build first. Use a full Git clone for the historical replay.

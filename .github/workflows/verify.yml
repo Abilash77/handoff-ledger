@@ -18,7 +18,8 @@ jobs:
       - run: node scripts/links.mjs
       - run: npm test
       - run: npm run evaluate
-      - run: node eval/v3.mjs
+      - run: node eval/v3.mjs --check
+      - run: node scripts/trials.mjs
       - run: npm audit --audit-level=high
       - run: node build.mjs
       - run: node --check app.mjs

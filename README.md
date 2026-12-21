@@ -1,12 +1,18 @@
 # Handoff Ledger
 
+**[Open the live demo](https://abilash77.github.io/handoff-ledger/) · [V3 evidence](evidence/v3.md) · [Offline release](https://github.com/Abilash77/handoff-ledger/releases/tag/v3.0.0)**
+
+Meeting notes can tell you who promised what. A claim alone cannot tell you whether a dependent launch is safe. In **What-if simulator**, choose a prerequisite and preview an owner absence, slipped date, rejection, withdrawn proof or failed dependency. Compare downstream status before and after without changing a record.
+
+On [224 synthetic conversation cases](evidence/v3bench.md), context rules lifted recall to 90.48% but precision was only 55.88%. F1 was 69.09% versus 68% for rules alone and 66.67% for the earlier hybrid. Always review proposals. Run `node eval/v3.mjs --check` to reproduce. The original comparison below covers a different, easier dataset.
+
 [![Verify](https://github.com/Abilash77/handoff-ledger/actions/workflows/verify.yml/badge.svg)](https://github.com/Abilash77/handoff-ledger/actions/workflows/verify.yml)
 
 **Maya says the pricing sheet is done. Can Ravi publish?**
 
 Handoff Ledger turns a messy conversation into commitments a coordinator can check. Each suggestion keeps its source line. A completion claim needs a recorded evidence review before it can clear a dependency. Move the deadline and the original acceptance expires.
 
-[Download the offline app](https://github.com/Abilash77/handoff-ledger/releases/download/v2.0.0/Handoff-Ledger.html) · [Release files](https://github.com/Abilash77/handoff-ledger/releases/tag/v2.0.0) · [Codex Evidence Pack](evidence/README.md) · [Rubric matrix](submission/rubric.md) · [AGENTS.md](AGENTS.md)
+[Download the offline app](https://github.com/Abilash77/handoff-ledger/releases/download/v3.0.0/Handoff-Ledger.html) · [Release files](https://github.com/Abilash77/handoff-ledger/releases/tag/v3.0.0) · [Codex Evidence Pack](evidence/README.md) · [Rubric matrix](submission/rubric.md) · [AGENTS.md](AGENTS.md)
 
 ![Ravi's launch page depends on Maya's unverified pricing sheet](evidence/graph-1366.png)
 
@@ -63,7 +69,7 @@ npm run browser
 ## Limits and data handling
 
 - A single coordinator records confirmations received elsewhere. Reviewer names are unauthenticated. Verification is a recorded human judgment. Links are never fetched. File proof retains a name, size and SHA-256 digest only.
-- Browser storage is local, unencrypted and editable. Keep a consistent origin and profile. The app copies an existing valid v1 workspace on the same origin and leaves the prior key intact. Old completions need review. Exported JSON is a readable snapshot with no restore UI.
+- Browser storage is local, unencrypted and editable. Keep a consistent origin and profile. The app copies an existing valid v1 workspace on the same origin and leaves the prior key intact. Old completions need review. Backups accepts checksummed exports and legacy v2 JSON. Restore replaces the current workspace and resets approvals. Export first.
 - Monitoring runs while open. Use **Run now** to refresh. No calendar integration, automatic sending or server-side scheduler is involved.
 - The English extractor supports 48 KiB, 500 lines and 100 suggestions per batch. The ledger holds 250 commitments. Select **My workspace** for personal use. Redact sensitive material first.
 

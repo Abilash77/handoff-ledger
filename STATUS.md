@@ -1,5 +1,9 @@
 # Handoff Ledger · 2.0 work log
 
+## Current checkpoint · v3
+
+The owner authorized v3 publication and GitHub Pages. No competition submission. Read [v3 evidence](evidence/v3.md) first. Check tag v3.0.0 and Pages branch against the release before further changes. Await consented [pilot results](docs/pilot/results.csv) and signed-in organizer details. Earlier entries describe v2 only.
+
 Resume here and in [the evidence index](evidence/README.md). The project owner approved publishing the tested v2 project and release to Abilash77/handoff-ledger. No competition form submission or external messaging is authorized.
 
 ## Recovery · 20 December 2026

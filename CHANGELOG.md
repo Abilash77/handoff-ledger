@@ -1,5 +1,9 @@
 # Release history
 
+## 3.0.0 · Rehearse the next handoff
+
+Inspect five hypothetical disruptions, review conversation corrections, export checksummed backups, restore v2 snapshots with approvals reset and compare file fingerprints. New history entries capture revision summaries. The frozen evaluation covers 224 synthetic conversations. [V3 report](evidence/v3.md)
+
 ## 2.0.0 · Reviewed handoffs
 
 - Turn pasted or uploaded English text into editable suggestions with original quotes, confidence labels and line references.

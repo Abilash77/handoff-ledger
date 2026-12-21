@@ -153,4 +153,16 @@ if (modes.includes(arm)) {
   if (process.argv.includes('--save')) {
     await writeFile(new URL('../evidence/v3bench.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
   }
+  if (process.argv.includes('--check')) {
+    const baseline = results.improvedLocal;
+    const minimum = {f1: 0.6909, ownerAccuracy: 0.7143, deadlineAccuracy: 0.7143, conflictRecall: 1};
+    const regressions = Object.entries(minimum)
+      .filter(([field, floor]) => baseline[field] == null || baseline[field] < floor)
+      .map(([field, floor]) => `${field} fell to ${baseline[field]} (minimum ${floor})`);
+    if (baseline.falsePositiveRate > 0.4444) regressions.push('Negative-thread false positive rate exceeded 44.44%.');
+    if (regressions.length) {
+      console.error(regressions.join('\n'));
+      process.exitCode = 1;
+    }
+  }
 }
