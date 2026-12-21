@@ -31,7 +31,7 @@ test('splits shared subjects without losing source evidence or date boundaries',
   );
 });
 
-test('ownership and date changes keep both sides visible for review', () => {
+test('explicit revisions keep only current terms and require review', () => {
   const rows = improved(
     'Ed: I will send the plan tomorrow.\nSam: I will take that instead.\nMove it to Friday.',
     day
@@ -39,21 +39,19 @@ test('ownership and date changes keep both sides visible for review', () => {
   assert.deepEqual(
     rows.map((r) => [r.owner, r.due, r.conflict]),
     [
-      ['Ed', '2028-02-29', true],
-      ['Sam', '2028-02-29', true],
-      ['Sam', '2028-03-03', true],
+      ['Sam', '2028-03-03', false],
     ]
   );
   assert.ok(rows.every((r) => r.confidence === 'Low' && !('acceptedAt' in r)));
 });
 
-test('a cancellation flags only its target and creates no new work', () => {
+test('a named cancellation removes only its target', () => {
   const rows = improved('Ed: I will send the plan.\nLu: I will file the report.\nCancel the plan.', day);
   assert.deepEqual(
     rows.map((r) => r.conflict),
-    [true, false]
+    [false]
   );
-  assert.match(rows[0].reason, /cancellation \(line 3\)/);
+  assert.equal(rows[0].owner, 'Lu');
 });
 
 test('informal and reported work retain attribution', () => {

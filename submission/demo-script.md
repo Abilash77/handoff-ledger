@@ -1,6 +1,6 @@
 # Handoff Ledger · One-minute demo
 
-Open the live demo before recording. Use the built-in synthetic workspace and rehearse the review fields. [Open Handoff Ledger](https://abilash77.github.io/handoff-ledger/)
+Open the live demo before recording. Use the built-in synthetic workspace and rehearse the review fields. [Open Handoff Ledger](https://abilash77.github.io/handoff-ledger/?v=3.1.0)
 
 | Time | On screen | Narration |
 | --- | --- | --- |

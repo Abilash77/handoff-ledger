@@ -1,6 +1,6 @@
 # Pilot protocol
 
-Recruit 5–10 consenting startup coordinators, students, project managers or team members. Allocate 25–30 minutes per session. Use the same device, synthetic packets, stopwatch and output fields in both workflows. Cycle through four assignments as participants enroll. Participant 1 runs A-manual then B-Ledger. Participant 2 runs B-Ledger then A-manual. Participant 3 runs B-manual then A-Ledger. Participant 4 runs A-Ledger then B-manual. Record prior experience and sequence. Use a neutral practice example first and allow two minutes per tool orientation.
+Recruit 5–10 consenting startup coordinators, students, project managers or team members. Allow 13 minutes total. Spend 1 minute on consent, 2 on orientation, 4 per workflow and 2 on feedback. Prepare the app and transcripts before timing. Use the same device, synthetic packets, stopwatch and output fields in both workflows. Cycle through four assignments as participants enroll. Participant 1 runs A-manual then B-Ledger. Participant 2 runs B-Ledger then A-manual. Participant 3 runs B-manual then A-Ledger. Participant 4 runs A-Ledger then B-manual. Record prior experience and sequence. Use a neutral practice example first and use one minute per tool orientation.
 
 ## Participant instructions
 
@@ -20,7 +20,7 @@ I voluntarily agree to try two handoff workflows with fictional data. The facili
 
 ## Measurement and reporting
 
-Start identification timing when the packet opens and stop at the submitted list. Start review timing with the review excerpt visible and stop at the recorded gate decision. Record wall-clock seconds, interruptions and assistance. Cap each phase at five minutes, flag timeouts and score completed answers. Count missed active items out of three, incorrect owner assignments among identified items including invented names, extra items, and premature releases out of one. Keep the raw outcomes for paired comparisons. Record a usability issue with the step, observed behavior, assistance and consequence.
+Start identification timing when the packet opens and stop at the submitted list. Start review timing with the review excerpt visible and stop at the recorded gate decision. Record wall-clock seconds, interruptions and assistance. Cap identification at 150 seconds and review at 90 seconds per workflow, flag timeouts and score completed answers. Count missed active items out of three, incorrect owner assignments among identified items including invented names, extra items, and premature releases out of one. Keep the raw outcomes for paired comparisons. Record a usability issue with the step, observed behavior, assistance and consequence.
 
 After each workflow ask for overall satisfaction and confidence in the release decision on a 1–5 scale from very low to very high. Ask “Which step slowed you down?”, “What could lead you to make a wrong decision?”, and “What would you change first?”
 

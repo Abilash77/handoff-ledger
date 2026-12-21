@@ -15,3 +15,7 @@ Inspect five hypothetical disruptions, review conversation corrections, export c
 ## 1.1.0
 
 Introduced stale-acceptance invalidation, follow-up drafts, a single-file app and a regression replay. See the [previous release](https://github.com/Abilash77/handoff-ledger/releases/tag/v1.1.0).
+
+## 3.1.0
+
+Explicit corrections replace outdated proposals. Named cancellations remove their targets. Conflicts retain one review candidate with disputed terms blank. See the [before-and-after development results](evidence/v3.md).

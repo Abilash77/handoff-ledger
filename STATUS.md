@@ -19,3 +19,5 @@ Completed discovery, product plan, architecture, typed domain modules, full brow
 Before resuming publication, compare git rev-parse HEAD, origin/main, the v2.0.0 Git tag and the [release](https://github.com/Abilash77/handoff-ledger/releases/tag/v2.0.0). Check the workflow run and compare the four anonymous downloads with dist/SHA256SUMS.txt. Do not replace a published version. See [deployment notes](docs/architecture/deployment.md).
 
 Remaining user-specific items include the signed-in form, workshop-based deadline, eligibility, official eight-stage wording and real coordinator feedback. Keep the v1 evidence and synthetic labels intact. Next work should prioritize a consented pilot before broader feature expansion.
+
+V3.1 candidate passed 42 local tests and browser checks. See evidence/v3.md. Pilot and official eligibility confirmation remain pending.

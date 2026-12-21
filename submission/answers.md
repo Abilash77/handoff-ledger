@@ -4,7 +4,7 @@ These answer blocks are organized by topic for the signed-in form. The form's ex
 
 ## Project and repository
 
-Handoff Ledger helps launch, incident follow-up and client delivery coordinators track commitments from their source conversation through acceptance and reviewed completion. The submission candidate is v3.0. [GitHub repository](https://github.com/Abilash77/handoff-ledger)
+Handoff Ledger helps launch, incident follow-up and client delivery coordinators track commitments from their source conversation through acceptance and reviewed completion. The submission candidate is v3.1. [GitHub repository](https://github.com/Abilash77/handoff-ledger)
 
 ## Problem
 
@@ -16,11 +16,11 @@ The Inbox uses an offline classifier and deterministic rules to suggest commitme
 
 ## How Codex was used
 
-Codex helped define acceptance criteria, implement the workflow, diagnose stale acceptance and replay it across historical revisions. Separate Codex runs authored independent synthetic examples and reviewed the implementation. The earlier v2 check tied rules at 96.15% F1 on 40 synthetic lines. On 224 harder synthetic conversations v3 scored 69.09% F1, versus 68% for rules and 66.67% for the old hybrid. V3 detects more candidates but also requires more filtering. [Benchmark](../evidence/v3bench.md) The running application extracts locally with no remote inference API or account. [Codex Evidence Pack](../evidence/README.md) · [Project instructions](../AGENTS.md)
+Codex helped define acceptance criteria, implement the workflow, diagnose stale acceptance and replay it across historical revisions. Separate Codex runs authored independent synthetic examples and reviewed the implementation. The earlier v2 check tied rules at 96.15% F1 on 40 synthetic lines. On 224 harder synthetic conversations v3.1 scored 75% F1 on the development set, versus 68% for rules and 66.67% for the old hybrid. V3 detects more candidates but also requires more filtering. [Benchmark](../evidence/v3bench.md) The running application extracts locally with no remote inference API or account. [Codex Evidence Pack](../evidence/README.md) · [Project instructions](../AGENTS.md)
 
 ## Runnable artifact
 
-The v3.0 checkout uses Node.js 20 or later. Run `npm ci`, `npm test`, `npm run check` and `npm run build`. Open the [live demo](https://abilash77.github.io/handoff-ledger/) or open `dist/Handoff-Ledger.html` for the offline demo, or run `npm start` for the local server. Set `BROWSER_PATH` to a Chromium-family browser for browser checks. [Contribution guide](../CONTRIBUTING.md)
+The v3.1 checkout uses Node.js 20 or later. Run `npm ci`, `npm test`, `npm run check` and `npm run build`. Open the [live demo](https://abilash77.github.io/handoff-ledger/) or open `dist/Handoff-Ledger.html` for the offline demo, or run `npm start` for the local server. Set `BROWSER_PATH` to a Chromium-family browser for browser checks. [Contribution guide](../CONTRIBUTING.md)
 
 ## Demo and evidence limits
 

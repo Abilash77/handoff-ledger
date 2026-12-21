@@ -1,6 +1,6 @@
 import { extract } from './extract.mjs';
 
-/** @typedef {ReturnType<typeof extract>[number] & { conflict: boolean }} Candidate */
+/** @typedef {ReturnType<typeof extract>[number] & { conflict: boolean, superseded?: boolean }} Candidate */
 
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const shortDays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -39,7 +39,7 @@ const boundary =
 function normalizeFrame(words) {
   return words
     .replace(
-      /^(?:(?:ok(?:ay)?|sure|yep|yeah|cool|hey|actually|instead|no problem|sounds good|also|then)[,!:.]? )+/i,
+      /^(?:(?:ok(?:ay)?|sure|yep|yeah|cool|hey|actually|correction|instead|no problem|sounds good|also|then)[,!:.]? )+/i,
       ''
     )
     .replace(/^(?:ill|i[' ]?m (?:gonna|going to)|gonna|i gotchu) /i, 'I will ')
@@ -131,13 +131,14 @@ export function improved(text, today) {
           raw
         )
       ) {
-        const match = /\b(?:that|this|it|never ?mind)\b/i.test(raw)
-          ? previous
-          : rows
-              .slice()
-              .reverse()
-              .find((row) => row.deliverable && key(raw).includes(key(row.deliverable)));
-        if (match) flag(match, line, 'Possible cancellation');
+        const active = rows.filter(row => !row.superseded);
+        const matches = active.filter(row => row.deliverable && key(raw).includes(key(row.deliverable)));
+        const match = matches.length === 1 ? matches[0] :
+          !matches.length && active.length === 1 && /\b(?:that|this|it|never ?mind)\b/i.test(raw) ? active[0] : undefined;
+        if (match && !/\b(?:might|maybe|could|should|consider)\b/i.test(raw)) {
+          match.superseded = true;
+          latest.delete(key(match.title));
+        }
         subject = '';
         continue;
       }
@@ -153,7 +154,7 @@ export function improved(text, today) {
         words = subject + words;
       else subject = '';
       let linked = false;
-      if (previous && !previous.reason.includes('Possible cancellation')) {
+      if (previous && !previous.superseded && rows.filter(row => !row.superseded).length === 1) {
         const takeover = words.match(
           /^([\p{L}'-]+) (?:will|can|should) (?:take(?: over)?|handle|do|own|cover|pick up) (?:it|this one|that one|this|that)\b(?: over)?(?: instead)?(.*)$/iu
         );
@@ -172,7 +173,8 @@ export function improved(text, today) {
       }
       const [item] = extract(
         (speaker ? speaker + ': ' : '') + words + (part.endsWith('?') ? '?' : ''),
-        today
+        today,
+        false
       );
       if (!item) continue;
       const row = { ...item, quote, line, conflict: false };
@@ -184,17 +186,25 @@ export function improved(text, today) {
       }
       const id = key(row.title);
       const prior = latest.get(id);
-      if (
+      if (prior && /^(?:actually|correction|instead|move|push|shift|change|make|(?:new )?(?:deadline|due date))\b|\binstead\b/i.test(raw)
+        && (linked || prior.owner === row.owner)) {
+        prior.superseded = true;
+      } else if (
         prior &&
         ((prior.owner && row.owner && key(prior.owner) !== key(row.owner)) ||
           (prior.due && row.due && prior.due !== row.due))
       ) {
         flag(prior, line, 'Conflicting proposal');
         flag(row, prior.line, 'Conflicting proposal');
+        if (key(prior.owner) !== key(row.owner)) row.owner = '';
+        if (prior.due !== row.due) row.due = '';
+        prior.superseded = true;
+      } else if (prior && prior.owner === row.owner && prior.due === row.due && prior.dependency === row.dependency) {
+        continue;
       }
       latest.set(id, row);
       rows.push(row);
     }
   }
-  return rows;
+  return rows.filter(row => !row.superseded);
 }

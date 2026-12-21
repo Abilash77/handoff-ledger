@@ -26,3 +26,5 @@ Maintain a local-first commitment workspace with no runtime packages. Keep owner
 - `node --test` runs the rule tests.
 - `node build.mjs` creates the runnable dist directory.
 - With BROWSER_PATH set, `node scripts/replay.mjs` compares the original and fixed flows in temporary workspaces with a fresh Chrome profile each time.
+
+Run node eval/v31-probe.mjs for exact context checks. Preserve historical benchmark files.

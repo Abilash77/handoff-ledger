@@ -1,10 +1,10 @@
 # Handoff Ledger
 
-**[Open the live demo](https://abilash77.github.io/handoff-ledger/) · [V3 evidence](evidence/v3.md) · [Offline release](https://github.com/Abilash77/handoff-ledger/releases/tag/v3.0.0)**
+**[Open the live demo](https://abilash77.github.io/handoff-ledger/) · [V3 evidence](evidence/v3.md) · [Offline release](https://github.com/Abilash77/handoff-ledger/releases/tag/v3.1.0)**
 
 Meeting notes can tell you who promised what. A claim alone cannot tell you whether a dependent launch is safe. In **What-if simulator**, choose a prerequisite and preview an owner absence, slipped date, rejection, withdrawn proof or failed dependency. Compare downstream status before and after without changing a record.
 
-On [224 synthetic conversation cases](evidence/v3bench.md), context rules lifted recall to 90.48% but precision was only 55.88%. F1 was 69.09% versus 68% for rules alone and 66.67% for the earlier hybrid. Always review proposals. Run `node eval/v3.mjs --check` to reproduce. The original comparison below covers a different, easier dataset.
+On [224 synthetic conversation cases](evidence/v3bench.md), v3.1 reached 75% F1 on the development set versus 69.09% for v3 and 68% for rules alone. Precision rose to 66.67% and recall was 85.71%. Always review proposals. Run `node eval/v3.mjs --check` to reproduce. The original comparison below covers a different, easier dataset.
 
 [![Verify](https://github.com/Abilash77/handoff-ledger/actions/workflows/verify.yml/badge.svg)](https://github.com/Abilash77/handoff-ledger/actions/workflows/verify.yml)
 
@@ -12,7 +12,7 @@ On [224 synthetic conversation cases](evidence/v3bench.md), context rules lifted
 
 Handoff Ledger turns a messy conversation into commitments a coordinator can check. Each suggestion keeps its source line. A completion claim needs a recorded evidence review before it can clear a dependency. Move the deadline and the original acceptance expires.
 
-[Download the offline app](https://github.com/Abilash77/handoff-ledger/releases/download/v3.0.0/Handoff-Ledger.html) · [Release files](https://github.com/Abilash77/handoff-ledger/releases/tag/v3.0.0) · [Codex Evidence Pack](evidence/README.md) · [Rubric matrix](submission/rubric.md) · [AGENTS.md](AGENTS.md)
+[Download the offline app](https://github.com/Abilash77/handoff-ledger/releases/download/v3.1.0/Handoff-Ledger.html) · [Release files](https://github.com/Abilash77/handoff-ledger/releases/tag/v3.1.0) · [Codex Evidence Pack](evidence/README.md) · [Rubric matrix](submission/rubric.md) · [AGENTS.md](AGENTS.md)
 
 ![Ravi's launch page depends on Maya's unverified pricing sheet](evidence/graph-1366.png)
 

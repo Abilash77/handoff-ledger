@@ -1199,7 +1199,7 @@ function transparency() {
       ),
       title('Synthetic evaluation'),
       muted(
-        'V2 scored 96.15% F1 on 40 synthetic lines, tied with rules alone. On 224 harder synthetic conversations, context extraction scored 69.09% F1 versus 68% rules and 66.67% hybrid. Review every proposal. These are software tests, not user outcomes.'
+        'V2 scored 96.15% F1 on 40 synthetic lines, tied with rules alone. On 224 harder synthetic conversations, v3.1 context extraction scored 75% F1 on this development set versus 68% rules and 66.67% hybrid. Review every proposal. These are software tests, not user outcomes.'
       ),
       muted(
         'See the evidence pack for all benchmark runs and remaining errors. Monitoring operates only while open.'

@@ -7,10 +7,10 @@ The weights come from the entrant's brief. The estimate below is provisional and
 | Lifecycle coverage and depth | 24 / 30 | [Lifecycle record and evidence pack](../evidence/README.md), historical replay, evaluation and release workflow | Confirm official stage labels and complete a second iteration using observed pilot feedback. |
 | Codex capability use and fit | 22 / 25 | [Task handoffs](../evidence/codex-sessions/handoffs.md), isolated test authors, graph oracle and [browser evidence](../evidence/test-results/browser.txt) | Attach directly reproducible v3 evidence to each relevant capability. |
 | Model and reasoning-effort discipline | 14 / 20 | [Model ledger](../evidence/model-usage/ledger.md) records configurations and assignment rationale | A controlled comparison with verified configurations and measured outcomes remains pending. |
-| Working result and engineering craft | 13 / 15 | Evidence-gated workflow, dependency graph, simulator and structured backups, [test evidence](../evidence/test-results/README.md) | Local identities and history rely on browser trust. Hosted v3 parity and assistive-technology coverage need documented verification. |
+| Working result and engineering craft | 14 / 15 | Evidence-gated workflow, dependency graph, simulator and structured backups, [test evidence](../evidence/test-results/README.md) | Local identities and history rely on browser trust. Hosted v3 parity and assistive-technology coverage need documented verification. |
 | Problem worth solving and originality | 8 / 10 | [Discovery](../docs/product/discovery.md), current-terms acceptance, proof gate and downstream scenario analysis | Usability and operational value remain hypotheses pending the pilot. |
 
-The provisional internal estimate is **81 / 100**.
+The provisional internal estimate is **82 / 100**.
 
 ## Prioritized improvement matrix
 
