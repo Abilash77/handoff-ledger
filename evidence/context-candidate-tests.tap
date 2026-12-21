@@ -1,0 +1,253 @@
+TAP version 13
+# Subtest: preserves the original demo fields and rejects invalid input
+ok 1 - preserves the original demo fields and rejects invalid input
+  ---
+  duration_ms: 179.845
+  ...
+# Subtest: splits shared subjects without losing source evidence or date boundaries
+ok 2 - splits shared subjects without losing source evidence or date boundaries
+  ---
+  duration_ms: 85.8391
+  ...
+# Subtest: explicit revisions keep only current terms and require review
+ok 3 - explicit revisions keep only current terms and require review
+  ---
+  duration_ms: 2.6384
+  ...
+# Subtest: a named cancellation removes only its target
+ok 4 - a named cancellation removes only its target
+  ---
+  duration_ms: 2.333
+  ...
+# Subtest: informal and reported work retain attribution
+ok 5 - informal and reported work retain attribution
+  ---
+  duration_ms: 1.9355
+  ...
+# Subtest: conflicting source claims clear only disputed fields and survive a repeat
+ok 6 - conflicting source claims clear only disputed fields and survive a repeat
+  ---
+  duration_ms: 7.7772
+  ...
+# Subtest: an explicit correction replaces old terms, including the referenced date
+ok 7 - an explicit correction replaces old terms, including the referenced date
+  ---
+  duration_ms: 3.5709
+  ...
+# Subtest: two actions on one artifact remain separate, and vague ownership is not invented
+ok 8 - two actions on one artifact remain separate, and vague ownership is not invented
+  ---
+  duration_ms: 1.6363
+  ...
+# Subtest: cancellation and completion status produce no replacement task
+ok 9 - cancellation and completion status produce no replacement task
+  ---
+  duration_ms: 1.9697
+  ...
+# Subtest: a conditional trigger is not mistaken for the task deadline
+ok 10 - a conditional trigger is not mistaken for the task deadline
+  ---
+  duration_ms: 1.1466
+  ...
+# Subtest: a reported counter-assignment and an echoed first-person claim are compared
+ok 11 - a reported counter-assignment and an echoed first-person claim are compared
+  ---
+  duration_ms: 3.3196
+  ...
+# Subtest: date shifts handle month and year boundaries
+ok 12 - date shifts handle month and year boundaries
+  ---
+  duration_ms: 5.8913
+  ...
+# Subtest: risk has consistent precedence and due today is on track
+ok 13 - risk has consistent precedence and due today is on track
+  ---
+  duration_ms: 2.731
+  ...
+# Subtest: completion requires evidence
+ok 14 - completion requires evidence
+  ---
+  duration_ms: 3.1436
+  ...
+# Subtest: handoffs await acceptance until an owner acknowledges
+ok 15 - handoffs await acceptance until an owner acknowledges
+  ---
+  duration_ms: 0.4847
+  ...
+# Subtest: invalid dates, titles and statuses are rejected
+ok 16 - invalid dates, titles and statuses are rejected
+  ---
+  duration_ms: 0.6262
+  ...
+# Subtest: demo is valid and summary accounts for every item
+ok 17 - demo is valid and summary accounts for every item
+  ---
+  duration_ms: 2.2205
+  ...
+# Subtest: invalid persisted data and duplicate IDs are rejected
+ok 18 - invalid persisted data and duplicate IDs are rejected
+  ---
+  duration_ms: 0.9455
+  ...
+# Subtest: each material change requires new acceptance and timestamps it separately
+ok 19 - each material change requires new acceptance and timestamps it separately
+  ---
+  duration_ms: 0.7933
+  ...
+# Subtest: notes and progress preserve an existing confirmation
+ok 20 - notes and progress preserve an existing confirmation
+  ---
+  duration_ms: 0.6872
+  ...
+# Subtest: follow-up uses current terms and excludes internal notes and proof
+ok 21 - follow-up uses current terms and excludes internal notes and proof
+  ---
+  duration_ms: 1.3519
+  ...
+# Subtest: demo keeps the quote and leaves tentative or missing terms for review
+ok 22 - demo keeps the quote and leaves tentative or missing terms for review
+  ---
+  duration_ms: 53.0976
+  ...
+# Subtest: speaker labels never override a named subject or an ambiguous assignment
+ok 23 - speaker labels never override a named subject or an ambiguous assignment
+  ---
+  duration_ms: 1.0135
+  ...
+# Subtest: preserves physical lines, revisions and repetitions
+ok 24 - preserves physical lines, revisions and repetitions
+  ---
+  duration_ms: 26.6815
+  ...
+# Subtest: date calculation uses the meeting calendar and rejects underspecified deadlines
+ok 25 - date calculation uses the meeting calendar and rejects underspecified deadlines
+  ---
+  duration_ms: 2.6367
+  ...
+# Subtest: prefix and suffix dependencies are distinct from deadlines
+ok 26 - prefix and suffix dependencies are distinct from deadlines
+  ---
+  duration_ms: 0.5947
+  ...
+# Subtest: offline classifier identifies a short request and filters social chatter
+ok 27 - offline classifier identifies a short request and filters social chatter
+  ---
+  duration_ms: 1.7781
+  ...
+# Subtest: declines, status updates and questions about responsibility are not promises
+ok 28 - declines, status updates and questions about responsibility are not promises
+  ---
+  duration_ms: 0.6888
+  ...
+# Subtest: treats markup as source text and bounds titles without dropping source
+ok 29 - treats markup as source text and bounds titles without dropping source
+  ---
+  duration_ms: 3.2177
+  ...
+# Subtest: new vocabulary can occupy the same imperative frame without becoming a confirmed assignment
+ok 30 - new vocabulary can occupy the same imperative frame without becoming a confirmed assignment
+  ---
+  duration_ms: 1.6171
+  ...
+# Subtest: distinguishes addressed requests, delegation and self-assignments
+ok 31 - distinguishes addressed requests, delegation and self-assignments
+  ---
+  duration_ms: 1.637
+  ...
+# Subtest: month names use the next occurrence unless the year is explicit
+ok 32 - month names use the next occurrence unless the year is explicit
+  ---
+  duration_ms: 1.1035
+  ...
+# Subtest: partial deadline revisions and reported ownership stay tentative
+ok 33 - partial deadline revisions and reported ownership stay tentative
+  ---
+  duration_ms: 0.8759
+  ...
+# Subtest: labeled review decisions and downstream availability
+ok 34 - labeled review decisions and downstream availability
+  ---
+  duration_ms: 10.7988
+  ...
+# 22 correct, 5 available, 17 blocked, 0 false unblocks
+# Subtest: diamond deduplicates shared impact and lists every affected prerequisite
+ok 35 - diamond deduplicates shared impact and lists every affected prerequisite
+  ---
+  duration_ms: 3.6676
+  ...
+# Subtest: cycle checks distinguish members, descendants and repairs
+ok 36 - cycle checks distinguish members, descendants and repairs
+  ---
+  duration_ms: 2.3338
+  ...
+# Subtest: missing IDs propagate through opaque keys and ambiguous IDs fail
+ok 37 - missing IDs propagate through opaque keys and ambiguous IDs fail
+  ---
+  duration_ms: 1.7671
+  ...
+# Subtest: calendar thresholds, upstream deadlines and concurrent warnings
+ok 38 - calendar thresholds, upstream deadlines and concurrent warnings
+  ---
+  duration_ms: 0.6794
+  ...
+# Subtest: similar work flags conflicting terms without combining identities
+ok 39 - similar work flags conflicting terms without combining identities
+  ---
+  duration_ms: 0.7165
+  ...
+# Subtest: every three-item graph agrees with iterative prerequisite release
+ok 40 - every three-item graph agrees with iterative prerequisite release
+  ---
+  duration_ms: 271.6302
+  ...
+# Subtest: 250-item chain and dense dependency timing
+ok 41 - 250-item chain and dense dependency timing
+  ---
+  duration_ms: 2666.3207
+  ...
+# chain p50 18.92 ms, p95 24.41 ms
+# dense p50 52.60 ms, p95 67.79 ms
+# Subtest: five shocks affect all descendants and preserve original
+ok 42 - five shocks affect all descendants and preserve original
+  ---
+  duration_ms: 12.2926
+  ...
+# Subtest: restore detects damage and requires fresh approval
+ok 43 - restore detects damage and requires fresh approval
+  ---
+  duration_ms: 29.6156
+  ...
+# Subtest: legacy claims are pending and damaged snapshots fail closed
+ok 44 - legacy claims are pending and damaged snapshots fail closed
+  ---
+  duration_ms: 5.0053
+  ...
+# Subtest: evidence review requires a different reviewer, reason and cleared prerequisites
+ok 45 - evidence review requires a different reviewer, reason and cleared prerequisites
+  ---
+  duration_ms: 1.0642
+  ...
+# Subtest: revisions invalidate decisions while private notes preserve approval
+ok 46 - revisions invalidate decisions while private notes preserve approval
+  ---
+  duration_ms: 1.8142
+  ...
+# Subtest: reject unsupported evidence destinations and malformed records
+ok 47 - reject unsupported evidence destinations and malformed records
+  ---
+  duration_ms: 2.9083
+  ...
+# Subtest: local server serves the app and rejects unknown paths
+ok 48 - local server serves the app and rejects unknown paths
+  ---
+  duration_ms: 402.1028
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3673.022

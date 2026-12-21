@@ -81,6 +81,7 @@ async function evaluate(mode) {
     : previous?.improved || ((text, date) => extract(text, date, mode === 'existingHybrid'));
   const totals = {tp: 0, fp: 0, fn: 0, negativeThreads: 0, falsePositiveThreads: 0};
   const conflicts = {tp: 0, fp: 0, fn: 0, tn: 0};
+  const alignedConflicts = {tp:0,fp:0,fn:0};
   const exact = {owner: 0, due: 0};
   const cases = [];
 
@@ -102,6 +103,11 @@ async function evaluate(mode) {
     const expectedConflict = expected.some(candidate => candidate.conflict);
     const actualConflict = actual.some(candidate => candidate.conflict);
     conflicts[expectedConflict ? (actualConflict ? 'tp' : 'fn') : (actualConflict ? 'fp' : 'tn')]++;
+    const correctlyFlagged = pairs.filter((gold,index) =>
+      gold !== -1 && actual[index].conflict && expected[gold].conflict).length;
+    alignedConflicts.tp += correctlyFlagged;
+    alignedConflicts.fp += actual.filter(candidate => candidate.conflict).length - correctlyFlagged;
+    alignedConflicts.fn += expected.filter(candidate => candidate.conflict).length - correctlyFlagged;
 
     const fields = {owner: 0, due: 0};
     pairs.forEach((gold, index) => {
@@ -144,6 +150,7 @@ async function evaluate(mode) {
     conflictPrecision: ratio(conflicts.tp, conflicts.tp + conflicts.fp),
     conflictRecall: ratio(conflicts.tp, conflicts.tp + conflicts.fn),
     conflicts,
+    alignedConflicts,
     falsePositiveRate: ratio(falsePositiveThreads, negativeThreads),
     performance: {
       observations: sorted.length,

@@ -1,0 +1,2342 @@
+{
+  "synthetic": true,
+  "cases": 36,
+  "scenarioFamilies": 10,
+  "today": "2026-12-21",
+  "datasetSha256": "c6e8207f382a3f6b74f12b2054f061d1bd3f58ca25b7d6d3bd4fe1dd65347fd2",
+  "matching": "contiguous literal topic tokens",
+  "runtime": {
+    "node": "v20.11.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "byCategory": {
+    "commitment": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 2,
+      "improvedLocal": 2
+    },
+    "request": {
+      "rulesOnly": 4,
+      "existingHybrid": 4,
+      "v31": 4,
+      "improvedLocal": 4
+    },
+    "closed": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 2,
+      "improvedLocal": 2
+    },
+    "conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 1
+    },
+    "no-action": {
+      "rulesOnly": 3,
+      "existingHybrid": 3,
+      "v31": 3,
+      "improvedLocal": 3
+    },
+    "revision": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "multiple": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 3,
+      "improvedLocal": 3
+    },
+    "cancelled": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "reported": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "unassigned": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 1
+    }
+  },
+  "results": {
+    "rulesOnly": {
+      "totals": {
+        "tp": 18,
+        "fp": 7,
+        "fn": 15,
+        "negativeThreads": 7,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.72,
+      "recall": 0.5455,
+      "f1": 0.6207,
+      "ownerAccuracy": 0.4242,
+      "deadlineAccuracy": 0.4242,
+      "ownerAccuracyOnMatches": 0.7778,
+      "deadlineAccuracyOnMatches": 0.7778,
+      "conflictAccuracy": 0.8056,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "tn": 29
+      },
+      "falsePositiveRate": 0.2857,
+      "performance": {
+        "observations": 288,
+        "medianMsPerThread": 0.0435,
+        "p95MsPerThread": 0.0934,
+        "timedLoopCpuMs": 15,
+        "processPeakRssKiB": 36104
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "prospective-01",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-02",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-03",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-04",
+          "category": "closed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-05",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "room inspection checklist",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-06",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-07",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-08",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "bike locker map",
+              "owner": "Leah",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the bike locker map",
+              "owner": "Leah",
+              "due": "2026-12-28",
+              "conflict": false
+            },
+            {
+              "title": "Make that . I'm still sending it",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-09",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "donation receipt template",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Ask the lead which owner is right",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-10",
+          "category": "multiple",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "folding tables",
+              "owner": "Ayla",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "topic": "volunteer sign-up sheet",
+              "owner": "Theo",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Order the folding tables",
+              "owner": "Ayla",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Update the volunteer sign-up sheet",
+              "owner": "",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-11",
+          "category": "cancelled",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Update the after-hours greeting",
+              "owner": "Erin",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-12",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "badge inventory",
+              "owner": "Uma",
+              "due": "2027-01-04",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-13",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "box count",
+              "owner": "Max",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Another call. Can someone deal with the box count",
+              "owner": "Running",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Have it",
+              "owner": "Max",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-14",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "spare-parts spreadsheet",
+              "owner": "Wes",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-15",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-16",
+          "category": "closed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-17",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "equipment return slips",
+              "owner": "Finn",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-18",
+          "category": "unassigned",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "door code instructions",
+              "owner": "",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-19",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "locker key register",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "The locker key register",
+              "owner": "Ezra",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-20",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-21",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-22",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-23",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "garden open-day handout",
+              "owner": "Zoe",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Prepare the garden open-day handout for",
+              "owner": "Zoe",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-24",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "printer supply order",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-25",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pickup roster",
+              "owner": "Kaya",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Finish it",
+              "owner": "Kaya",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-26",
+          "category": "multiple",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "service desk script",
+              "owner": "Arun",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "topic": "returns FAQ",
+              "owner": "Arun",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Draft the service desk script and update the returns FAQ",
+              "owner": "Arun",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-27",
+          "category": "cancelled",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Reserve a radio kit for the field trip",
+              "owner": "Mo",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-28",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "lobby poster",
+              "owner": "Colin",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-29",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "sponsor invoice",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-30",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-31",
+          "category": "request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "evening access list",
+              "owner": "Rowan",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-32",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "storeroom labels",
+              "owner": "Suri",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Print the storeroom labels",
+              "owner": "Confirming I",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-33",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "January orientation packet",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-34",
+          "category": "unassigned",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "charger labels",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-35",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-36",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "January vendor list",
+              "owner": "Rosa",
+              "due": "2027-01-05",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send it",
+              "owner": "Rosa",
+              "due": "2027-01-05",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "existingHybrid": {
+      "totals": {
+        "tp": 18,
+        "fp": 9,
+        "fn": 15,
+        "negativeThreads": 7,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.6667,
+      "recall": 0.5455,
+      "f1": 0.6,
+      "ownerAccuracy": 0.4242,
+      "deadlineAccuracy": 0.4242,
+      "ownerAccuracyOnMatches": 0.7778,
+      "deadlineAccuracyOnMatches": 0.7778,
+      "conflictAccuracy": 0.8056,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "tn": 29
+      },
+      "falsePositiveRate": 0.2857,
+      "performance": {
+        "observations": 288,
+        "medianMsPerThread": 0.0592,
+        "p95MsPerThread": 0.1389,
+        "timedLoopCpuMs": 31,
+        "processPeakRssKiB": 36644
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "prospective-01",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-02",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-03",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-04",
+          "category": "closed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-05",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "room inspection checklist",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Since the dates disagree, let's leave the deadline open until we hear back",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-06",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-07",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-08",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "bike locker map",
+              "owner": "Leah",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the bike locker map",
+              "owner": "Leah",
+              "due": "2026-12-28",
+              "conflict": false
+            },
+            {
+              "title": "Make that . I'm still sending it",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-09",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "donation receipt template",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Ask the lead which owner is right",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-10",
+          "category": "multiple",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "folding tables",
+              "owner": "Ayla",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "topic": "volunteer sign-up sheet",
+              "owner": "Theo",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Order the folding tables",
+              "owner": "Ayla",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Update the volunteer sign-up sheet",
+              "owner": "",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-11",
+          "category": "cancelled",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Update the after-hours greeting",
+              "owner": "Erin",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-12",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "badge inventory",
+              "owner": "Uma",
+              "due": "2027-01-04",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-13",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "box count",
+              "owner": "Max",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Another call. Can someone deal with the box count",
+              "owner": "Running",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Have it",
+              "owner": "Max",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-14",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "spare-parts spreadsheet",
+              "owner": "Wes",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-15",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-16",
+          "category": "closed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-17",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "equipment return slips",
+              "owner": "Finn",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-18",
+          "category": "unassigned",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "door code instructions",
+              "owner": "",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-19",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "locker key register",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "The locker key register",
+              "owner": "Ezra",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-20",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-21",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-22",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-23",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "garden open-day handout",
+              "owner": "Zoe",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Prepare the garden open-day handout for",
+              "owner": "Zoe",
+              "due": "2026-12-28",
+              "conflict": false
+            },
+            {
+              "title": "Yes, the handout will be ready",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-24",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "printer supply order",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-25",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pickup roster",
+              "owner": "Kaya",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Finish it",
+              "owner": "Kaya",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-26",
+          "category": "multiple",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "service desk script",
+              "owner": "Arun",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "topic": "returns FAQ",
+              "owner": "Arun",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Draft the service desk script and update the returns FAQ",
+              "owner": "Arun",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-27",
+          "category": "cancelled",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Reserve a radio kit for the field trip",
+              "owner": "Mo",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-28",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "lobby poster",
+              "owner": "Colin",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-29",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "sponsor invoice",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-30",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-31",
+          "category": "request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "evening access list",
+              "owner": "Rowan",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-32",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "storeroom labels",
+              "owner": "Suri",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Print the storeroom labels",
+              "owner": "Confirming I",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-33",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "January orientation packet",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-34",
+          "category": "unassigned",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "charger labels",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-35",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-36",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "January vendor list",
+              "owner": "Rosa",
+              "due": "2027-01-05",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send it",
+              "owner": "Rosa",
+              "due": "2027-01-05",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "v31": {
+      "totals": {
+        "tp": 21,
+        "fp": 13,
+        "fn": 12,
+        "negativeThreads": 7,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.6176,
+      "recall": 0.6364,
+      "f1": 0.6269,
+      "ownerAccuracy": 0.5152,
+      "deadlineAccuracy": 0.5455,
+      "ownerAccuracyOnMatches": 0.8095,
+      "deadlineAccuracyOnMatches": 0.8571,
+      "conflictAccuracy": 0.8056,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "tn": 29
+      },
+      "falsePositiveRate": 0.2857,
+      "performance": {
+        "observations": 288,
+        "medianMsPerThread": 0.1781,
+        "p95MsPerThread": 0.4807,
+        "timedLoopCpuMs": 79,
+        "processPeakRssKiB": 41992
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "prospective-01",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-02",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-03",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-04",
+          "category": "closed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-05",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "room inspection checklist",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-06",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-07",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-08",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "bike locker map",
+              "owner": "Leah",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the bike locker map",
+              "owner": "Leah",
+              "due": "2026-12-28",
+              "conflict": false
+            },
+            {
+              "title": "Make that",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-09",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "donation receipt template",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Ask the lead which owner is right",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-10",
+          "category": "multiple",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "folding tables",
+              "owner": "Ayla",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "topic": "volunteer sign-up sheet",
+              "owner": "Theo",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Order the folding tables",
+              "owner": "Ayla",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Update the volunteer sign-up sheet",
+              "owner": "",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-11",
+          "category": "cancelled",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Update the after-hours greeting",
+              "owner": "Erin",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-12",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "badge inventory",
+              "owner": "Uma",
+              "due": "2027-01-04",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Handle the badge inventory and it's",
+              "owner": "Uma",
+              "due": "2027-01-04",
+              "conflict": false
+            },
+            {
+              "title": "Handle the same owner and date in my notes",
+              "owner": "June",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-13",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "box count",
+              "owner": "Max",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Another call",
+              "owner": "Running",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Deal with the box count",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Have it",
+              "owner": "Max",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-14",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "spare-parts spreadsheet",
+              "owner": "Wes",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-15",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-16",
+          "category": "closed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-17",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "equipment return slips",
+              "owner": "Finn",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Take over",
+              "owner": "Finn",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Prepare the equipment return slips",
+              "owner": "Finn",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-18",
+          "category": "unassigned",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "door code instructions",
+              "owner": "",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-19",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "locker key register",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "The locker key register",
+              "owner": "Ezra",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-20",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-21",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-22",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-23",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "garden open-day handout",
+              "owner": "Zoe",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Prepare the garden open-day handout for",
+              "owner": "Zoe",
+              "due": "2026-12-28",
+              "conflict": false
+            },
+            {
+              "title": "Use that date",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-24",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "printer supply order",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-25",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pickup roster",
+              "owner": "Kaya",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Finish it",
+              "owner": "Kaya",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-26",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-27",
+          "category": "cancelled",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Reserve a radio kit for the field trip",
+              "owner": "Mo",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-28",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "lobby poster",
+              "owner": "Colin",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-29",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "sponsor invoice",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-30",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-31",
+          "category": "request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "evening access list",
+              "owner": "Rowan",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Get it out",
+              "owner": "Rowan",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-32",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "storeroom labels",
+              "owner": "Suri",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Print the storeroom labels",
+              "owner": "Confirming I",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-33",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "January orientation packet",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Settle who owns it",
+              "owner": "them",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-34",
+          "category": "unassigned",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "charger labels",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-35",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-36",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "January vendor list",
+              "owner": "Rosa",
+              "due": "2027-01-05",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send it",
+              "owner": "Rosa",
+              "due": "2027-01-05",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "improvedLocal": {
+      "totals": {
+        "tp": 23,
+        "fp": 9,
+        "fn": 10,
+        "negativeThreads": 7,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.7188,
+      "recall": 0.697,
+      "f1": 0.7077,
+      "ownerAccuracy": 0.6061,
+      "deadlineAccuracy": 0.5758,
+      "ownerAccuracyOnMatches": 0.8696,
+      "deadlineAccuracyOnMatches": 0.8261,
+      "conflictAccuracy": 0.8333,
+      "conflictPrecision": 0.6667,
+      "conflictRecall": 0.2857,
+      "conflicts": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 5,
+        "tn": 28
+      },
+      "falsePositiveRate": 0.2857,
+      "performance": {
+        "observations": 288,
+        "medianMsPerThread": 0.503,
+        "p95MsPerThread": 1.0257,
+        "timedLoopCpuMs": 234,
+        "processPeakRssKiB": 45888
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "prospective-01",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-02",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-03",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-04",
+          "category": "closed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-05",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "room inspection checklist",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-06",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-07",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-08",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "bike locker map",
+              "owner": "Leah",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the bike locker map",
+              "owner": "Leah",
+              "due": "",
+              "conflict": true
+            }
+          ]
+        },
+        {
+          "id": "prospective-09",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "donation receipt template",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Ask the lead which owner is right",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ]
+        },
+        {
+          "id": "prospective-10",
+          "category": "multiple",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "folding tables",
+              "owner": "Ayla",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "topic": "volunteer sign-up sheet",
+              "owner": "Theo",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Order the folding tables",
+              "owner": "Ayla",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Update the volunteer sign-up sheet",
+              "owner": "",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-11",
+          "category": "cancelled",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Update the after-hours greeting",
+              "owner": "Erin",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-12",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "badge inventory",
+              "owner": "Uma",
+              "due": "2027-01-04",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Handle the badge inventory and it's",
+              "owner": "Uma",
+              "due": "2027-01-04",
+              "conflict": false
+            },
+            {
+              "title": "Handle the same owner and date in my notes",
+              "owner": "June",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-13",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "box count",
+              "owner": "Max",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Another call",
+              "owner": "Running",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Deal with the box count",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-14",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "spare-parts spreadsheet",
+              "owner": "Wes",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Handle the spare-parts spreadsheet",
+              "owner": "Wes",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-15",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-16",
+          "category": "closed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-17",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "equipment return slips",
+              "owner": "Finn",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Take over",
+              "owner": "Finn",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Prepare the equipment return slips",
+              "owner": "Finn",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-18",
+          "category": "unassigned",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-19",
+          "category": "conflict",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-20",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-21",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-22",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "prospective-23",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "garden open-day handout",
+              "owner": "Zoe",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Prepare the garden open-day handout for",
+              "owner": "Zoe",
+              "due": "2026-12-28",
+              "conflict": false
+            },
+            {
+              "title": "Use that date",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-24",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "printer supply order",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-25",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pickup roster",
+              "owner": "Kaya",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-26",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-27",
+          "category": "cancelled",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Reserve a radio kit for the field trip",
+              "owner": "Mo",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-28",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "lobby poster",
+              "owner": "Colin",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-29",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "sponsor invoice",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-30",
+          "category": "no-action",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "prospective-31",
+          "category": "request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "evening access list",
+              "owner": "Rowan",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Get it out",
+              "owner": "Rowan",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-32",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "storeroom labels",
+              "owner": "Suri",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Print the storeroom labels",
+              "owner": "Confirming I",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-33",
+          "category": "conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "January orientation packet",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Settle who owns it",
+              "owner": "them",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "prospective-34",
+          "category": "unassigned",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "charger labels",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "prospective-35",
+          "category": "multiple",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "prospective-36",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "January vendor list",
+              "owner": "Rosa",
+              "due": "2027-01-05",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        }
+      ]
+    }
+  }
+}
