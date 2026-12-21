@@ -1,0 +1,3001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142e29">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7o5ahugcc1HbSTyLibpiIw9WgMZZh5PpXeG5OorsY6E='; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Handoff Ledger</title>
+  <style>:root {
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  color: #182e2b;
+  background: #f5f6f2;
+  --deep: #142e29;
+  --green: #176049;
+  --muted: #526762;
+  --line: #dce3dd;
+  --lime: #daf195;
+  --white: #fff;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  margin: 0;
+  min-height: 100vh;
+  line-height: 1.5;
+  font-size: 15px;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--deep);
+  color: #fff;
+  padding: 28px 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.8px;
+  gap: 10px;
+  margin: 0 3px 42px;
+}
+.brand svg {
+  width: 37px;
+}
+nav {
+  display: grid;
+  gap: 5px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 630;
+  font-size: 14px;
+  padding: 10px 15px;
+  transition: background-color 0.14s;
+}
+button:hover {
+  filter: brightness(0.95);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #d4e4df;
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 530;
+}
+.nav:hover {
+  background: #29473f;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  width: 24px;
+  line-height: 1;
+}
+.nav[aria-current] {
+  background: #315049;
+  color: #edffbd;
+}
+.privacy {
+  margin-top: auto;
+  border-top: 1px solid #47605a;
+  padding: 22px 6px 0;
+  font-size: 13px;
+  color: #e1ece6;
+}
+.privacy small {
+  color: #b4ccc4;
+}
+main,
+.grow,
+.pair > *,
+.columns > *,
+.row > *,
+.graph > *,
+.panel,
+.stack {
+  min-width: 0;
+}
+header,
+.between,
+.row,
+.hero,
+.actions,
+#actions,
+#mode,
+.flags,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+.between,
+.hero {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.actions,
+#actions,
+#mode,
+.flags {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+header {
+  padding: 15px clamp(18px, 4vw, 70px);
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+#mode select {
+  width: auto;
+  border: 0;
+  font-weight: 650;
+  padding-left: 0;
+}
+.content {
+  max-width: 1420px;
+  margin: auto;
+  padding: 32px clamp(18px, 4vw, 70px) 64px;
+}
+h1,
+h2,
+h3,
+p,
+blockquote {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(30px, 3.1vw, 46px);
+  font-weight: 670;
+  letter-spacing: -0.055em;
+  line-height: 1.16;
+}
+h1:focus {
+  outline: none;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 660;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 16px;
+  margin: 4px 0;
+}
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+h1 + .muted {
+  font-size: 16px;
+  margin-top: -10px;
+}
+#view,
+.stack,
+.panel,
+dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 17px;
+  align-content: start;
+}
+#view {
+  gap: 21px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #46635a;
+  font-weight: 720;
+  overflow-wrap: anywhere;
+}
+.primary,
+.accent,
+.secondary,
+.quiet,
+.link {
+  overflow-wrap: anywhere;
+}
+.primary {
+  background: var(--green);
+  color: white;
+}
+.accent {
+  background: var(--lime);
+  color: var(--deep);
+  padding: 13px 20px;
+}
+.secondary {
+  background: white;
+  border: 1px solid #cad6cd;
+}
+.quiet,
+.link {
+  background: transparent;
+  color: var(--green);
+  padding: 6px 3px;
+}
+.link {
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.quiet:hover,
+.link:hover {
+  text-decoration: underline;
+}
+.hero {
+  padding: 26px 30px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 100% 0%, #326453, transparent 70%), var(--deep);
+  color: white;
+  gap: 24px;
+}
+.hero h2 {
+  font-size: 30px;
+  margin: 8px 0;
+  letter-spacing: -1.2px;
+}
+.hero p {
+  max-width: 530px;
+  color: #dceae4;
+}
+.hero .eyebrow {
+  color: var(--lime);
+}
+.hero .grow {
+  flex: 1 1 290px;
+}
+.metrics,
+.pair,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+.columns {
+  grid-template-columns: minmax(0, 1.75fr) minmax(245px, 1fr);
+}
+.panel,
+.metric,
+dialog {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 2px 4px #10322604;
+}
+.metric {
+  text-align: left;
+  color: #415652;
+  font-weight: 550;
+}
+.metric strong {
+  display: block;
+  font-size: 38px;
+  font-weight: 660;
+  letter-spacing: -2px;
+  margin-top: 4px;
+  color: var(--deep);
+}
+.metric:nth-child(2) strong {
+  color: #a64024;
+}
+.metric:nth-child(4) strong {
+  color: var(--green);
+}
+.row,
+.event,
+.impact {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.grow {
+  flex: 1;
+}
+.impact {
+  background: white;
+  border-radius: 0;
+  text-align: left;
+  padding: 16px 0 0;
+  font-size: 15px;
+}
+.impact .muted {
+  margin-top: 4px;
+  font-weight: 400;
+}
+.badge {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 5px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  background: #eef2ee;
+  color: #3b544b;
+  overflow-wrap: anywhere;
+}
+.mint,
+.success {
+  background: #e3f3e8;
+  color: #145238;
+}
+.red,
+.error,
+#warning {
+  background: #ffe9dd;
+  color: #902d18;
+}
+.amber {
+  background: #fff0c8;
+  color: #76500a;
+}
+.flags {
+  gap: 5px;
+  margin-top: 5px;
+}
+.field {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  min-width: 0;
+}
+.check {
+  font-size: 14px;
+  font-weight: 550;
+}
+input,
+textarea,
+select {
+  border-radius: 9px;
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #a9bdb3;
+  font-weight: 430;
+  font-size: 15px;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  flex: none;
+}
+:focus-visible {
+  outline: 3px solid #be630b;
+  outline-offset: 3px;
+}
+.source {
+  padding: 14px;
+  background: #f1f5ef;
+  border-radius: 8px;
+  border-left: 3px solid #658f74;
+}
+blockquote {
+  margin: 6px 0;
+  font-size: 16px;
+}
+.candidate {
+  border-left: 4px solid #54816f;
+}
+.tray {
+  background: #f5f6f2;
+  padding: 14px 0;
+  position: sticky;
+  bottom: 0;
+}
+.graph {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 22px;
+  background:
+    radial-gradient(#d6e0d8 1px, transparent 1px) 0 0/16px 16px,
+    #f6f9f5;
+  border-radius: 14px;
+}
+.node {
+  background: white;
+  text-align: left;
+  padding: 17px;
+  border: 1px solid #b5c8be;
+  overflow-wrap: anywhere;
+}
+.node.selected {
+  border: 2px solid var(--green);
+  background: #f3fbe5;
+}
+.node .muted {
+  margin: 6px 0 12px;
+}
+.arrow {
+  font-size: 25px;
+  color: #48665b;
+}
+.event {
+  border-left: 3px solid #83a595;
+  padding: 14px;
+}
+.draft {
+  margin: 6px 0;
+}
+dialog {
+  color: inherit;
+  width: min(620px, 94vw);
+  max-height: 91vh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #132c2780;
+}
+details {
+  max-height: 210px;
+  overflow: auto;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.error:empty,
+.success:empty,
+#notice:empty {
+  display: none;
+}
+.error,
+.success,
+#warning {
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+@media (max-width: 1070px) {
+  body {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  aside {
+    padding: 22px 10px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .graph {
+    padding: 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 820px) {
+  body {
+    display: block;
+  }
+  aside {
+    position: static;
+    height: auto;
+    padding: 15px;
+  }
+  .brand {
+    margin: 0 0 14px;
+    font-size: 19px;
+  }
+  .privacy {
+    display: none;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .nav {
+    justify-content: center;
+    text-align: center;
+    padding: 6px 2px;
+    min-height: 40px;
+    font-size: clamp(11px, 3.1vw, 14px);
+    overflow-wrap: anywhere;
+  }
+  .nav .icon {
+    display: none;
+  }
+  header {
+    padding: 10px 16px;
+    gap: 5px;
+  }
+  .content {
+    padding: 24px 16px 45px;
+  }
+  .hero,
+  .panel,
+  .metric,
+  dialog {
+    padding: 16px;
+  }
+  .hero h2 {
+    font-size: 25px;
+  }
+  .hero {
+    gap: 16px;
+  }
+  .metric strong {
+    font-size: 29px;
+  }
+  .metrics {
+    gap: 10px;
+  }
+  .pair,
+  .graph {
+    grid-template-columns: 1fr;
+  }
+  .arrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+  .row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .row .grow {
+    flex-basis: 100%;
+  }
+  .row .quiet {
+    margin-left: auto;
+  }
+  .tray {
+    position: static;
+  }
+  .badge {
+    font-size: 12px;
+  }
+  .actions button,
+  #actions button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  #view {
+    gap: 16px;
+  }
+  .panel {
+    gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+  <aside>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#d8ef9b"/><path d="M11 24h13v10m9-14H20V10M10 30l12-12m0 8 12-12" fill="none" stroke="#142e29" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Handoff Ledger</div>
+    <nav id="nav" aria-label="Workspace"></nav>
+    <div class="privacy">Stored on this device<br><small>No account or cloud sync</small></div>
+  </aside>
+  <main>
+    <header><div id="mode"></div><div id="actions"></div></header>
+    <div class="content">
+      <div id="warning" role="alert" hidden></div>
+      <div id="notice" role="status"></div>
+      <div id="view"></div>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <noscript>Enable JavaScript to open the local workspace.</noscript>
+  <script type="module">const { day, seed, followUp, isLedger, changes }=(()=>{
+const STATES = ['Open', 'In progress', 'Done'];
+const day = (date = new Date()) => {
+  const d = new Date(date);
+  return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+};
+function shiftDay(offset, now = new Date()) {
+  const d = new Date(now); d.setDate(d.getDate()+offset); return day(d);
+}
+function validate(input) {
+  const errors = [];
+  if (!String(input.title || '').trim()) errors.push('A commitment title is required.');
+  if (String(input.title || '').length > 120) errors.push('Title must be 120 characters or fewer.');
+  if (!STATES.includes(input.status)) errors.push('Choose a valid status.');
+  if (input.due && (!/^\d{4}-\d{2}-\d{2}$/.test(input.due) || Number.isNaN(Date.parse(input.due)) || new Date(input.due+'T12:00:00Z').toISOString().slice(0,10) !== input.due)) errors.push('Choose a valid due date.');
+  if (input.status === 'Done' && !String(input.evidence || '').trim()) errors.push('Add evidence before marking a commitment done.');
+  if (input.acceptedAt && !String(input.owner || '').trim()) errors.push('Assign an owner before recording acceptance.');
+  if (input.status === 'Done' && !input.acceptedAt) errors.push('Record owner acceptance before marking a commitment done.');
+  return errors;
+}
+function risk(item, today = day()) {
+  if (item.status === 'Done') return 'Complete';
+  if (item.due && item.due < today) return 'Overdue';
+  if (!String(item.owner || '').trim()) return 'Unassigned';
+  if (!item.due) return 'No due date';
+  if (!item.acceptedAt) return 'Awaiting acceptance';
+  return 'On track';
+}
+function summarize(items, today = day()) {
+  const counts = {Total: items.length, Overdue: 0, Unassigned: 0, 'No due date': 0, 'Awaiting acceptance': 0, 'On track': 0, Complete: 0};
+  for (const item of items) counts[risk(item,today)]++;
+  return counts;
+}
+function seed(now = new Date()) {
+  const rows = [
+    ['Confirm onboarding access','Platform → Support','Maya',-2,'In progress',''],
+    ['Share revised pricing sheet','Sales → Finance','Arjun',-1,'Open',''],
+    ['Review launch checklist','Product → Marketing','Leah',2,'In progress',''],
+    ['Validate import mapping','Data → Engineering','',3,'Open',''],
+    ['Approve support macros','Product → Support','Nina',5,'Open',''],
+    ['Publish API handover notes','Engineering → Support','Dev',-3,'Done','Handover notes reviewed in team workspace']
+  ];
+  return {version:1, items:rows.map((r,i)=>({id:'demo-'+i,title:r[0],lane:r[1],owner:r[2],due:shiftDay(r[3],now),status:r[4],evidence:r[5],notes:'',acceptedAt:[0,2,5].includes(i)?new Date(now).toISOString():''})), audit:[]};
+}
+function isLedger(data) {
+  return !!data && data.version === 1 && Array.isArray(data.items) && Array.isArray(data.audit)
+    && data.items.every(x=>x && typeof x.id === 'string' && x.id.trim() && ['title','lane','owner','due','status','evidence','notes','acceptedAt'].every(k=>typeof x[k] === 'string') && (!x.acceptedAt || Number.isFinite(Date.parse(x.acceptedAt))) && validate(x).length === 0)
+    && new Set(data.items.map(x=>x.id)).size === data.items.length
+    && data.audit.every(x=>x && typeof x.at === 'string' && typeof x.action === 'string' && typeof x.title === 'string');
+}
+
+const terms = ['title','lane','owner','due'];
+function changes(before, after) {
+  if (!before) return [];
+  const names = {title:'Work',lane:'Handoff',owner:'Owner',due:'Due date'};
+  return terms.filter(k=>before[k] !== after[k]).map(k=>
+    names[k]+' changed from '+(before[k] || 'unset')+' to '+(after[k] || 'unset'));
+}
+function acceptanceTime(before, after, confirmed, now) {
+  if (!confirmed) return '';
+  return before?.acceptedAt && !changes(before,after).length ? before.acceptedAt : now;
+}
+function followUp(item) {
+  const subject = item.title + (item.lane ? ' (' + item.lane + ')' : '');
+  const when = item.due ? ' by '+item.due : '';
+  if (item.status === 'Done') return subject+' is complete. Recorded owner: '+item.owner+'.';
+  if (!item.owner) return 'Who can take ownership of “'+subject+'”'+when+'? Please confirm a name and delivery date.';
+  const question = item.acceptedAt ? 'could you share progress and any blockers for' : 'can you confirm ownership of';
+  return 'Hi '+item.owner+', '+question+' “'+subject+'”'+when+'?'+(!item.due?' Please suggest a delivery date.':'');
+}
+
+return { day, seed, followUp, isLedger, changes };})();
+const { extract }=(()=>{
+// Local English triage. These synthetic labels denote work worth reviewing,
+// including proposals. They never imply that anyone has accepted the work.
+const proposals = [
+  'I will send revised terms',
+  'I will share a memo',
+  'I will review it',
+  'I will draft a note',
+  'I will check logs',
+  'I will publish updates',
+  'We will prepare invoices',
+  'Ana will update the slides',
+  'Sam will fix this',
+  'I can check totals',
+  'I can take this',
+  'Maybe I can write a test',
+  'I could handle setup',
+  'We should review this',
+  'I plan to ship code',
+  'Someone needs to sign off',
+  'We need to book tickets',
+  'Must call back',
+  'Let me send a quote',
+  'Let me fix it',
+  'Please send updates',
+  'Please check spelling',
+  'Could you post a link',
+  'Can you review specs',
+  'Draft release notes',
+  'Share a summary',
+  'Review this request',
+  'Update the schedule',
+  'Prepare a report',
+  'Publish release notes',
+  'Fix onboarding',
+  'Check the invoice',
+  'Send a reminder',
+  'Write the docs',
+  'Follow up on renewal',
+  'Set up a call',
+  'Sanitize the test database',
+  'Reconcile the monthly expenses',
+  'Photograph the damaged parts',
+  'Organize a planning session',
+  'Schedule an inspection',
+  'Collect the ballots',
+  'We will have units available',
+];
+const chatter = [
+  'I will be there',
+  'I will be away',
+  'I will miss you',
+  'I will see you',
+  'It will be ready',
+  'It will work',
+  'That will be great',
+  'It will rain',
+  'I think it will help',
+  'I can see it',
+  'I can hear you',
+  'I can imagine',
+  'I could be wrong',
+  'We should be fine',
+  'Maybe later',
+  'Someone left',
+  'Do we need this',
+  'We have tickets',
+  'We must be close',
+  'Let me know',
+  'Let me think',
+  'Yes please',
+  'Thanks for the notes',
+  'Can you hear me',
+  'Can you see this',
+  'Did you review it',
+  'I sent updates',
+  'Already fixed',
+  'The schedule changed',
+  'The report looks good',
+  'Release is live',
+  'Onboarding went well',
+  'The invoice is paid',
+  'Reminder sent',
+  'How are you',
+  'Great call',
+  'I might have forgotten something',
+  'Saw the message',
+  'Love the colors',
+  'Thanks for a great evening',
+  'What a day',
+  'The folder is empty',
+  'Forget the whole thing',
+];
+
+/** @param {string} text */
+function features(text) {
+  const words = text.toLowerCase().match(/[a-z]+/g) || [];
+  const result = new Set(['^ ' + words[0]]);
+  // Share information across unfamiliar action verbs and topical vocabulary.
+  if (/^(?:the|a|an)$/.test(words[1])) result.add('^ verb article');
+  const head = text
+    .toLowerCase()
+    .match(/\b(?:will|shall|can|could|should|may|might|must|let me) (?:you )?([a-z]+)/);
+  if (head) result.add('predicate ' + head[1]);
+  return result;
+}
+
+// Positive-feature Naive Bayes with add-one smoothing and equal class priors.
+// Learn once at module load. Only the synthetic training rows provide counts.
+function train() {
+  const counts = new Map();
+  for (const [label, examples] of [chatter, proposals].entries()) {
+    for (const example of examples) {
+      for (const key of features(example)) {
+        if (!counts.has(key)) counts.set(key, [1, 1]);
+        counts.get(key)[label]++;
+      }
+    }
+  }
+  const weights = new Map();
+  for (const [key, [neg, pos]] of counts) {
+    weights.set(key, Math.log(pos / (proposals.length + 2) / (neg / (chatter.length + 2))));
+  }
+  return weights;
+}
+const model = train();
+/** @param {string} words */
+function likelyImperative(words) {
+  if (/\b(?:am|is|are|was|were|has|had|needs|says|thanks)\b/i.test(words)) return false;
+  // A cancellation, quoted example or multi-sentence note should not become
+  // a new assignment merely because it begins with a verb and an article.
+  if (/^(?:cancel|ignore|disregard|skip|drop|stop|revoke)\b|[.!?] |^["'“]/i.test(words)) return false;
+  const first = words.split(' ', 1)[0].toLowerCase();
+  const opening = model.get('^ ' + first) || 0;
+  if (
+    opening < 0 ||
+    /^(?:i|we|it|he|she|they|you|a|an|the|that|this|what|when|how|if|maybe|someone)$/i.test(first)
+  )
+    return false;
+  if (!opening && /(?:ed|ing)$/.test(first)) return false;
+  const shape = features(words).has('^ verb article') ? model.get('^ verb article') || 0 : 0;
+  return opening + shape >= 0.6;
+}
+
+const weekdays = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const dateToken =
+  /(?<!\bafter )\b(?:(?:by|on|due)\s+)?(today|tomorrow|tonight|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d{4}-\d{2}-\d{2}|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?|next week|soon)\b(?: (?:morning|evening|afternoon))?/gi;
+/** @param {string} value */
+function validDay(value) {
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value)) &&
+    new Date(value).toISOString().slice(0, 10) === value
+  );
+}
+function localDay() {
+  const now = new Date();
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+/** @param {string} token @param {string} today */
+function resolveDay(token, today) {
+  if (/^\d/.test(token)) return validDay(token) ? token : '';
+  const month = months.indexOf(token.slice(0, 3));
+  if (month !== -1) {
+    const [day, year] = token.match(/\d+/g) || [];
+    if (!day) return '';
+    const suffix = '-' + String(month + 1).padStart(2, '0') + '-' + day.padStart(2, '0');
+    const inferred = Number(today.slice(0, 4)) + Number(suffix < today.slice(4));
+    const date = (year || String(inferred)) + suffix;
+    return validDay(date) ? date : '';
+  }
+  const date = new Date(today);
+  const weekday = weekdays.indexOf(token.replace(/^(next|this) /, ''));
+  let days;
+  if (weekday >= 0) {
+    days = (weekday + 7 - date.getUTCDay()) % 7;
+    if (!days && token.startsWith('next ')) days = 7;
+  } else if (token === 'today' || token === 'tonight') days = 0;
+  else if (token === 'tomorrow') days = 1;
+  else return '';
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+const unknown =
+  /^(?:i|we|you|they|he|she|it|someone|somebody|anyone|everyone|team|all|tbd|unknown|unassigned|action(?: item)?|todo|task)$/i;
+const named =
+  /^@?([\p{L}][\p{L}\p{M}'-]*(?: [\p{L}][\p{L}\p{M}'-]*){0,2}?) (will|must|needs? to|plans? to|can|could|should|might|may|shall|(?:has |have )?(?:agreed|promised|committed|volunteered) to|(?:has |have )?(?:taken|accepted) responsibility for|is responsible for|to) (.+)$/iu;
+const address =
+  /^@?([\p{L}][\p{L}\p{M}'-]*(?: [\p{L}][\p{L}\p{M}'-]*)?), (?=please |(?:can|could|would) you )/iu;
+const revision =
+  /^(?:([\p{L}'-]+)'s )?(?:(?:new|revised|updated) )?(?:deadline|due date) for (.+?) (?:is now|is|has moved to) (.+)$/iu;
+const rejected =
+  /\b(?:won't|can't|cannot|couldn't|wouldn't|don't|didn't|not|never|cancelled|canceled|already)\b/i;
+/** @param {string} quote @param {number} line @param {string} today @param {boolean} useModel */
+function parseLine(quote, line, today, useModel) {
+  const source = quote
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/^[*-] /, '')
+    .replace(/[’‘]/g, "'");
+  const header = source.match(/^(?:\[\d\d?:\d\d(?::\d\d)?\] )?@?([\p{L}\p{M} .'-]{1,60}): ?/u);
+  const speaker = header?.[1].trim() || '';
+  const utterance = source.slice(header?.[0].length || 0).replace(/'ll\b/gi, ' will');
+  // Prefer a self-assignment over preceding context, retaining the whole source.
+  const sentence = (
+    utterance
+      .split(/[.!?] (?=I (?:will|shall|can|plan to) )/i)
+      .find((part) => /^I (?:will|shall|can|plan to) /i.test(part)) || utterance
+  ).replace(/[.!?]+$/, '');
+  if (!sentence || rejected.test(sentence)) return;
+  const prefix = sentence.match(/^(?:after|once|when|if) ([^,]+), /i);
+  const body = sentence
+    .slice(prefix?.[0].length || 0)
+    .replace(/^(?:actually|update|correction|instead)[,:] /i, '')
+    .replace(/ instead$/i, '');
+
+  const hedge = /^(?:maybe|perhaps|probably|possibly|i think)[:,]? /i;
+  const recipient = body.match(address);
+  const words = body.slice(recipient?.[0].length || 0).replace(hedge, '');
+  const change = words.match(revision);
+  const promise = /^(?:i|we) need (?:someone|somebody|anyone) to /i.test(words) ? null : words.match(named);
+  const request = words.match(
+    /^(?:(?:can|could|would) (?:you|someone|we) |please |let me |let's |(?:we |i )?need (?:(?:someone|somebody|anyone) to )?|put me down for |(?:todo|action item): )(.+)$/i
+  );
+  const assignment = words.match(/^(?:Can|Could|Would|can|could|would) @?(\p{Lu}[\p{L}'-]*) (.+)$/u);
+  const task = /^(?:todo|action(?: item)?|task)$/i.test(speaker);
+  let action,
+    owner = '',
+    tentative = false;
+  if (change) {
+    owner = change[1] || '';
+    action = change[2] + ' by ' + change[3].replace(/,? (?:moved|changed|revised) from .+$/i, '');
+    tentative = true;
+  } else if (promise) {
+    const [, subject, modal, object] = promise;
+    if (/^(?:it|there|that|this|the|who|what|when|why|how)\b/i.test(subject)) return;
+    if (modal === 'to' && !/^\p{Lu}[\p{L}'-]*$/u.test(subject)) return;
+    if (
+      /^be (?!able to )/i.test(object) ||
+      (/^(?:might|may|could|should)$/i.test(modal) && /^have /i.test(object))
+    )
+      return;
+    owner = /^i$/i.test(subject) ? speaker : subject;
+    tentative =
+      !/^(?:will|shall|must|needs? to)$/i.test(modal) ||
+      hedge.test(body) ||
+      /^(?:try|probably|maybe|possibly|hopefully)\b/i.test(object) ||
+      quote.trim().endsWith('?');
+    action = object.replace(/^be able to /i, '');
+  } else if (request || assignment || task) {
+    owner = recipient?.[1] || assignment?.[1] || '';
+    if (/^(?:let me |put me down for )/i.test(words)) owner = speaker;
+    action = request?.[1] || assignment?.[2] || words;
+    tentative = true;
+  } else if (useModel && likelyImperative(words) && !quote.trim().endsWith('?')) {
+    action = words;
+    tentative = true;
+  } else return;
+
+  // Avoid vetoing a known frame just because its domain nouns are unfamiliar.
+  const verb = action.split(' ', 1)[0].toLowerCase();
+  if (useModel && !task && !change && (model.get('predicate ' + verb) || 0) < 0) return;
+  if (unknown.test(owner) || /\b(?:or|and)\b/i.test(owner)) owner = '';
+  const dates = [...action.matchAll(dateToken)];
+  const due = dates.length === 1 ? resolveDay(dates[0][1].toLowerCase(), today) : '';
+  const work = action
+    .replace(dateToken, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/,? (?:when you (?:get|have) (?:a chance|time)|if (?:that|it)'?s helpful)$/i, '');
+  const dependencyMatch = work.match(/ (?:after|once|when|pending|depends on|blocked by|waiting for) (.+)$/i);
+  const dependency = [prefix?.[1] || '', dependencyMatch?.[1] || '']
+    .filter(Boolean)
+    .map((value) => value.replace(/^(a|an|the) /i, ''))
+    .join(' and ');
+  const phrase = work.slice(0, dependencyMatch?.index).trimEnd().replace(/,$/, '').trimEnd();
+  if (!phrase) return;
+  const title = (phrase[0].toUpperCase() + phrase.slice(1)).slice(0, 120);
+  const deliverable = phrase.replace(/^\S+(?: (?:the|an|a))? */i, '');
+  const confidence = tentative || !owner ? 'Low' : due ? 'High' : 'Medium';
+  const reasons = [];
+  if (tentative)
+    reasons.push(
+      change
+        ? 'Proposed date change'
+        : promise
+          ? 'Tentative wording'
+          : request || assignment || task
+            ? 'Request or offer'
+            : 'Possible task from local classifier'
+    );
+  if (!owner) reasons.push('Confirm owner');
+  if (!due) reasons.push(dates.length ? 'Clarify date' : 'No deadline');
+  return {
+    title,
+    owner,
+    due,
+    deliverable,
+    dependency,
+    quote,
+    line,
+    confidence,
+    reason: reasons.join(' · ') || 'Named owner and deadline',
+  };
+}
+
+/**
+ * One review candidate per source line. Pass the meeting's local calendar day
+ * for reproducible relative dates. The evaluator disables scoring for ablation.
+ * @param {string} text
+ * @param {string} [today]
+ * @param {boolean} [useModel]
+ * @returns {Array<{title:string, owner:string, due:string, deliverable:string,
+ * dependency:string, quote:string, line:number, confidence:string, reason:string}>}
+ */
+function extract(text, today = localDay(), useModel = true) {
+  if (typeof text !== 'string' || !validDay(today))
+    throw new TypeError('Expected text and a valid YYYY-MM-DD meeting date.');
+  const result = [];
+  for (const [index, quote] of text.split(/\r\n?|\n/).entries()) {
+    const item = parseLine(quote, index + 1, today, useModel);
+    if (item) result.push(item);
+  }
+  return result;
+}
+
+return { extract };})();
+const {
+  empty,
+  blank,
+  assertWorkspace,
+  record,
+  migrate,
+  revise,
+  judge,
+  reference,
+  fileProof,
+  termsKey,
+  validateItem,
+}=(()=>{
+// @ts-check
+/** @typedef {{quote:string,line:number,name:string,confidence:string,reason:string}} Source */
+/** @typedef {{id:string,title:string,owner:string,due:string,lane:string,notes:string,deliverable:string,deps:string[],unresolved:string,acceptedAt:string,evidence:string,status:'Open'|'In progress'|'Done',decision:'pending'|'approved'|'rejected',reviewer:string,verdictNote:string,updatedAt:string,source:Source|null,missingProof?:boolean}} Item */
+/** @typedef {{at:string,id:string,title:string,action:string,detail:string}} HistoryEntry */
+/** @typedef {{version:2,items:Item[],audit:HistoryEntry[],settings:{monitor:boolean,staleDays:number}}} Workspace */
+
+/** @returns {Workspace} */
+function empty() {
+  return { version: 2, items: [], audit: [], settings: { monitor: true, staleDays: 7 } };
+}
+/** @param {string} id @returns {Item} */
+function blank(id) {
+  return {
+    id,
+    title: '',
+    owner: '',
+    due: '',
+    lane: '',
+    notes: '',
+    deliverable: '',
+    deps: [],
+    unresolved: '',
+    acceptedAt: '',
+    evidence: '',
+    status: 'Open',
+    decision: 'pending',
+    reviewer: '',
+    verdictNote: '',
+    updatedAt: new Date().toISOString(),
+    source: null,
+  };
+}
+/** @param {Item} x */
+function termsKey(x) {
+  return JSON.stringify([x.title, x.owner, x.due, x.lane, x.deliverable, x.unresolved, [...x.deps].sort()]);
+}
+/** @param {string} value */
+function visible(value) {
+  return value
+    .normalize('NFKC')
+    .replace(/[\p{Default_Ignorable_Code_Point}\p{Cc}]/gu, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+/** @param {Item} x */
+function validateItem(x) {
+  if (!visible(x.title)) throw Error('Enter visible work to track.');
+  if (!x.title.trim() || x.title.length > 120 || !x.id) throw Error('Enter a title of 1 to 120 characters.');
+  if (
+    !['Open', 'In progress', 'Done'].includes(x.status) ||
+    !['approved', 'rejected', 'pending'].includes(x.decision)
+  )
+    throw Error('Invalid state.');
+  if (
+    x.due &&
+    (!/^\d{4}-\d{2}-\d{2}$/.test(x.due) ||
+      !Number.isFinite(Date.parse(x.due)) ||
+      new Date(x.due).toISOString().slice(0, 10) !== x.due)
+  )
+    throw Error('Check the deadline.');
+  if (x.acceptedAt && (!visible(x.owner) || !Number.isFinite(Date.parse(x.acceptedAt))))
+    throw Error('Acceptance requires a named owner and date.');
+  if (x.status === 'Done' && (!x.acceptedAt || !visible(x.evidence.replace(/^Note · /, ''))))
+    throw Error('Confirm owner acceptance and add evidence before claiming completion.');
+  if (x.decision !== 'pending') {
+    if (x.status !== 'Done' || !visible(x.reviewer) || !visible(x.verdictNote))
+      throw Error('A claim, reviewer and decision reason are required.');
+    if (visible(x.owner) === visible(x.reviewer)) throw Error('The reviewer must differ from the owner.');
+  }
+  if (new Set(x.deps).size !== x.deps.length || x.deps.includes(x.id)) throw Error('Invalid prerequisite.');
+}
+/** @param {Workspace} db @param {Item} x @param {string} action @param {string} detail */
+function record(db, x, action, detail) {
+  db.audit.push({ at: new Date().toISOString(), id: x.id, title: x.title, action, detail });
+}
+/** @param {Item|undefined} prior @param {Item} next @param {boolean} confirmed @param {string} now */
+function revise(prior, next, confirmed, now) {
+  const changed = prior && termsKey(prior) !== termsKey(next);
+  const preserve =
+    prior && !changed && confirmed && prior.evidence === next.evidence && prior.status === next.status;
+  const item = {
+    ...next,
+    updatedAt: now,
+    acceptedAt: confirmed && next.owner.trim() ? (!changed && prior?.acceptedAt) || now : '',
+    missingProof: changed ? false : next.missingProof,
+    decision: preserve ? prior.decision : /** @type {const} */ ('pending'),
+    reviewer: preserve ? prior.reviewer : '',
+    verdictNote: preserve ? prior.verdictNote : '',
+  };
+  if (changed && prior?.acceptedAt && prior.evidence === next.evidence) {
+    item.evidence = '';
+    if (item.status === 'Done') item.status = 'Open';
+  }
+  validateItem(item);
+  return item;
+}
+/** @param {Item} item @param {'approved'|'rejected'} decision @param {string} reviewer @param {string} reason @param {boolean} blocked */
+function judge(item, decision, reviewer, reason, blocked) {
+  if (blocked && decision === 'approved') throw Error('Resolve the prerequisites before approval.');
+  const result = {
+    ...item,
+    decision,
+    reviewer: reviewer.trim(),
+    verdictNote: reason.trim(),
+    updatedAt: new Date().toISOString(),
+  };
+  validateItem(result);
+  return result;
+}
+/** @param {string} text @param {string} kind */
+function reference(text, kind) {
+  const value = text.trim();
+  if (!visible(value)) throw Error('Enter a visible reference.');
+  if (kind === 'Note') return 'Note · ' + value;
+  if (!['URL', 'Document', 'Commit', 'Pull request'].includes(kind)) throw Error('Choose an evidence type.');
+  let u;
+  try {
+    u = new URL(value);
+  } catch {
+    throw Error('Enter a full HTTPS link.');
+  }
+  if (u.protocol !== 'https:' || u.username || u.password)
+    throw Error('Use an HTTPS link without credentials.');
+  if (['Commit', 'Pull request'].includes(kind)) {
+    const route =
+      kind === 'Commit' ? /^\/[^/]+\/[^/]+\/commit\/[a-f0-9]{7,64}\/?$/i : /^\/[^/]+\/[^/]+\/pull\/\d+\/?$/;
+    if (u.hostname !== 'github.com' || !route.test(u.pathname))
+      throw Error('Enter the matching GitHub link.');
+  }
+  return kind + ' · ' + u.href;
+}
+/** @param {File} file */
+async function fileProof(file) {
+  if (!file.size || file.size > 5 * 1024 * 1024 || !/\.(txt|md|pdf|png|jpeg|jpg|csv)$/i.test(file.name))
+    throw Error('Choose a nonempty TXT, MD, CSV, PDF, JPG or PNG up to 5 MiB.');
+  const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+  return (
+    'File · ' +
+    file.name +
+    ' · ' +
+    file.size +
+    ' bytes · SHA-256 ' +
+    Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('')
+  );
+}
+/** @param {Workspace} db */
+function assertWorkspace(db) {
+  if (
+    db.version !== 2 ||
+    !Array.isArray(db.items) ||
+    db.items.length > 250 ||
+    !Array.isArray(db.audit) ||
+    !Number.isInteger(db.settings.staleDays) ||
+    db.settings.staleDays < 1 ||
+    db.settings.staleDays > 90 ||
+    typeof db.settings.monitor !== 'boolean'
+  )
+    throw Error('Invalid workspace.');
+  const ids = new Set(db.items.map((x) => x.id));
+  if (ids.size !== db.items.length) throw Error('Duplicate ID.');
+  for (const x of db.items) {
+    for (const [k, v] of Object.entries(blank('id')))
+      if (typeof v === 'string' && typeof x[/** @type {keyof Item} */ (k)] !== 'string')
+        throw Error('Missing field.');
+    if (
+      !Array.isArray(x.deps) ||
+      x.deps.some((id) => !ids.has(id)) ||
+      !Number.isFinite(Date.parse(x.updatedAt))
+    )
+      throw Error('Broken record.');
+    if (
+      x.source !== null &&
+      (!x.source || !Number.isInteger(x.source.line) || typeof x.source.quote !== 'string')
+    )
+      throw Error('Invalid source.');
+    validateItem(x);
+  }
+  if (
+    db.audit.some((a) => !a || ![a.at, a.action, a.title, a.id, a.detail].every((x) => typeof x === 'string'))
+  )
+    throw Error('Invalid history.');
+  return db;
+}
+/** Pass only a schema-checked v1 workspace.
+ * @param {{items:Item[],audit:HistoryEntry[]}} old */
+function migrate(old) {
+  const db = empty();
+  db.items = old.items.map((x) => ({
+    ...blank(x.id),
+    title: x.title,
+    owner: x.owner,
+    due: x.due,
+    lane: x.lane,
+    notes: x.notes,
+    acceptedAt: x.acceptedAt,
+    status: x.status,
+    evidence: x.evidence,
+    deliverable: x.title,
+  }));
+  db.audit = old.audit.map((a) => ({ ...a, id: a.id || '', detail: a.detail || '' }));
+  for (const item of db.items)
+    record(db, item, 'Migrated', 'Imported from v1. Prior completions require evidence review.');
+  return assertWorkspace(db);
+}
+
+return {
+  empty,
+  blank,
+  assertWorkspace,
+  record,
+  migrate,
+  revise,
+  judge,
+  reference,
+  fileProof,
+  termsKey,
+  validateItem,
+};})();
+const { analyze, wouldCycle }=(()=>{
+/**
+ * @typedef {{ id: string, title: string, owner: string, due: string, acceptedAt: string,
+ * evidence: string, deliverable: string, updatedAt: string, status: 'Open'|'In progress'|'Done',
+ * deps: string[], unresolved: string, decision: 'pending'|'approved'|'rejected',
+ * reviewer: string, verdictNote: string, missingProof?:boolean }} Commitment
+ * @typedef {{ blocked: boolean, blockers: string[], impact: string[], risks: string[],
+ * verified: boolean, cycle: boolean }} Analysis
+ */
+
+/**
+ * Include dangling references. A vertex reaches itself exactly when it is in a cycle.
+ * @param {Map<string, Commitment>} index
+ * @param {string[]} deps
+ */
+function ancestors(index, deps) {
+  const reached = new Set(deps);
+  // Set iteration visits newly inserted elements once, even for cyclic inputs.
+  for (const id of reached) {
+    for (const parent of index.get(id)?.deps ?? []) reached.add(parent);
+  }
+  return reached;
+}
+
+/**
+ * Test the proposed replacement edges, including edits to a new item.
+ * @param {Commitment[]} items
+ * @param {string} id
+ * @param {string[]} deps
+ */
+function wouldCycle(items, id, deps) {
+  const index = new Map(items.map((item) => [item.id, item]));
+  return ancestors(index, deps).has(id);
+}
+
+/** @param {string} value */
+function graphKey(value) {
+  return (value ?? '')
+    .normalize('NFKC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
+/** @param {Commitment} item */
+function reviewRisks(item) {
+  const risks = [];
+  if (item.missingProof) risks.push('Missing evidence');
+  const owner = graphKey(item.owner);
+  if (!owner) risks.push('Unassigned');
+  if (!Number.isFinite(Date.parse(item.acceptedAt))) risks.push('Awaiting acceptance');
+  if (item.status === 'Done') {
+    if (!graphKey(item.evidence)) risks.push('Missing proof');
+    if (item.decision === 'rejected') risks.push('Proof rejected');
+    else if (item.decision !== 'approved') risks.push('Awaiting review');
+    else {
+      const reviewer = graphKey(item.reviewer);
+      if (!reviewer) risks.push('Missing reviewer');
+      else if (reviewer === owner) risks.push('Needs a different reviewer');
+      if (!graphKey(item.verdictNote)) risks.push('Missing review reason');
+    }
+  }
+  if (graphKey(item.unresolved)) risks.push('Unresolved dependency');
+  return risks;
+}
+
+/**
+ * Compare normalized terms, keeping potential matches separate from the review gate.
+ * @param {Commitment[]} items
+ * @param {Map<string, Analysis>} results
+ */
+function flagSimilarWork(items, results) {
+  const terms = items.map((item) => ({
+    id: item.id,
+    title: graphKey(item.title),
+    output: graphKey(item.deliverable),
+    owner: graphKey(item.owner),
+    due: item.due,
+  }));
+  for (const a of terms) {
+    const peers = terms.filter(
+      (b) => a.id !== b.id && ((a.title && a.title === b.title) || (a.output && a.output === b.output))
+    );
+    if (!peers.length) continue;
+    const risks = results.get(a.id)?.risks;
+    risks?.push('Possible duplicate');
+    for (const field of /** @type {const} */ (['owner', 'due', 'output'])) {
+      if (a[field] && peers.some((b) => b[field] && a[field] !== b[field])) {
+        const label = { owner: 'owner', due: 'deadline', output: 'deliverable' }[field];
+        risks?.push('Conflicting ' + label);
+      }
+    }
+  }
+}
+
+/**
+ * Analyze a validated workspace snapshot, without retaining or mutating it.
+ * @param {Commitment[]} items
+ * @param {string} today Calendar day in YYYY-MM-DD format
+ * @param {number} [staleDays]
+ * @returns {Map<string, Analysis>}
+ */
+function analyze(items, today, staleDays = 7) {
+  const index = new Map(items.map((item) => [item.id, item]));
+  if (index.size !== items.length) throw new Error('Duplicate commitment ID');
+  /** @type {Map<string, Analysis>} */
+  const results = new Map();
+  /** @type {Map<string, string[]>} */
+  const upstream = new Map();
+  /** @type {Set<string>} */
+  const eligible = new Set();
+  for (const item of items) {
+    const parents = ancestors(index, item.deps);
+    const cycle = parents.delete(item.id);
+    upstream.set(item.id, [...parents].sort());
+    const risks = reviewRisks(item);
+    if (cycle) risks.push('Dependency cycle');
+    if (!risks.length && item.status === 'Done') eligible.add(item.id);
+    results.set(item.id, { blocked: false, blockers: [], impact: [], risks, verified: false, cycle });
+  }
+
+  // The full ancestor set already contains every prerequisite of each ancestor.
+  // Checking local eligibility across it avoids any dependence on input order.
+  for (const [id, result] of results) {
+    const parents = upstream.get(id) ?? [];
+    result.verified = eligible.has(id) && parents.every((parent) => eligible.has(parent));
+    for (const parent of parents) results.get(parent)?.impact.push(id);
+  }
+
+  const staleBefore = Date.parse(today) + (1 - staleDays) * 86400000;
+  for (const [id, result] of results) {
+    const item = index.get(id);
+    if (!item) continue;
+    result.impact.sort();
+    if (result.verified) continue;
+    const { risks } = result;
+    const parents = upstream.get(id) ?? [];
+    result.blockers = parents.filter((parent) => !results.get(parent)?.verified);
+    result.blocked = result.cycle || !!graphKey(item.unresolved) || result.blockers.length > 0;
+    if (result.blockers.length) risks.push('Blocked by prerequisites');
+    if (result.blockers.some((parent) => !index.has(parent))) risks.push('Missing dependency');
+    if (!item.due) risks.push('No due date');
+    else {
+      if (item.due < today) risks.push('Overdue');
+      if (result.blockers.some((parent) => (index.get(parent)?.due ?? '') > item.due)) {
+        risks.push('Prerequisite due later');
+      }
+    }
+    if (Date.parse(item.updatedAt) < staleBefore) {
+      risks.push('Stale for ' + staleDays + '+ days');
+    }
+  }
+  flagSimilarWork(items, results);
+  return results;
+}
+
+return { analyze, wouldCycle };})();
+const { improved }=(()=>{
+
+
+/** @typedef {ReturnType<typeof extract>[number] & { conflict: boolean }} Candidate */
+
+const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const shortDays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const longDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/** @param {string} words @param {string} today */
+function expandDates(words, today) {
+  return words
+    .replace(
+      /\b(?:by )?(?:eod|cob|end of (?:the )?day|close of business)(?: (?:on )?(?=(?:tomorrow|mon|tue|wed|thu|fri|sat|sun)))?/gi,
+      (match) => (match.endsWith(' ') ? 'by ' : 'today')
+    )
+    .replace(/\b(?:tmrw|tmr|tmw|tomoz)\b/gi, 'tomorrow')
+    .replace(/\b(mon|tue|wed|thu|fri|sat|sun)\b/gi, (day) => longDays[shortDays.indexOf(day.toLowerCase())])
+    .replace(/\b(?:the )?day after tomorrow\b/gi, 'in two days')
+    .replace(
+      /\b(?:in|within) (\d{1,3}|a|one|two|three|four|five|six|seven|eight|nine|ten) (days?|weeks?)\b/gi,
+      (_, count, unit) => {
+        const n = /^\d+$/.test(count)
+          ? Number(count)
+          : count.toLowerCase() === 'a'
+            ? 1
+            : numberWords.indexOf(count.toLowerCase());
+        const date = new Date(today);
+        date.setUTCDate(date.getUTCDate() + n * (/week/i.test(unit) ? 7 : 1));
+        return date.toISOString().slice(0, 10);
+      }
+    );
+}
+
+// Split explicit starts, and allow a shared subject only before likely actions.
+const boundary =
+  /\s*;\s*|(?<=[.!?])\s+(?!(?:\d))|(?:,?\s+(?:and|then|plus|but|&)\s+(?:then )?|,\s+)(?=(?:@?[\p{L}'-]+ (?:will|can|shall|must|needs to) |(?:send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up)\b))/iu;
+
+/** @param {string} words */
+function normalizeFrame(words) {
+  return words
+    .replace(
+      /^(?:(?:ok(?:ay)?|sure|yep|yeah|cool|hey|actually|instead|no problem|sounds good|also|then)[,!:.]? )+/i,
+      ''
+    )
+    .replace(/^(?:ill|i[' ]?m (?:gonna|going to)|gonna|i gotchu) /i, 'I will ')
+    .replace(/^i (?:got|have got|['’]?ve got) /i, 'I can handle ')
+    .replace(/^i've got /i, 'I can handle ')
+    .replace(/^i[' ]?m on /i, 'I can handle ')
+    .replace(/^(?:pls|plz) /i, 'please ')
+    .replace(/^(?:i|we) (?:asked|need|want) @?([\p{L}'-]+) to /iu, '$1 can ')
+    .replace(
+      /^([\p{L}'-]+) (?:said|says|confirmed|mentioned) (?:that )?(?:they|he|she|i) (?:will|would|can) /iu,
+      '$1 can '
+    )
+    .replace(
+      /^([\p{L}'-]+) (?:was asked|is going|offered|is supposed|is expected|has agreed) to /iu,
+      '$1 can '
+    )
+    .replace(/^([\p{L}'-]+) (?:owns|is handling|is taking care of|is on) /iu, '$1 can handle ')
+    .replace(
+      /^(.+?) (?:is )?(?:assigned to|will be handled by|is on) @?([\p{L}'-]+)(?= by |$)/iu,
+      '$2 can handle $1'
+    )
+    .replace(/^(?:it (?:would|would really) help if )?([\p{L}'-]+) could /iu, '$1 could ')
+    .replace(
+      /^(.+?) (?:needs to be|should be|must be) (sent|reviewed|updated|finished|posted|checked|completed|shared|filed|prepared|published)\b/i,
+      (_, object, verb) =>
+        'Please ' +
+        (/** @type {Record<string,string>} */ ({
+          sent: 'send',
+          updated: 'update',
+          completed: 'complete',
+          shared: 'share',
+          filed: 'file',
+          prepared: 'prepare',
+        })[verb.toLowerCase()] || verb.slice(0, -2)) +
+        ' ' +
+        object
+    );
+}
+
+/** @param {Candidate} row @param {number} line @param {string} issue */
+function flag(row, line, issue) {
+  if (!row.conflict || issue === 'Possible cancellation')
+    row.reason = issue + ' (line ' + line + ') · ' + row.reason;
+  row.conflict = true;
+  row.confidence = 'Low';
+}
+
+/** @param {string} value */
+function key(value) {
+  return value
+    .toLowerCase()
+    .replace(/\b(?:the|an|a)\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Preserve original line evidence, including superseded proposals.
+ * @param {string} text @param {string} [today]
+ * @returns {Candidate[]}
+ */
+function improved(text, today) {
+  if (today === undefined) {
+    const now = new Date();
+    today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  extract(typeof text === 'string' ? '' : text, today);
+  /** @type {Candidate[]} */
+  const rows = [];
+  /** @type {Map<string, Candidate>} */
+  const latest = new Map();
+  for (const [index, quote] of text.split(/\r\n?|\n/).entries()) {
+    const line = index + 1;
+    const source = quote
+      .trim()
+      .replace(/\s+/g, ' ')
+      .replace(/^[*-] /, '')
+      .replace(/[’‘]/g, "'");
+    const header = source.match(/^(?:\[\d\d?:\d\d(?::\d\d)?\] )?@?([\p{L}\p{M} .'-]{1,60}): ?/u);
+    const speaker = header?.[1] || '';
+    const body = source.slice(header?.[0].length || 0).replace(/'ll\b/gi, ' will');
+    let subject = '';
+    for (const part of body.split(boundary)) {
+      const raw = part.replace(/[.!?]+$/, '').trim();
+      if (!raw) continue;
+      const previous = rows.at(-1);
+      if (
+        /^(?:actually,? )?(?:cancel(?:led|ed)?|scratch|drop|skip|disregard|forget|ignore|no need|never mind|nevermind|call off|don't bother)\b|\b(?:cancelled|canceled|called off|no longer needed|won't|can't|cannot|will not)\b/i.test(
+          raw
+        )
+      ) {
+        const match = /\b(?:that|this|it|never ?mind)\b/i.test(raw)
+          ? previous
+          : rows
+              .slice()
+              .reverse()
+              .find((row) => row.deliverable && key(raw).includes(key(row.deliverable)));
+        if (match) flag(match, line, 'Possible cancellation');
+        subject = '';
+        continue;
+      }
+      let words = normalizeFrame(expandDates(raw, today));
+      const explicit = words.match(/^(@?[\p{L}'-]+ (?:will|can|shall|must|needs to) )/iu);
+      if (explicit) subject = explicit[1];
+      else if (
+        subject &&
+        /^(?:send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up)\b/i.test(
+          words
+        )
+      )
+        words = subject + words;
+      else subject = '';
+      let linked = false;
+      if (previous && !previous.reason.includes('Possible cancellation')) {
+        const takeover = words.match(
+          /^([\p{L}'-]+) (?:will|can|should) (?:take(?: over)?|handle|do|own|cover|pick up) (?:it|this one|that one|this|that)\b(?: over)?(?: instead)?(.*)$/iu
+        );
+        const revision = words.match(
+          /^(?:move|push|shift|change|make) (?:it|this|that|the deadline|the due date) (?:to |back to )?(.+)$|^(?:new )?(?:deadline|due date) (?:is |is now |moved to )?(.+)$/i
+        );
+        if (takeover || revision) {
+          linked = true;
+          words =
+            (takeover?.[1] || previous.owner || 'Someone') +
+            ' can ' +
+            previous.title +
+            ' ' +
+            (takeover?.[2] || revision?.[1] || revision?.[2] || '');
+        }
+      }
+      const [item] = extract(
+        (speaker ? speaker + ': ' : '') + words + (part.endsWith('?') ? '?' : ''),
+        today
+      );
+      if (!item) continue;
+      const row = { ...item, quote, line, conflict: false };
+      if (linked && previous) {
+        if (!row.due && row.reason.includes('No deadline')) row.due = previous.due;
+        row.dependency = previous.dependency;
+        row.reason = 'Inferred from line ' + previous.line + ' · Confirm details';
+        row.confidence = 'Low';
+      }
+      const id = key(row.title);
+      const prior = latest.get(id);
+      if (
+        prior &&
+        ((prior.owner && row.owner && key(prior.owner) !== key(row.owner)) ||
+          (prior.due && row.due && prior.due !== row.due))
+      ) {
+        flag(prior, line, 'Conflicting proposal');
+        flag(row, prior.line, 'Conflicting proposal');
+      }
+      latest.set(id, row);
+      rows.push(row);
+    }
+  }
+  return rows;
+}
+
+return { improved };})();
+const { simulate, digestOf, restoreSnapshot }=(()=>{
+
+
+function simulate(items,id,scenario,today,days=7){
+ const copy=structuredClone(items), x=copy.find(i=>i.id===id);
+ if(!x)throw Error('Select a commitment.');
+ const before=analyze(items,today);
+ const date=new Date(x.due||today);
+ if(!Number.isInteger(days)||days<1||days>365)throw Error('Use 1 to 365 days.');
+ date.setUTCDate(date.getUTCDate()+days);
+ const actions={
+ slip:'Reconfirm the new date and renegotiate affected milestones.',
+ reject:'Resolve the disputed terms with the owner before restarting.',
+ proof:'Request new proof and a fresh review.',
+ owner:'Assign a substitute and obtain acceptance.',
+ failure:'Repair the prerequisite or agree a substitute dependency.'};
+ if(!Object.hasOwn(actions,scenario))throw Error('Unknown scenario');
+ if(scenario==='slip')x.due=date.toISOString().slice(0,10);
+ if(scenario==='owner')x.owner='';
+ if(scenario==='failure')x.unresolved='Simulated dependency failure';
+ if(scenario!=='proof')x.acceptedAt='';
+ x.decision='pending';x.status='Open';x.evidence='';
+ const after=analyze(copy,today);
+ return {action:actions[scenario],rows:[id,...before.get(id).impact].map(key=>{
+ const item=copy.find(i=>i.id===key),a=before.get(key),b=after.get(key);
+ return {title:item.title,was:a.verified?'Verified':a.blocked?'Blocked':'Open',now:b.verified?'Verified':b.blocked?'Blocked':'Open',due:item.due,risks:b.risks,late:scenario==='slip'&&key!==id&&item.due&&item.due<x.due};
+ })};
+}
+async function digestOf(value){
+ const bytes=new TextEncoder().encode(JSON.stringify(value));
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function restoreSnapshot(input){
+ const legacy=input?.version===2;
+ if(!legacy && (input?.schema!==3 || input.digest!==await digestOf(input.workspace))) throw Error('Backup integrity check failed.');
+ const data=assertWorkspace(structuredClone(legacy?input:input.workspace));
+ if(data.items.some(x=>x.source && !['name','reason','confidence'].every(k=>typeof x.source[k]==='string')))throw Error('Invalid source metadata.');
+ if([...analyze(data.items,'2026-01-01').values()].some(r=>r.cycle))throw Error('Circular dependencies in backup.');
+ for(const x of data.items){
+ if(x.decision==='approved'){x.decision='pending';x.reviewer='';x.verdictNote='';}
+ }
+ data.audit.push({at:new Date().toISOString(),id:'',title:'Imported workspace',action:'Restored',detail:'Recheck all prior approvals.'});
+ return data;
+}
+
+return { simulate, digestOf, restoreSnapshot };})();
+
+
+
+
+
+
+
+const $ = (id) => document.getElementById(id);
+const uid = () => crypto.randomUUID();
+const now = () => new Date().toISOString();
+const noun = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+function el(tag, cls, ...children) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  node.append(...children.filter((v) => v !== null && v !== undefined));
+  return node;
+}
+const box = (cls, ...children) => el('div', cls, ...children);
+const muted = (text) => el('p', 'muted', text);
+const eyebrow = (text) => el('div', 'eyebrow', text);
+const badge = (label, cls = '') => el('span', 'badge ' + cls, label);
+const title = (text) => el('h2', '', text);
+function button(label, fn, cls = 'secondary', id = '') {
+  const b = el('button', cls, label);
+  b.type = 'button';
+  if (id) b.id = id;
+  b.onclick = async () => {
+    try {
+      await fn();
+    } catch (error) {
+      notify(error.message, true);
+    }
+  };
+  return b;
+}
+function input(value = '', type = 'text', id = '') {
+  const x = document.createElement(type === 'area' ? 'textarea' : 'input');
+  if (type !== 'area') x.type = type;
+  if (type === 'checkbox') x.checked = !!value;
+  else x.value = value;
+  if (id) x.id = id;
+  x.maxLength = 2000;
+  return x;
+}
+function select(entries, current, id = '') {
+  const node = el('select');
+  if (id) node.id = id;
+  for (const [value, label] of entries) node.add(new Option(label, value));
+  if (current !== undefined) node.value = current;
+  return node;
+}
+const field = (label, control) => el('label', 'field', label, control);
+const check = (label, control) => el('label', 'check', control, label);
+const byId = (id) => db.items.find((x) => x.id === id);
+const opt = (items) => items.map((x) => [x.id, x.title + ' · ' + (x.owner || 'Unassigned')]);
+function notify(message, error = false) {
+  const n = $('modal').open ? $('dialog-error') : $('notice');
+  n.textContent = message;
+  n.className = error ? 'error' : 'success';
+  if (error) n.scrollIntoView({ block: 'nearest' });
+}
+function download(data, name) {
+  const link = el('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  link.download = name + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+}
+function showDialog(heading, ...nodes) {
+  const m = $('modal');
+  const error = box('error');
+  error.id = 'dialog-error';
+  error.setAttribute('role', 'alert');
+  const h = title(heading);
+  h.id = 'dialog-title';
+  m.replaceChildren(
+    box(
+      'between',
+      h,
+      button('Close', () => m.close(), 'quiet')
+    ),
+    ...nodes,
+    error
+  );
+  m.showModal();
+}
+
+const legacy = 'handoff-ledger-workspace-v1';
+const keys = { demo: 'handoff-demo-v2', personal: 'handoff-personal-v2' };
+let mode = 'demo',
+  db,
+  raw,
+  protectedData = false,
+  temporaryEdits = false;
+let page = 'overview',
+  report,
+  focusId = '',
+  drafts = [],
+  batch = null,
+  filter = '',
+  scanTime = '';
+const pages = {
+  overview: 'Overview',
+  inbox: 'Inbox',
+  commitments: 'Commitments',
+  graph: 'Dependency graph',
+  evidence: 'Evidence',
+  risks: 'Risk intelligence',
+  timeline: 'Timeline',
+  automation: 'Automation',
+  simulator: 'What-if simulator',
+  backup: 'Backups',
+  transparency: 'Evaluation',
+};
+const marks = ['◫', '↓', '≡', '⑂', '✓', '!', '◷', '↻', '∆', '↥', '◎'];
+function demo() {
+  const result = migrate(seed());
+  result.audit = [];
+  const [access, pricing, launch, imports, macros, notes] = result.items;
+  pricing.title = pricing.deliverable = 'Share revised budget';
+  launch.deps = [pricing.id];
+  macros.deps = [launch.id];
+  access.updatedAt = new Date(Date.now() - 9 * 86400000).toISOString();
+  notes.reviewer = 'Mira';
+  notes.decision = 'approved';
+  notes.verdictNote = 'Checked the support guide against the handover checklist.';
+  for (const x of result.items)
+    record(result, x, 'Demo record', x.owner + ' · ' + x.status + (x === notes ? ' · Verified by Mira' : ''));
+  return result;
+}
+function load() {
+  protectedData = false;
+  temporaryEdits = false;
+  try {
+    raw = localStorage.getItem(keys[mode]);
+    if (raw !== null) db = assertWorkspace(JSON.parse(raw));
+    else if (mode === 'demo') db = demo();
+    else {
+      const prior = localStorage.getItem(legacy);
+      if (prior === null) db = empty();
+      else {
+        const old = JSON.parse(prior);
+        if (!isLedger(old)) throw Error('Unsupported v1 data');
+        db = migrate(old);
+      }
+    }
+  } catch {
+    protectedData = true;
+    db = mode === 'demo' ? demo() : empty();
+  }
+  storageWarning();
+}
+function storageWarning() {
+  $('warning').hidden = !protectedData;
+  $('warning').textContent =
+    'Storage unavailable, changed elsewhere or unreadable. This session is temporary. Export before refreshing. Saved data remains untouched.';
+}
+function save(next) {
+  for (const x of next.items) {
+    const prior = byId(x.id);
+    if (prior && JSON.stringify(x) === JSON.stringify(prior)) continue;
+    x.revision = (prior?.revision || 0) + 1;
+    record(
+      next,
+      x,
+      'Version ' + x.revision,
+      [x.owner || 'Unassigned', x.due || 'Undated', x.deliverable, x.status, x.decision, x.evidence].join(
+        ' · '
+      )
+    );
+  }
+  assertWorkspace(next);
+  if (!protectedData) {
+    try {
+      if (localStorage.getItem(keys[mode]) !== raw) throw Error('Concurrent change');
+      const encoded = JSON.stringify(next);
+      localStorage.setItem(keys[mode], encoded);
+      raw = encoded;
+    } catch (err) {
+      if (err.message === 'Concurrent change')
+        throw Error(
+          'Another tab changed this workspace. Save your draft separately and reload before retrying. Nothing was overwritten.'
+        );
+      throw Error('Save failed. Browser storage may be full. Your changes are still in the form.');
+    }
+  } else temporaryEdits = true;
+  db = next;
+}
+function refresh() {
+  report = analyze(db.items, day(), db.settings.staleDays);
+  scanTime = new Date().toLocaleTimeString();
+}
+function go(next, id = '', query = '') {
+  page = next;
+  focusId = id;
+  filter = query;
+  render();
+  window.scrollTo(0, 0);
+  $('heading').focus({ preventScroll: true });
+}
+function render() {
+  refresh();
+  $('notice').replaceChildren();
+  $('nav').replaceChildren(
+    ...Object.entries(pages).map(([id, label], i) => {
+      const b = button(label, () => go(id), 'nav');
+      b.dataset.page = id;
+      const icon = el('span', 'icon', marks[i]);
+      icon.setAttribute('aria-hidden', 'true');
+      b.prepend(icon);
+      if (id === page) b.setAttribute('aria-current', 'page');
+      return b;
+    })
+  );
+  const switcher = select(
+    [
+      ['demo', 'Demo workspace'],
+      ['personal', 'My workspace'],
+    ],
+    mode,
+    'workspace'
+  );
+  switcher.setAttribute('aria-label', 'Select workspace');
+  switcher.onchange = () => {
+    if (
+      (temporaryEdits || drafts.length) &&
+      !confirm('Switch workspaces and discard any temporary changes and pending suggestions?')
+    ) {
+      switcher.value = mode;
+      return;
+    }
+    mode = switcher.value;
+    drafts = [];
+    batch = null;
+    try {
+      localStorage.setItem('handoff-mode', mode);
+    } catch {}
+    load();
+    go('overview');
+  };
+  $('mode').replaceChildren(switcher, badge(mode === 'demo' ? 'Synthetic data' : 'Local only', 'mint'));
+  const actions = [
+    button('Export', exportBackup),
+    button('+ New commitment', () => edit(), 'primary', 'new'),
+  ];
+  if (mode === 'demo')
+    actions.unshift(
+      button(
+        'Reset demo',
+        () => {
+          if (
+            confirm(
+              'Replace this demo and its pending suggestions with the original examples? Your personal workspace will stay intact.'
+            )
+          ) {
+            drafts = [];
+            batch = null;
+            save(demo());
+            go('overview');
+          }
+        },
+        'quiet'
+      )
+    );
+  $('actions').replaceChildren(...actions);
+  const heading = el('h1', '', page === 'overview' ? 'Handoff overview' : pages[page]);
+  heading.tabIndex = -1;
+  heading.id = 'heading';
+  document.title = heading.textContent + ' · Handoff Ledger';
+  $('view').replaceChildren(heading);
+  ({
+    overview,
+    inbox,
+    commitments: () => list(false),
+    graph,
+    evidence,
+    risks: () => list(true),
+    timeline,
+    automation,
+    simulator,
+    backup,
+    transparency,
+  })[page]();
+}
+const add = (...nodes) => $('view').append(...nodes);
+const analysis = (x) => report.get(x.id);
+function state(x) {
+  const r = analysis(x);
+  if (r.verified) return badge('Verified', 'mint');
+  if (x.decision === 'rejected') return badge('Rejected', 'red');
+  if (r.blocked) return badge('Blocked', 'red');
+  if (x.status === 'Done') return badge('Claimed', 'amber');
+  if (!x.owner) return badge('Unassigned', 'amber');
+  if (x.due && x.due < day()) return badge('Overdue', 'red');
+  return x.acceptedAt ? badge('Accepted', 'mint') : badge('Awaiting acceptance', 'amber');
+}
+function line(x, risks = false) {
+  const r = analysis(x);
+  const text = box(
+    'grow',
+    button(x.title, () => edit(x), 'link'),
+    muted(
+      (x.owner || 'No owner') +
+        '  ·  ' +
+        (x.due || 'No deadline') +
+        '  ·  ' +
+        x.status.replace('Done', 'Claimed')
+    )
+  );
+  if (risks) text.append(box('flags', ...r.risks.map((s) => badge(s, 'amber'))));
+  return box(
+    'row',
+    text,
+    state(x),
+    button('Details', () => details(x), 'quiet')
+  );
+}
+function stats() {
+  const arr = db.items;
+  const tests = [
+    ['Commitments', arr.length, 'commitments', ''],
+    ['Blocked', arr.filter((x) => analysis(x).blocked).length, 'risks', 'Blocked'],
+    [
+      'Awaiting review',
+      arr.filter((x) => x.status === 'Done' && x.decision === 'pending').length,
+      'risks',
+      'Awaiting review',
+    ],
+    ['Verified', arr.filter((x) => analysis(x).verified).length, 'commitments', 'Verified'],
+  ];
+  return box(
+    'metrics',
+    ...tests.map(([label, count, p, q]) => {
+      const b = button(label, () => go(p, '', q), 'metric');
+      b.append(el('strong', '', String(count)));
+      return b;
+    })
+  );
+}
+function overview() {
+  add(muted('Follow a promise from the conversation to reviewed evidence.'));
+  const sheet = db.items.find((x) => x.source?.name === 'Launch sync · synthetic' && x.source.line === 2);
+  const launch = db.items.find((x) => x.source?.name === 'Launch sync · synthetic' && x.source.line === 3);
+  if (mode === 'demo') {
+    const steps =
+      !sheet || !launch
+        ? [
+            'Can Ravi publish yet?',
+            'Find the promise in a team chat. See what blocks launch, then review the proof.',
+            'Try the demo →',
+            () => {
+              go('inbox');
+              $('example').click();
+            },
+          ]
+        : analysis(launch).blocked
+          ? [
+              'Ravi is waiting on a prerequisite.',
+              'Inspect the graph. Follow the pricing sheet upstream and check its evidence.',
+              'Trace the blocker →',
+              () => go('graph', launch.id),
+            ]
+          : [
+              'Check the next handoff.',
+              'Review downstream readiness and find the mobile layout task that still needs an owner.',
+              'Review follow-ups →',
+              () => go('automation'),
+            ];
+    add(
+      box(
+        'hero',
+        box('grow', eyebrow('60-second demo  /  Launch handoff'), title(steps[0]), el('p', '', steps[1])),
+        button(steps[2], steps[3], 'accent', 'tour')
+      )
+    );
+  } else add(button('Import conversation →', () => go('inbox'), 'primary'));
+  add(stats());
+  const urgent = db.items
+    .filter((x) => analysis(x).risks.length)
+    .sort((a, b) => analysis(b).impact.length - analysis(a).impact.length);
+  const left = box(
+    'panel',
+    box(
+      'between',
+      title('Needs attention'),
+      button('All risks →', () => go('risks'), 'quiet')
+    ),
+    ...urgent.slice(0, 5).map((x) => line(x))
+  );
+  if (!urgent.length) left.append(muted('No open alerts. Add a commitment or import a conversation.'));
+  const right = box('panel', eyebrow('Downstream impact'), title('What’s waiting?'));
+  const gates = db.items
+    .filter((x) => !analysis(x).verified && analysis(x).impact.length)
+    .sort((a, b) => analysis(b).impact.length - analysis(a).impact.length);
+  for (const x of gates.slice(0, 3)) {
+    const b = button(x.title, () => go('graph', x.id), 'impact');
+    b.append(muted(noun(analysis(x).impact.length, 'dependent') + ' waiting'));
+    right.append(b);
+  }
+  if (!gates.length) right.append(muted('No open internal dependencies.'));
+  right.append(button('View dependency graph', () => go('graph')));
+  add(box('columns', left, right));
+}
+function list(risks) {
+  const q = input('', 'search', 'search');
+  q.placeholder = 'Search owner, title or source';
+  const values = [
+    'All',
+    'Blocked',
+    'Overdue',
+    'Unassigned',
+    'No due date',
+    'Awaiting acceptance',
+    'Awaiting review',
+    'Missing evidence',
+    'Verified',
+    'Possible duplicate',
+    'Stale',
+    'Conflicting',
+    'Rejected',
+  ];
+  const choose = select(
+    values.map((v) => [v, v]),
+    filter || 'All',
+    'filter'
+  );
+  const table = box('panel');
+  function draw() {
+    const matches = db.items.filter((x) => {
+      const r = analysis(x);
+      const flags = [state(x).textContent, ...r.risks, r.blocked ? 'Blocked' : ''];
+      return (
+        (!risks || r.risks.length) &&
+        (choose.value === 'All' || flags.some((s) => s.includes(choose.value))) &&
+        [x.title, x.owner, x.lane, x.notes, x.source?.quote, x.deliverable]
+          .join(' ')
+          .toLowerCase()
+          .includes(q.value.toLowerCase())
+      );
+    });
+    table.replaceChildren(
+      eyebrow(matches.length + ' of ' + db.items.length),
+      ...matches.map((x) => line(x, true))
+    );
+    if (!matches.length) table.append(muted('No matching commitments.'));
+  }
+  q.oninput = choose.onchange = draw;
+  draw();
+  add(box('pair', field('Search', q), field('Filter', choose)), table);
+}
+function details(x) {
+  const r = analysis(x);
+  showDialog(
+    x.title,
+    state(x),
+    muted(x.owner + ' · ' + (x.due || 'No due date')),
+    el('p', '', x.deliverable || x.title),
+    x.source ? sourceCard(x.source) : muted('Manual record'),
+    muted(r.risks.join(' · ') || 'No active risk'),
+    el('p', '', x.evidence || 'No completion evidence'),
+    muted(x.reviewer ? x.reviewer + ' · ' + x.verdictNote : 'No review recorded'),
+    box(
+      'actions',
+      button('Edit terms', () => {
+        $('modal').close();
+        edit(x);
+      }),
+      ...['graph', 'evidence', 'timeline'].map((p) =>
+        button(
+          pages[p],
+          () => {
+            $('modal').close();
+            go(p, x.id);
+          },
+          'quiet'
+        )
+      )
+    )
+  );
+}
+function sourceCard(s) {
+  return box(
+    'source',
+    eyebrow(s.name + ' · line ' + s.line + ' · ' + s.confidence),
+    el('blockquote', '', s.quote),
+    muted(s.reason)
+  );
+}
+
+const sample = [
+  'Maya: Quick check before the release.',
+  'Maya: I will send the pricing sheet by tomorrow.',
+  'Ravi: I will publish the launch page by Friday after the pricing sheet.',
+  'Team: Someone needs to check the mobile layout.',
+  'Leah: Maybe I can review the copy next week.',
+  'Maya: Thanks everyone!',
+].join('\n');
+function inbox() {
+  add(muted('Import one message per line. Check the suggestions before adding anything to the ledger.'));
+  const text = input(batch?.text || '', 'area', 'transcript');
+  text.maxLength = 49152;
+  text.rows = 7;
+  text.placeholder = 'Maya: I will send the pricing sheet by tomorrow.';
+  const date = input(batch?.date || day(), 'date', 'meeting');
+  const file = input('', 'file', 'upload');
+  file.accept = '.txt,.md,.log';
+  let name = batch?.name || 'Pasted text';
+  const container = box('stack');
+  container.id = 'candidates';
+  function invalidate() {
+    drafts = [];
+    batch = null;
+    container.replaceChildren();
+  }
+  text.oninput = () => {
+    name = 'Pasted text';
+    invalidate();
+  };
+  date.oninput = invalidate;
+  file.onchange = async () => {
+    const f = file.files[0];
+    if (!f) return;
+    try {
+      if (!/\.(txt|md|log)$/i.test(f.name) || !f.size || f.size > 49152)
+        throw Error('Choose a UTF-8 TXT, MD or LOG file up to 48 KiB.');
+      const content = new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer());
+      if (content.includes('\0')) throw Error('Binary files are unsupported.');
+      invalidate();
+      text.value = content;
+      name = f.name;
+    } catch (err) {
+      notify(err.message, true);
+    }
+  };
+  function run() {
+    invalidate();
+    if (!date.value || !text.value.trim()) throw Error('Enter your conversation and its meeting date.');
+    if (new Blob([text.value]).size > 49152 || text.value.split(/\r\n?|\n/).length > 500)
+      throw Error('Use up to 500 lines and 48 KiB per batch.');
+    const started = performance.now();
+    const found = improved(text.value, date.value);
+    if (found.length > 100)
+      throw Error('More than 100 suggestions. Split the conversation into smaller batches.');
+    batch = { text: text.value, date: date.value, name, elapsed: (performance.now() - started).toFixed(1) };
+    drafts = found.map((c) => ({
+      ...blank(uid()),
+      title: c.title,
+      deliverable: c.deliverable,
+      owner: c.owner,
+      due: c.due,
+      unresolved: c.dependency,
+      source: {
+        name,
+        line: c.line,
+        quote: c.quote,
+        confidence: c.confidence,
+        reason: (c.conflict ? 'Contradiction · ' : '') + c.reason,
+      },
+      include: !c.conflict && (c.confidence !== 'Low' || !c.owner),
+    }));
+    for (const x of drafts) {
+      if (!x.unresolved) continue;
+      const matches = [...drafts, ...db.items].filter(
+        (y) => x !== y && y.deliverable.toLowerCase() === x.unresolved.toLowerCase()
+      );
+      x.dependencyText = x.unresolved;
+      if (matches.length === 1) {
+        x.deps = [matches[0].id];
+        x.unresolved = '';
+        x.inferred = true;
+      }
+    }
+    draw();
+  }
+  function approve() {
+    const included = drafts.filter((x) => x.include);
+    if (!included.length) throw Error('Select at least one suggestion.');
+    if (included.length + db.items.length > 250) throw Error('The workspace supports 250 commitments.');
+    const next = structuredClone(db);
+    for (const x of included) {
+      if (!x.inferred) continue;
+      const choices = [...included, ...db.items].filter(
+        (y) => y !== x && y.deliverable.toLowerCase() === x.dependencyText.toLowerCase()
+      );
+      if (choices.length !== 1 || choices[0].id !== x.deps[0]) {
+        x.inferred = false;
+        x.deps = [];
+        x.unresolved = x.dependencyText;
+        draw();
+        throw Error('A suggested prerequisite changed. Review the restored external blocker.');
+      }
+    }
+    const items = included.map(({ include, inferred, dependencyText, ...x }) => ({ ...x, updatedAt: now() }));
+    next.items.unshift(...items);
+    for (const x of items) {
+      validateItem(x);
+      if (x.deps.some((id) => !next.items.some((y) => y.id === id)))
+        throw Error('Include the linked prerequisite or choose another one.');
+      if (wouldCycle(next.items, x.id, x.deps))
+        throw Error('Circular dependency. Review your prerequisite choices.');
+      const s = x.source;
+      record(next, x, 'Source · line ' + s.line, s.name + ' · ' + s.quote);
+      record(next, x, 'Extracted', x.original + ' · ' + s.confidence + ' · ' + s.reason);
+      record(
+        next,
+        x,
+        'Added after review',
+        [
+          x.owner || 'No owner',
+          x.due || 'No deadline',
+          x.deliverable,
+          x.unresolved,
+          ...x.deps.map((id) => next.items.find((y) => y.id === id).title),
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      );
+    }
+    save(next);
+    drafts = [];
+    batch = null;
+    go('overview');
+    notify(noun(items.length, 'commitment') + ' added. Open Dependency graph to inspect what is blocked.');
+  }
+  function draw() {
+    if (!batch) return;
+    container.replaceChildren(
+      box(
+        'between',
+        title(noun(drafts.length, 'suggestion')),
+        badge('Local extraction · ' + batch.elapsed + ' ms', 'mint')
+      )
+    );
+    if (!drafts.length) {
+      container.append(
+        muted('No candidates detected. Try one promise per line or add a commitment manually.')
+      );
+      return;
+    }
+    const flags = analyze([...drafts, ...db.items], day());
+    for (const x of drafts) {
+      x.original ??= [x.title, x.owner || 'No owner', x.due || 'No deadline', x.deliverable, x.unresolved]
+        .filter(Boolean)
+        .join(' · ');
+      const take = input(x.include, 'checkbox');
+      take.onchange = () => (x.include = take.checked);
+      const form = box('pair');
+      let blocker;
+      for (const [k, label] of [
+        ['title', 'Promise'],
+        ['owner', 'Owner'],
+        ['due', 'Due date'],
+        ['deliverable', 'Deliverable'],
+        ['unresolved', 'External blocker'],
+      ]) {
+        const ctl = input(x[k], k === 'due' ? 'date' : 'text');
+        if (k === 'title') ctl.maxLength = 120;
+        if (!x[k]) ctl.placeholder = k === 'owner' ? 'Owner needed' : 'Optional';
+        if (k === 'unresolved') blocker = ctl;
+        ctl.oninput = () => {
+          x[k] = ctl.value.trim();
+          if (k === 'title' || k === 'owner') {
+            for (const option of container.querySelectorAll('option'))
+              if (option.value === x.id) option.textContent = x.title + ' · ' + (x.owner || 'Unassigned');
+          }
+        };
+        form.append(field(label, ctl));
+      }
+      const dep = select(
+        [['', 'No linked prerequisite'], ...opt([...drafts, ...db.items].filter((y) => y.id !== x.id))],
+        x.deps[0] || ''
+      );
+      dep.onchange = () => {
+        x.inferred = false;
+        x.deps = dep.value ? [dep.value] : [];
+        if (!dep.value && x.dependencyText && !x.unresolved) blocker.value = x.unresolved = x.dependencyText;
+        else if (dep.value && x.dependencyText === x.unresolved) blocker.value = x.unresolved = '';
+      };
+      form.append(field('Waits for', dep));
+      const risk = flags.get(x.id).risks.filter((v) => v !== 'Awaiting acceptance');
+      container.append(
+        box(
+          'panel candidate',
+          box(
+            'between',
+            check('Include', take),
+            badge(x.source.confidence + ' confidence', x.source.confidence === 'High' ? 'mint' : 'amber')
+          ),
+          sourceCard(x.source),
+          box('flags', ...risk.map((s) => badge(s, 'amber'))),
+          form
+        )
+      );
+    }
+    container.append(
+      box(
+        'between tray',
+        muted('Suggestions are temporary. Adding them does not confirm ownership.'),
+        button('Approve selected', approve, 'primary', 'approve')
+      )
+    );
+  }
+  const loadExample = button(
+    'Load example',
+    () => {
+      invalidate();
+      text.value = sample;
+      name = 'Launch sync · synthetic';
+      date.value = day();
+    },
+    'secondary',
+    'example'
+  );
+  add(
+    box(
+      'panel',
+      box('between', title('Conversation'), loadExample),
+      field('Transcript or team chat', text),
+      box('pair', field('Meeting date', date), field('UTF-8 · TXT, MD or LOG · 48 KiB', file)),
+      box(
+        'between',
+        muted('Processed here. Only approved excerpts are saved.'),
+        button('Extract commitments', run, 'primary', 'extract')
+      )
+    ),
+    container
+  );
+  draw();
+}
+function edit(prior) {
+  const x = prior || blank(uid());
+  const form = box('pair');
+  const controls = {};
+  for (const [k, label] of [
+    ['title', 'Promise'],
+    ['lane', 'Team handoff'],
+    ['owner', 'Owner'],
+    ['due', 'Due date'],
+    ['deliverable', 'Deliverable'],
+    ['unresolved', 'External blocker'],
+    ['notes', 'Private notes'],
+  ]) {
+    const ctl = input(x[k], k === 'due' ? 'date' : 'text', k);
+    controls[k] = ctl;
+    if (k === 'title') ctl.maxLength = 120;
+    form.append(field(label, ctl));
+  }
+  const status = select(
+    [['Open', 'Open'], ['In progress', 'In progress'], ...(x.status === 'Done' ? [['Done', 'Claimed']] : [])],
+    x.status,
+    'status'
+  );
+  form.append(field('Progress', status));
+  const accepted = input(x.acceptedAt, 'checkbox', 'accepted');
+  const deps = db.items
+    .filter((y) => y.id !== x.id)
+    .map((y) => [y, input(x.deps.includes(y.id), 'checkbox')]);
+  const choices = el(
+    'details',
+    '',
+    el('summary', '', 'Prerequisites (' + x.deps.length + ')'),
+    ...deps.map(([y, ctl]) => check(y.title, ctl))
+  );
+  const reset = muted('Record completion in Evidence.');
+  const invalidate = () => {
+    accepted.checked = false;
+    if (status.value === 'Done') status.value = 'Open';
+    reset.textContent = 'Terms changed. Previous acceptance, evidence and review will clear on save.';
+  };
+  for (const [k, ctl] of Object.entries(controls)) if (k !== 'notes') ctl.oninput = invalidate;
+  for (const [, ctl] of deps) ctl.onchange = invalidate;
+  function submit() {
+    const next = structuredClone(db);
+    const values = {
+      ...x,
+      status: status.value,
+      deps: deps.filter(([, ctl]) => ctl.checked).map(([y]) => y.id),
+    };
+    for (const [k, ctl] of Object.entries(controls)) values[k] = ctl.value.trim();
+    if (accepted.checked && !values.owner) throw Error('Name the owner before recording acceptance.');
+    if (wouldCycle(next.items, x.id, values.deps)) throw Error('This creates a circular dependency.');
+    const changed = prior && termsKey(x) !== termsKey(values);
+    if (changed || status.value !== 'Done') values.evidence = '';
+    const saved = revise(prior, values, accepted.checked, now());
+    if (prior) next.items[next.items.findIndex((y) => y.id === x.id)] = saved;
+    else next.items.unshift(saved);
+    const diff = changes(prior, saved);
+    if (changed) diff.push('Current terms revised. Previous approval cleared.');
+    if (x.unresolved !== saved.unresolved)
+      diff.push(
+        'External blocker changed from ' + (x.unresolved || 'none') + ' to ' + (saved.unresolved || 'none')
+      );
+    const names = (ids) => ids.map((id) => byId(id).title).join(', ') || 'none';
+    if (names(x.deps) !== names(saved.deps))
+      diff.push('Prerequisites changed from ' + names(x.deps) + ' to ' + names(saved.deps));
+    if (prior && prior.deliverable !== saved.deliverable)
+      diff.push('Deliverable changed to ' + saved.deliverable);
+    if (saved.acceptedAt !== x.acceptedAt)
+      diff.push(saved.acceptedAt ? 'Accepted by ' + saved.owner : 'Previous acceptance cleared');
+    if (!prior || saved.status !== x.status) diff.push('Status ' + saved.status);
+    record(next, saved, prior ? 'Updated' : 'Created', diff.join(' · ') || 'Details saved');
+    save(next);
+    $('modal').close();
+    go('commitments');
+  }
+  showDialog(
+    prior ? 'Edit commitment' : 'New commitment',
+    form,
+    choices,
+    check('Owner accepted the current terms', accepted),
+    reset,
+    button('Save commitment', submit, 'primary', 'save')
+  );
+}
+function graph() {
+  add(
+    muted(
+      'Select any node to trace its prerequisites and downstream impact. Only reviewed evidence clears a dependency.'
+    )
+  );
+  if (!db.items.length) return add(muted('Add a commitment to see its relationships.'));
+  const graph = box('graph');
+  graph.id = 'graph';
+  const ordered = [...db.items].sort((a, b) => analysis(b).impact.length - analysis(a).impact.length);
+  const target = byId(focusId) || db.items.find((x) => x.deps.length) || ordered[0];
+  function node(x) {
+    const b = button(x.title, () => go('graph', x.id), 'node' + (x === target ? ' selected' : ''));
+    b.append(muted(x.owner || 'No owner'), state(x));
+    return b;
+  }
+  const column = (label, items) =>
+    box('stack', eyebrow(label), ...(items.length ? items.map(node) : [muted('None')]));
+  const before = column('Prerequisites', target.deps.map(byId));
+  if (target.unresolved) before.append(badge(target.unresolved, 'red'));
+  graph.append(
+    before,
+    el('span', 'arrow', '→'),
+    column('Selected', [target]),
+    el('span', 'arrow', '→'),
+    column(
+      'Direct dependents',
+      db.items.filter((y) => y.deps.includes(target.id))
+    )
+  );
+  const info = analysis(target);
+  const choose = select(opt(ordered), target.id, 'focus-item');
+  choose.onchange = () => go('graph', choose.value);
+  add(
+    box(
+      'panel',
+      field('Explore a commitment', choose),
+      graph,
+      box('flags', ...info.risks.map((v) => badge(v, 'amber'))),
+      muted(
+        'Waiting on · ' +
+          (info.blockers.map((id) => byId(id)?.title).join(' → ') || target.unresolved || 'Nothing')
+      ),
+      muted(
+        'Downstream impact · ' + (info.impact.map((id) => byId(id)?.title).join(', ') || 'No downstream work')
+      ),
+      box(
+        'actions',
+        button('Edit dependencies', () => edit(target)),
+        button('Review evidence', () => go('evidence', target.id), 'primary')
+      )
+    )
+  );
+  add(
+    box(
+      'panel',
+      title('All commitments'),
+      ...ordered.map((x) =>
+        box(
+          'row',
+          button(x.title, () => go('graph', x.id), 'link grow'),
+          badge(noun(analysis(x).impact.length, 'dependent')),
+          state(x)
+        )
+      )
+    )
+  );
+}
+
+function evidence() {
+  add(
+    muted(
+      'A claim stays pending until a different named reviewer accepts the proof. Names and decisions are recorded locally.'
+    )
+  );
+  if (!db.items.length) return add(muted('Add a commitment first.'));
+  const x = byId(focusId) || db.items[0];
+  const choose = select(opt(db.items), x.id, 'proof-item');
+  choose.onchange = () => go('evidence', choose.value);
+  const r = analysis(x);
+  const panel = box(
+    'panel',
+    box('between', title('Current agreement'), state(x)),
+    field('Commitment', choose),
+    muted((x.owner || 'No owner') + ' · ' + (x.due || 'No deadline') + ' · ' + (x.deliverable || x.title))
+  );
+  panel.append(
+    muted('Handoff · ' + (x.lane || 'Unspecified')),
+    muted(
+      'Prerequisites · ' +
+        ([...x.deps.map((id) => byId(id).title), x.unresolved].filter(Boolean).join(', ') || 'None')
+    )
+  );
+  if (x.source) panel.append(sourceCard(x.source));
+  if (r.blocked)
+    panel.append(
+      el('p', 'error', 'Blocked. Resolve upstream evidence or external dependencies before verification.')
+    );
+  if (!x.owner) panel.append(button('Assign owner', () => edit(x)));
+  if (x.evidence) panel.append(eyebrow('Submitted proof'), el('p', 'source', x.evidence));
+  if (x.reviewer) panel.append(muted(x.decision + ' · ' + x.reviewer + ' · ' + x.verdictNote));
+  add(panel);
+  const confirmed = input(x.acceptedAt, 'checkbox', 'confirmed');
+  const kind = select(
+    ['Note', 'URL', 'Commit', 'Pull request', 'Document', 'File'].map((s) => [s, s]),
+    'Note',
+    'kind'
+  );
+  const proof = input('', 'area', 'proof');
+  proof.placeholder = 'Describe what you checked or paste an HTTPS link.';
+  const upload = input('', 'file', 'proof-file');
+  upload.accept = '.txt,.md,.csv,.png,.jpg,.jpeg,.pdf';
+  const fileLabel = field('File fingerprint only · up to 5 MiB', upload);
+  const proofLabel = field('Completion note or link', proof);
+  fileLabel.hidden = true;
+  kind.onchange = () => {
+    fileLabel.hidden = kind.value !== 'File';
+    proofLabel.hidden = !fileLabel.hidden;
+  };
+  async function claim() {
+    if (!x.owner || !confirmed.checked) throw Error('Confirm that a named owner accepted the work.');
+    if (kind.value === 'File' && !upload.files.length) throw Error('Choose an evidence file.');
+    const evidence =
+      kind.value === 'File' ? await fileProof(upload.files[0]) : reference(proof.value, kind.value);
+    if (!db.items.includes(x) || !choose.isConnected)
+      throw Error('Workspace changed. Reopen the commitment.');
+    const next = structuredClone(db);
+    const saved = {
+      ...x,
+      evidence,
+      missingProof: false,
+      status: 'Done',
+      acceptedAt: x.acceptedAt || now(),
+      decision: 'pending',
+      reviewer: '',
+      verdictNote: '',
+      updatedAt: now(),
+    };
+    validateItem(saved);
+    next.items[next.items.findIndex((y) => y.id === x.id)] = saved;
+    if (!x.acceptedAt) record(next, saved, 'Owner acceptance', saved.owner);
+    record(next, saved, 'Claimed', evidence);
+    save(next);
+    go('evidence', x.id);
+    notify('Claim recorded. Review required.');
+  }
+  const left = box(
+    'panel',
+    title('1 · Submit evidence'),
+    check('Owner accepted these terms', confirmed),
+    field('Evidence type', kind),
+    proofLabel,
+    fileLabel,
+    muted('Links are recorded without fetching. File contents stay on your device.'),
+    button('Record claim', claim, 'primary', 'claim')
+  );
+  if (mode === 'demo' && x.source?.name === 'Launch sync · synthetic' && x.source.line === 2) {
+    left.append(
+      button(
+        'Use sample pricing note',
+        () => {
+          kind.value = 'Note';
+          kind.onchange();
+          proof.value =
+            'Synthetic launch sheet, revision 3. Basic ₹500 and Plus ₹900. Both match the agreed launch prices.';
+        },
+        'secondary'
+      )
+    );
+  }
+  if (x.status !== 'Done')
+    left.append(
+      button(
+        'Report completion without proof',
+        () => {
+          const next = structuredClone(db);
+          const item = next.items.find((y) => y.id === x.id);
+          item.missingProof = true;
+          item.updatedAt = now();
+          record(
+            next,
+            item,
+            'Proof requested',
+            'Completion was reported without evidence. Work remains incomplete.'
+          );
+          save(next);
+          go('risks');
+          notify('Missing evidence flagged. The work is still incomplete.');
+        },
+        'quiet',
+        'report-missing'
+      )
+    );
+  const right = box('panel', title('2 · Review evidence'));
+  if (x.status !== 'Done') right.append(muted('Record a claim before adding a decision.'));
+  else {
+    const reviewer = input('', 'text', 'reviewer'),
+      reason = input('', 'area', 'reason');
+    function decide(outcome) {
+      const next = structuredClone(db);
+      const updated = judge(x, outcome, reviewer.value, reason.value, r.blocked);
+      next.items[next.items.findIndex((y) => y.id === x.id)] = updated;
+      if (outcome === 'approved' && !analyze(next.items, day()).get(x.id).verified)
+        throw Error('The current evidence does not satisfy the review requirements.');
+      record(
+        next,
+        updated,
+        outcome === 'approved' ? 'Verified' : 'Rejected',
+        updated.reviewer + ' · ' + updated.verdictNote
+      );
+      save(next);
+      go('evidence', x.id);
+      notify(
+        outcome === 'approved'
+          ? 'Verified by ' + updated.reviewer + '. Dependency status updated.'
+          : 'Evidence rejected. The commitment stays open for review.'
+      );
+    }
+    right.append(
+      field('Reviewer name', reviewer),
+      field('What did the reviewer check?', reason),
+      box(
+        'actions',
+        button('Verify evidence', () => decide('approved'), 'primary', 'verify'),
+        button('Reject', () => decide('rejected'), 'secondary', 'reject')
+      )
+    );
+    if (r.verified) right.append(button('Inspect downstream impact →', () => go('graph', x.id)));
+  }
+  add(box('pair', left, right));
+}
+function simulator() {
+  add(muted('Private preview only. No changes are written to your workspace.'));
+  if (!db.items.length) return add(muted('Add a commitment first.'));
+  const pick = select(
+    opt(db.items),
+    db.items.slice().sort((a, b) => analysis(b).impact.length - analysis(a).impact.length)[0].id,
+    'sim-item'
+  );
+  const what = select(
+    [
+      ['slip', 'Deadline slips'],
+      ['reject', 'Commitment rejected'],
+      ['proof', 'Evidence invalidated'],
+      ['owner', 'Owner unavailable'],
+      ['failure', 'Dependency fails'],
+    ],
+    'slip',
+    'scenario'
+  );
+  const days = input('7', 'number');
+  days.min = 1;
+  days.max = 365;
+  const out = box('panel');
+  out.id = 'preview';
+  function run() {
+    days.disabled = what.value !== 'slip';
+    out.replaceChildren();
+    const result = simulate(db.items, pick.value, what.value, day(), days.disabled ? 7 : Number(days.value));
+    out.append(eyebrow('Scenario · ' + (result.rows.length - 1) + ' downstream'), title(result.action));
+    for (const x of result.rows)
+      out.append(
+        box(
+          'row',
+          box('grow', el('strong', '', x.title), muted((x.due || 'No date') + ' · ' + x.risks.join(' · '))),
+          badge(x.was + ' → ' + x.now, x.now === 'Blocked' ? 'red' : 'mint'),
+          x.late ? badge('Reschedule', 'red') : null
+        )
+      );
+  }
+  add(
+    box(
+      'panel',
+      field('Commitment', pick),
+      box('pair', field('What changes?', what), field('Days delayed', days)),
+      button('Simulate', run, 'primary', 'simulate')
+    ),
+    out
+  );
+  pick.onchange = what.onchange = () => {
+    days.disabled = what.value !== 'slip';
+    out.replaceChildren(muted('Run the revised scenario.'));
+  };
+  days.oninput = () => out.replaceChildren();
+  run();
+}
+async function exportBackup() {
+  const workspace = structuredClone(db),
+    name = 'handoff-' + mode + '-' + day();
+  download({ schema: 3, workspace, digest: await digestOf(workspace) }, name);
+}
+function backup() {
+  const file = input('', 'file', 'restore-file');
+  file.accept = '.json';
+  add(
+    box(
+      'panel',
+      title('Restore a workspace'),
+      muted(
+        'Export your current workspace first. Restore replaces this workspace, resets approvals and discards pending suggestions. Use trusted backups only. A checksum cannot authenticate the author.'
+      ),
+      field('Backup JSON · up to 8 MiB', file),
+      button(
+        'Review backup',
+        async () => {
+          const f = file.files[0],
+            original = db;
+          if (!f || f.size > 8388608) throw Error('Select a JSON backup up to 8 MiB.');
+          const data = JSON.parse(await f.text()),
+            next = await restoreSnapshot(data);
+          if (!file.isConnected || db !== original) return;
+          showDialog(
+            'Replace ' + mode + ' workspace?',
+            muted(
+              next.items.length +
+                ' records · ' +
+                (data.schema === 3 ? 'Checksum matched' : 'Legacy export without checksum')
+            ),
+            button(
+              'Replace workspace',
+              () => {
+                if (localStorage.getItem(keys[mode]) !== raw)
+                  throw Error('Workspace changed. Reload before restoring.');
+                const encoded = JSON.stringify(next);
+                localStorage.setItem(keys[mode], encoded);
+                raw = encoded;
+                protectedData = temporaryEdits = false;
+                storageWarning();
+                db = next;
+                drafts = [];
+                batch = null;
+                $('modal').close();
+                go('overview');
+                notify('Restored. All imported approvals require a new review.');
+              },
+              'primary',
+              'restore'
+            )
+          );
+        },
+        'primary',
+        'inspect'
+      )
+    )
+  );
+  const attached = db.items.filter((x) => x.evidence.startsWith('File · '));
+  if (attached.length) {
+    const pick = select(opt(attached)),
+      proof = input('', 'file');
+    add(
+      box(
+        'panel',
+        title('Check file integrity'),
+        field('Record', pick),
+        field('Original file', proof),
+        button('Compare fingerprint', async () => {
+          if (!proof.files.length) throw Error('Select the original file.');
+          const actual = await fileProof(proof.files[0]);
+          const match = actual.slice(-64) === byId(pick.value).evidence.slice(-64);
+          notify(match ? 'File bytes match.' : 'Different file. Review the claim again.', !match);
+        })
+      )
+    );
+  }
+}
+function transparency() {
+  add(
+    box(
+      'panel',
+      title('How decisions are made'),
+      muted(
+        'An offline classifier and language rules propose work. You decide what to add. A separate named reviewer and clear prerequisites are required for verification. Names are self-reported.'
+      ),
+      title('Synthetic evaluation'),
+      muted(
+        'V2 scored 96.15% F1 on 40 synthetic lines, tied with rules alone. On 224 harder synthetic conversations, context extraction scored 69.09% F1 versus 68% rules and 66.67% hybrid. Review every proposal. These are software tests, not user outcomes.'
+      ),
+      muted(
+        'See the evidence pack for all benchmark runs and remaining errors. Monitoring operates only while open.'
+      )
+    )
+  );
+}
+function timeline() {
+  add(muted('Latest activity first. Expand a commitment’s history by filtering below.'));
+  const choose = select([['', 'All commitments'], ...opt(db.items)], focusId);
+  choose.onchange = () => go('timeline', choose.value);
+  const events = db.audit.filter((a) => !focusId || focusId === a.id).reverse();
+  const list = box('panel', field('Show history for', choose));
+  for (const a of events) {
+    list.append(
+      box(
+        'event',
+        eyebrow(new Date(a.at).toLocaleString()),
+        el('h3', '', a.action + ' · ' + a.title),
+        muted(a.detail)
+      )
+    );
+  }
+  if (!events.length) list.append(muted('No events yet.'));
+  add(list);
+}
+function automation() {
+  const s = db.settings;
+  const monitor = input(s.monitor, 'checkbox');
+  const days = input(String(s.staleDays), 'number');
+  days.min = '1';
+  days.max = '90';
+  function configure() {
+    if (!days.value || !days.checkValidity()) throw Error('Choose a whole number of days from 1 to 90.');
+    save({ ...db, settings: { monitor: monitor.checked, staleDays: Number(days.value) } });
+    render();
+    notify('Monitoring settings saved.');
+  }
+  const summary = box('panel');
+  summary.id = 'summary';
+  add(
+    muted(
+      'Review the daily summary, then copy any draft you want to send. No messages leave this device automatically.'
+    ),
+    box(
+      'panel',
+      title('Local monitoring'),
+      check('Refresh deadline alerts every minute while open', monitor),
+      field('Flag inactivity after this many days', days),
+      box(
+        'actions',
+        button('Save settings', configure, 'primary'),
+        button('Run now', () => {
+          refresh();
+          digest();
+        })
+      )
+    ),
+    summary
+  );
+  function digest() {
+    const open = db.items.filter((x) => !analysis(x).verified);
+    const count = (term) => open.filter((x) => analysis(x).risks.includes(term)).length;
+    summary.replaceChildren(
+      title('Daily summary · ' + day()),
+      muted(
+        'Updated ' +
+          scanTime +
+          ' · ' +
+          open.length +
+          ' unresolved · ' +
+          count('Overdue') +
+          ' overdue · ' +
+          open.filter((x) => analysis(x).blocked).length +
+          ' blocked · ' +
+          count('Awaiting review') +
+          ' awaiting proof review'
+      )
+    );
+    for (const x of open) {
+      const r = analysis(x);
+      const msg = x.missingProof
+        ? 'Please share a completion reference for “' + x.title + '”.'
+        : r.blocked
+          ? 'Please confirm when ' +
+            (x.unresolved || r.blockers.map((id) => byId(id)?.title).join(', ')) +
+            ' will be ready for “' +
+            x.title +
+            '”.'
+          : x.status === 'Done'
+            ? x.decision === 'rejected'
+              ? 'Please revise the evidence for “' + x.title + '”.'
+              : 'Could a reviewer check the evidence for “' + x.title + '”?'
+            : followUp(x);
+      const draft = el('p', 'draft', msg);
+      summary.append(
+        box(
+          'row',
+          box('grow', el('strong', '', x.title), draft, muted(r.risks.join(' · '))),
+          button('Copy draft', async () => {
+            try {
+              await navigator.clipboard.writeText(msg);
+              notify('Draft copied.');
+            } catch {
+              const range = document.createRange();
+              range.selectNodeContents(draft);
+              const sel = getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+              notify('Use your device’s Copy command.');
+            }
+          })
+        )
+      );
+    }
+  }
+  digest();
+  updateSummary = digest;
+}
+let updateSummary = () => {};
+try {
+  const selected = localStorage.getItem('handoff-mode');
+  if (selected === 'personal' || (selected === null && localStorage.getItem(legacy) !== null))
+    mode = 'personal';
+} catch {}
+window.addEventListener('beforeunload', (e) => {
+  if (temporaryEdits) {
+    e.preventDefault();
+    e.returnValue = true;
+  }
+});
+load();
+render();
+setInterval(() => {
+  if (!db.settings.monitor || $('modal').open) return;
+  refresh();
+  if (page === 'automation') updateSummary();
+  if (page === 'overview' && document.activeElement === document.body) render();
+}, 60000);
+</script>
+</body>
+</html>
