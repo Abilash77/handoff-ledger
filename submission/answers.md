@@ -29,3 +29,5 @@ The synthetic demo follows Maya's pricing sheet, Ravi's dependent launch page an
 A separate frozen 18-thread synthetic holdout measured 96.77% F1 and 66.67% contradiction precision with v3.1. The sample is small. Read the [final evidence review](../evidence/final-review.md) for the observed errors and the separate development benchmark.
 
 A later blind 28-thread synthetic check measured 30.77% F1 under literal topic matching and 69.23% when disregarding common determiners. It missed all three contradictions. Use suggestions as a review aid. No participant outcomes are available. The Codex restore preflight trial passed 544 fixtures per configuration across two models and two effort settings. [Latest evidence](../evidence/final-review.md#independent-judge-checks)
+
+The follow-up candidate reached 70.77% F1 versus v3.1's 62.69% on a new 36-thread synthetic set. It caught only one of seven contradictions on the correct task. We kept v3.1 as the runnable submission. [Candidate results and release decision](https://github.com/Abilash77/handoff-ledger/blob/bdf54e2928435626eff5f1b05ff26cf5faec9184/evidence/context-prospective.md)

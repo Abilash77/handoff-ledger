@@ -2,6 +2,8 @@
 
 [Final evidence review, holdout results and model trial instructions](final-review.md)
 
+[Context extraction experiment](https://github.com/Abilash77/handoff-ledger/blob/bdf54e2928435626eff5f1b05ff26cf5faec9184/evidence/context-prospective.md) compares the released parser with a candidate on three independently authored sets. The candidate missed the release target. The submitted app remains v3.1.
+
 [Latest judge checks](final-review.md#independent-judge-checks) compare three restore preflight configurations, record a harder independent extractor benchmark and verify the keyboard review and restore path. The v3.1 code is unchanged.
 
 Start with [the v3 iteration](v3.md), [conversation benchmark](v3bench.md), [pilot protocol](../docs/pilot/README.md) and [current rubric](../submission/rubric.md). The material below preserves the v2 record.

@@ -36,4 +36,4 @@ The two-point increase reflects independently authored negative benchmark eviden
 | Engineering · 1 | Screen-reader completion of evidence review and backup restoration, plus evidence on remaining extraction errors. |
 | Originality · 2 | Evidence that the combined confirmation, review and simulator workflow improves a real decision compared with the user's current process. |
 
-[Holdouts, controlled trials and lifecycle trace](../evidence/final-review.md). Live and offline v3.1 checks are complete. Pilot results, an independent assistive-technology review and signed-in requirements remain open.
+[Holdouts, controlled trials and lifecycle trace](../evidence/final-review.md). Live and offline v3.1 checks are complete. The [context experiment](https://github.com/Abilash77/handoff-ledger/blob/bdf54e2928435626eff5f1b05ff26cf5faec9184/evidence/context-prospective.md) improved prospective F1 relative to v3.1 but fell below the release target and caught one of seven contradictions on the correct task. The internal score stays at 85. Pilot results, an independent assistive-technology review and signed-in requirements remain open.

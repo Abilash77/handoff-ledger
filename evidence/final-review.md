@@ -70,6 +70,8 @@ Internal assessment **83/100**. Lifecycle 24, Codex 22, model 15, craft 14, orig
 
 ## Independent judge checks
 
+The [follow-up context experiment](https://github.com/Abilash77/handoff-ledger/blob/bdf54e2928435626eff5f1b05ff26cf5faec9184/evidence/context-prospective.md) traced the first judge result to literal title matching and missed context. It tested three separately frozen sets and retained the two early failures. The last candidate reached 70.77% F1 on the fresh prospective set but only 14.29% task-aligned contradiction recall. The candidate was withheld from the runnable release. This follow-up covers the build, test, review, documentation and release-decision stages without changing production.
+
 Evidence checkpoint after v3.1.0. The released application and Pages artifact are unchanged.
 
 ### Extraction
