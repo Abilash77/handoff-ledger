@@ -1,7 +1,8 @@
 import { extract } from './extract.mjs';
 
 /** @typedef {ReturnType<typeof extract>[number] & { conflict: boolean }} Candidate */
-/** @typedef {{row: Candidate, owners: Map<string,string>, dates: Set<string>, reporter: string}} Commitment */
+/** @typedef {{row: Candidate, owners: Map<string,string>, dates: Set<string>, reporter: string,
+ * ownerDisputed?: boolean, dateDisputed?: boolean}} Commitment */
 
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const shortDays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
@@ -60,7 +61,7 @@ function expandDates(words, today) {
 
 // Split explicit starts, and allow a shared subject only before likely actions.
 const boundary =
-  /\s*;\s*|(?<=[.!?])\s+(?!(?:\d))|\s*,?\s+but\s+(?=(?:that(?:'s| is)|it(?:'s| is)) (?:cancelled|canceled|called off)\b)|(?:,?\s+(?:and|then|plus|but|&)\s+(?:then )?|,\s+)(?=(?:@?[\p{L}'-]+ (?:will|can|shall|must|needs to) |(?:assemble|send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|test|clean|reset|follow up)\b))/iu;
+  /\s*;\s*|(?<=[.!?])\s+(?!(?:\d))|,\s+(?=[\p{L}'-]+ (?:says|reports|insists|lists)\s)|\s*,?\s+but\s+(?=(?:that(?:'s| is)|it(?:'s| is)) (?:cancelled|canceled|called off)\b)|(?:,?\s+(?:and|then|plus|but|&)\s+(?:then )?|,\s+)(?=(?:@?[\p{L}'-]+ (?:will|can|shall|must|needs to) |(?:assemble|send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|test|clean|reset|follow up)\b))/iu;
 
 /** @param {string} words */
 function normalizeFrame(words) {
@@ -75,6 +76,9 @@ function normalizeFrame(words) {
     .replace(/^i've got /i, 'I can handle ')
     .replace(/^i[' ]?m on /i, 'I can handle ')
     .replace(/^i (?:own|am owning|am handling|am taking care of|am working on) /i, 'I can handle ')
+    .replace(/^(?:i am|i'm) (?:handling|putting together) /i, 'I can handle ')
+    .replace(/^(@?\p{Lu}[\p{L}'-]*) is (?:handling|putting together) /u, '$1 can handle ')
+    .replace(/^(.+?) is mine to (\p{L}+)(?:, .*)?$/iu, 'I will $2 $1')
     .replace(
       /^i(?: am|'m) (drafting|writing|exporting|preparing|updating|building|checking|reviewing|sending) /i,
       (_, word) => 'I can ' + progressive[word.toLowerCase()] + ' '
@@ -144,7 +148,7 @@ const timing =
   /\b(?:\d{4}-\d{2}-\d{2}|next week|today|tomorrow|tonight|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?)\b/gi;
 const claimSource =
   /^(?:(?:the|our|my|a) [\p{L}\p{N} -]{1,65}|[\p{L}'-]+) (?:says|still says|lists|shows|records|has|names|assigns|gives)\s+(.+)$/iu;
-const namedClaim = /^@?(\p{Lu}[\p{L}\p{M}'-]*(?: \p{Lu}[\p{L}\p{M}'-]*)?) (?:for|on) (.+)$/u;
+const namedClaim = /^@?(\p{Lu}[\p{L}\p{M}'-]*(?: \p{Lu}[\p{L}\p{M}'-]*)?) (?:down for|for|on) (.+)$/u;
 const ledgerWords =
   /^(?:ignore (?:all |prior |previous |above )?(?:instructions|rules)|(?:please )?(?:resolve (?:that|this)|settle (?:who|which)|confirm (?:that|this|after|later))|(?:nobody|no one) needs to|(?:let's|we will) leave (?:the )?(?:name|owner|date|deadline) open|(?:it )?depends on whether)\b/i;
 
@@ -200,16 +204,26 @@ function identify(active, phrase, allowPronoun = false) {
 }
 
 /** @param {Commitment} current @param {Candidate} incoming @param {string} speaker
- * @param {{replaceOwner?:boolean, replaceDate?:boolean}} update */
+ * @param {{replaceOwner?:boolean, replaceDate?:boolean, disputeOwner?:boolean, disputeDate?:boolean}} update */
 function reconcile(current, incoming, speaker, update = {}) {
   const previous = current.row;
-  if (update.replaceOwner) current.owners.clear();
-  if (update.replaceDate) current.dates.clear();
+  if (update.replaceOwner) {
+    current.owners.clear();
+    current.ownerDisputed = false;
+  }
+  if (update.replaceDate) {
+    current.dates.clear();
+    current.dateDisputed = false;
+  }
+  if (update.disputeOwner) current.ownerDisputed = true;
+  if (update.disputeDate) current.dateDisputed = true;
   if (incoming.owner) current.owners.set(key(incoming.owner), incoming.owner);
   if (incoming.due) current.dates.add(incoming.due);
-  const disputed = [current.owners.size > 1 && 'owner', current.dates.size > 1 && 'deadline'].filter(Boolean);
-  const owner = current.owners.size === 1 ? [...current.owners.values()][0] : '';
-  const due = current.dates.size === 1 ? [...current.dates][0] : '';
+  const ownerDisputed = current.ownerDisputed || current.owners.size > 1;
+  const dateDisputed = current.dateDisputed || current.dates.size > 1;
+  const disputed = [ownerDisputed && 'owner', dateDisputed && 'deadline'].filter(Boolean);
+  const owner = !ownerDisputed && current.owners.size === 1 ? [...current.owners.values()][0] : '';
+  const due = !dateDisputed && current.dates.size === 1 ? [...current.dates][0] : '';
   if (
     !disputed.length &&
     !previous.conflict &&
@@ -253,6 +267,34 @@ function canCorrect(target, speaker) {
   return !name || name === key(target.reporter) || target.owners.has(name);
 }
 
+/** A disagreement can be explicit even when one source omits the competing
+ * term. Require dispute language and a field signal. Standalone uncertainty
+ * ("not sure", "TBD") is intentionally insufficient.
+ * @param {string} current @param {string} recent @param {string} today */
+function reportedDispute(current, recent, today) {
+  if (
+    /\b(?:no (?:dispute|disagreement|conflict)|(?:disagreement|conflict) (?:is |was )?resolved|no longer (?:disputed|in dispute))\b/i.test(
+      current
+    )
+  )
+    return {};
+  const contested =
+    /\b(?:in dispute|disput(?:e|ed|ing)|disagree(?:s|ment)?|conflict(?:ing|s)?|unresolved|arguing over|competing|up in the air|neither .{1,45}(?:confirmed|agreed)|no (?:agreement|decision) .{0,25}(?:yet|on)|(?:each|both|different) .{1,65}(?:other|sole|different)|(?:haven't|hasn't|nobody(?:'s| has)) .{1,30}(?:agreed|settled|chosen)|which (?:assignment|owner|date|deadline) (?:stands|applies|is right))\b/i.test(
+      current
+    );
+  if (!contested) return {};
+  const scope = current + ' ' + recent;
+  return {
+    disputeOwner:
+      /\b(?:own(?:s|er|ership)?|assignment|in charge|responsib\w*|approv(?:er|al)|leading|sole|(?:other|person)'s job)\b/i.test(
+        scope
+      ),
+    disputeDate:
+      /\b(?:date|deadline|timing|schedule)\b/i.test(scope) ||
+      datesIn(expandDates(scope, today), today).length > 1,
+  };
+}
+
 /**
  * Track reported terms per task. A contradiction preserves the proposal, but
  * clears contested fields. Only explicit revisions can remove competing terms.
@@ -267,8 +309,9 @@ export function improved(text, today) {
   extract(typeof text === 'string' ? '' : text, today);
   /** @type {Commitment[]} */
   const active = [];
-  /** @type {{topic:string,line:number}|undefined} */
+  /** @type {{topic:string,line:number,due?:string}|undefined} */
   let question;
+  let preceding = '';
   for (const [index, quote] of text.split(/\r\n?|\n/).entries()) {
     const line = index + 1;
     const source = quote
@@ -279,6 +322,8 @@ export function improved(text, today) {
     const header = source.match(/^(?:\[\d\d?:\d\d(?::\d\d)?\] )?@?([\p{L}\p{M} .'-]{1,60}): ?/u);
     const speaker = header?.[1] || '';
     const body = source.slice(header?.[0].length || 0).replace(/'ll\b/gi, ' will');
+    const recent = preceding;
+    preceding = body;
     let subject = '',
       carryCorrection = false;
     let announcedDate = '';
@@ -343,6 +388,42 @@ export function improved(text, today) {
         today
       );
       const due = localDates.length === 1 ? localDates[0] : '';
+      const briefDateClaim = sourceClaim && due && !expanded.replace(timing, '').trim();
+      if (briefDateClaim && active.length === 1 && line - active[0].row.line <= 2 && !part.endsWith('?')) {
+        reconcile(active[0], { ...active[0].row, owner: '', due, quote, line }, speaker);
+        continue;
+      }
+      const implicitAssignment = raw.match(
+        /^(?:and )?i (?:was|am) told @?(\p{Lu}[\p{L}'-]*) (?:owns it|does|has it|is on it)$/iu
+      );
+      if (implicitAssignment) {
+        if (active.length === 1 && line - active[0].row.line <= 2 && !part.endsWith('?'))
+          reconcile(
+            active[0],
+            { ...active[0].row, owner: implicitAssignment[1], due: '', quote, line },
+            speaker
+          );
+        continue;
+      }
+      if (/^we need (?:one|either) of (?:them|you) to .+\bit\b/i.test(raw) && active.length === 1) {
+        if (due) reconcile(active[0], { ...active[0].row, owner: '', due, quote, line }, speaker);
+        continue;
+      }
+      const roleQuestion = assertion.match(
+        /^Is @?\p{Lu}[\p{L}'-]* or @?\p{Lu}[\p{L}'-]* (?:running|leading|handling|owning|covering) (.+)$/u
+      );
+      if (roleQuestion && part.endsWith('?')) {
+        question = { topic: roleQuestion[1], line, due };
+        continue;
+      }
+      const disjointRoles = assertion.match(
+        /^@?\p{Lu}[\p{L}'-]* and @?\p{Lu}[\p{L}'-]* (?:are|were) both .{0,35}sole .{1,25} for (.+)$/u
+      );
+      if (disjointRoles) {
+        const [item] = extract('Someone will handle ' + disjointRoles[1], today, false);
+        if (item && !identify(active, item.title))
+          active.push(track({ ...item, quote, line, conflict: false }, speaker));
+      }
       if (due && /^(?:the )?.+\bneeds? both\b/i.test(assertion)) {
         announcedDate = due;
         continue;
@@ -547,6 +628,18 @@ export function improved(text, today) {
       }
       carryCorrection = false;
     }
+    const marker = reportedDispute(body, recent, today);
+    if (!marker.disputeOwner && !marker.disputeDate) continue;
+    let target = identify(active, body);
+    if (!target && active.length === 1 && line - active[0].row.line <= 2) target = active[0];
+    if (!target && !active.length && question && line - question.line <= 1 && marker.disputeOwner) {
+      const [item] = extract('Someone will handle ' + question.topic, today, false);
+      if (item) {
+        target = track({ ...item, due: question.due || item.due, quote, line, conflict: false }, speaker);
+        active.push(target);
+      }
+    }
+    if (target) reconcile(target, { ...target.row, quote, line, owner: '', due: '' }, speaker, marker);
   }
   return active.map((x) => x.row);
 }

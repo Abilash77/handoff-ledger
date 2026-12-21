@@ -1,0 +1,2413 @@
+{
+  "synthetic": true,
+  "cases": 40,
+  "scenarioFamilies": 16,
+  "today": "2026-12-21",
+  "datasetSha256": "5395c5a3528b1cf2e775133083de42c4f2002b8f6d62f5478d6b0db21487bcd4",
+  "matching": "contiguous literal topic tokens",
+  "runtime": {
+    "node": "v20.11.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "byCategory": {
+    "request": {
+      "rulesOnly": 3,
+      "existingHybrid": 3,
+      "v31": 3,
+      "improvedLocal": 3
+    },
+    "completed": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 2,
+      "improvedLocal": 2
+    },
+    "ownership": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "owner-dispute": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "tentative": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 2,
+      "improvedLocal": 2
+    },
+    "date-change": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "hypothetical": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "date-dispute": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "open-request": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "parallel": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 2,
+      "improvedLocal": 2
+    },
+    "revoked": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 2,
+      "improvedLocal": 1
+    },
+    "owner-change": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 1
+    },
+    "status": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 2,
+      "improvedLocal": 2
+    },
+    "commitment": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "mixed-status": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 2,
+      "improvedLocal": 1
+    },
+    "assignment": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    }
+  },
+  "results": {
+    "rulesOnly": {
+      "totals": {
+        "tp": 17,
+        "fp": 6,
+        "fn": 15,
+        "negativeThreads": 10,
+        "falsePositiveThreads": 4
+      },
+      "precision": 0.7391,
+      "recall": 0.5313,
+      "f1": 0.6182,
+      "ownerAccuracy": 0.4375,
+      "deadlineAccuracy": 0.4375,
+      "ownerAccuracyOnMatches": 0.8235,
+      "deadlineAccuracyOnMatches": 0.8235,
+      "conflictAccuracy": 0.75,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "tn": 30
+      },
+      "falsePositiveRate": 0.4,
+      "performance": {
+        "observations": 320,
+        "medianMsPerThread": 0.0342,
+        "p95MsPerThread": 0.0606,
+        "timedLoopCpuMs": 15,
+        "processPeakRssKiB": 34840
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "cc01",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc02",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc03",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "holiday banner",
+              "owner": "Omar",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Have it up",
+              "owner": "Omar",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc04",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "kiosk checklist",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc05",
+          "category": "tentative",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc06",
+          "category": "date-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "vendor shortlist",
+              "owner": "Bea",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Circulate the vendor shortlist",
+              "owner": "Bea",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc07",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc08",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pricing memo",
+              "owner": "Amir",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc09",
+          "category": "open-request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc10",
+          "category": "parallel",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "packing guide",
+              "owner": "Lou",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "topic": "weekend roster",
+              "owner": "Mia",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the packing guide",
+              "owner": "Lou",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc11",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Book the photo studio for",
+              "owner": "Jay",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc12",
+          "category": "owner-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "training deck",
+              "owner": "Bo",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Prep the training deck",
+              "owner": "Kit",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc13",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "warehouse transfer",
+              "owner": "",
+              "due": "2026-12-21",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "One of them to sign it . Ownership is still in dispute",
+              "owner": "",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc14",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc15",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "failover drill",
+              "owner": "Toby",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc16",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "audit packet",
+              "owner": "Jo",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc17",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "checkout screenshots",
+              "owner": "Nell",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "A fresh set of checkout screenshots",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc18",
+          "category": "completed",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Patch the tax calculator before lunch",
+              "owner": "Al",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc19",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc20",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "partner briefing",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc21",
+          "category": "tentative",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc22",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Draft the outage notice now",
+              "owner": "Pia",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc23",
+          "category": "date-change",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "stock forecast",
+              "owner": "Noor",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc24",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "support rota",
+              "owner": "Drew",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc25",
+          "category": "parallel",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "coupon codes",
+              "owner": "Fern",
+              "due": "2026-12-21",
+              "conflict": false
+            },
+            {
+              "topic": "release notes",
+              "owner": "Theo",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the coupon codes and Theo will post the release notes",
+              "owner": "Fern",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc26",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc27",
+          "category": "owner-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "inventory count",
+              "owner": "Jules",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Put Rob on the inventory count for",
+              "owner": "",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc28",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "incident timeline",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "The incident timeline written up. Dev and Pam each say it's the other person's job, and nobody's settled it",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc29",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "mobile smoke test",
+              "owner": "Tara",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc30",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc31",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "renewal letters",
+              "owner": "Pat",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the renewal letters. The handover says",
+              "owner": "Pat",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc32",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "courier labels",
+              "owner": "Sol",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc33",
+          "category": "mixed-status",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc34",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc35",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "margin analysis",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc36",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc37",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Arrange the extra pickup for",
+              "owner": "Mina",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc38",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "consent form",
+              "owner": "Ann",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Finish the consent form. Product says it's , compliance says",
+              "owner": "Ann",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc39",
+          "category": "mixed-status",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc40",
+          "category": "assignment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "loaner laptops",
+              "owner": "Rosa",
+              "due": "2026-12-31",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        }
+      ]
+    },
+    "existingHybrid": {
+      "totals": {
+        "tp": 17,
+        "fp": 6,
+        "fn": 15,
+        "negativeThreads": 10,
+        "falsePositiveThreads": 4
+      },
+      "precision": 0.7391,
+      "recall": 0.5313,
+      "f1": 0.6182,
+      "ownerAccuracy": 0.4375,
+      "deadlineAccuracy": 0.4375,
+      "ownerAccuracyOnMatches": 0.8235,
+      "deadlineAccuracyOnMatches": 0.8235,
+      "conflictAccuracy": 0.75,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "tn": 30
+      },
+      "falsePositiveRate": 0.4,
+      "performance": {
+        "observations": 320,
+        "medianMsPerThread": 0.0417,
+        "p95MsPerThread": 0.0808,
+        "timedLoopCpuMs": 15,
+        "processPeakRssKiB": 35076
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "cc01",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc02",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc03",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "holiday banner",
+              "owner": "Omar",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Have it up",
+              "owner": "Omar",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc04",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "kiosk checklist",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc05",
+          "category": "tentative",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc06",
+          "category": "date-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "vendor shortlist",
+              "owner": "Bea",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Circulate the vendor shortlist",
+              "owner": "Bea",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc07",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc08",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pricing memo",
+              "owner": "Amir",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc09",
+          "category": "open-request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc10",
+          "category": "parallel",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "packing guide",
+              "owner": "Lou",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "topic": "weekend roster",
+              "owner": "Mia",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the packing guide",
+              "owner": "Lou",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc11",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Book the photo studio for",
+              "owner": "Jay",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc12",
+          "category": "owner-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "training deck",
+              "owner": "Bo",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Prep the training deck",
+              "owner": "Kit",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc13",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "warehouse transfer",
+              "owner": "",
+              "due": "2026-12-21",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "One of them to sign it . Ownership is still in dispute",
+              "owner": "",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc14",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc15",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "failover drill",
+              "owner": "Toby",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc16",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "audit packet",
+              "owner": "Jo",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc17",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "checkout screenshots",
+              "owner": "Nell",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "A fresh set of checkout screenshots",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc18",
+          "category": "completed",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Patch the tax calculator before lunch",
+              "owner": "Al",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc19",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc20",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "partner briefing",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc21",
+          "category": "tentative",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc22",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Draft the outage notice now",
+              "owner": "Pia",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc23",
+          "category": "date-change",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "stock forecast",
+              "owner": "Noor",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc24",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "support rota",
+              "owner": "Drew",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc25",
+          "category": "parallel",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "coupon codes",
+              "owner": "Fern",
+              "due": "2026-12-21",
+              "conflict": false
+            },
+            {
+              "topic": "release notes",
+              "owner": "Theo",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the coupon codes and Theo will post the release notes",
+              "owner": "Fern",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc26",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc27",
+          "category": "owner-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "inventory count",
+              "owner": "Jules",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Put Rob on the inventory count for",
+              "owner": "",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc28",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "incident timeline",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "The incident timeline written up. Dev and Pam each say it's the other person's job, and nobody's settled it",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc29",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "mobile smoke test",
+              "owner": "Tara",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc30",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc31",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "renewal letters",
+              "owner": "Pat",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the renewal letters. The handover says",
+              "owner": "Pat",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc32",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "courier labels",
+              "owner": "Sol",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc33",
+          "category": "mixed-status",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc34",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc35",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "margin analysis",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc36",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc37",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Arrange the extra pickup for",
+              "owner": "Mina",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc38",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "consent form",
+              "owner": "Ann",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Finish the consent form. Product says it's , compliance says",
+              "owner": "Ann",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc39",
+          "category": "mixed-status",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc40",
+          "category": "assignment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "loaner laptops",
+              "owner": "Rosa",
+              "due": "2026-12-31",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        }
+      ]
+    },
+    "v31": {
+      "totals": {
+        "tp": 20,
+        "fp": 6,
+        "fn": 12,
+        "negativeThreads": 10,
+        "falsePositiveThreads": 3
+      },
+      "precision": 0.7692,
+      "recall": 0.625,
+      "f1": 0.6897,
+      "ownerAccuracy": 0.5313,
+      "deadlineAccuracy": 0.5938,
+      "ownerAccuracyOnMatches": 0.85,
+      "deadlineAccuracyOnMatches": 0.95,
+      "conflictAccuracy": 0.75,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "tn": 30
+      },
+      "falsePositiveRate": 0.3,
+      "performance": {
+        "observations": 320,
+        "medianMsPerThread": 0.1471,
+        "p95MsPerThread": 0.3279,
+        "timedLoopCpuMs": 47,
+        "processPeakRssKiB": 40536
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "cc01",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc02",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc03",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "holiday banner",
+              "owner": "Omar",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Have it up",
+              "owner": "Omar",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc04",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "kiosk checklist",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc05",
+          "category": "tentative",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc06",
+          "category": "date-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "vendor shortlist",
+              "owner": "Bea",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Circulate the vendor shortlist",
+              "owner": "Bea",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc07",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc08",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pricing memo",
+              "owner": "Amir",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc09",
+          "category": "open-request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc10",
+          "category": "parallel",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "cc11",
+          "category": "revoked",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc12",
+          "category": "owner-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "training deck",
+              "owner": "Bo",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Prep the training deck",
+              "owner": "Kit",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc13",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "warehouse transfer",
+              "owner": "",
+              "due": "2026-12-21",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "One of them to sign it",
+              "owner": "",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc14",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc15",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "failover drill",
+              "owner": "Toby",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc16",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "audit packet",
+              "owner": "Jo",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc17",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "checkout screenshots",
+              "owner": "Nell",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "A fresh set of checkout screenshots",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc18",
+          "category": "completed",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Patch the tax calculator before lunch",
+              "owner": "Al",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc19",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc20",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "partner briefing",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc21",
+          "category": "tentative",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc22",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Draft the outage notice now",
+              "owner": "Pia",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc23",
+          "category": "date-change",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "stock forecast",
+              "owner": "Noor",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc24",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "support rota",
+              "owner": "Drew",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc25",
+          "category": "parallel",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "cc26",
+          "category": "hypothetical",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Mock one up someday if the idea gets traction",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc27",
+          "category": "owner-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "inventory count",
+              "owner": "Jules",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Put Rob on the inventory count for",
+              "owner": "",
+              "due": "2026-12-29",
+              "conflict": false
+            },
+            {
+              "title": "Put Rob on the inventory count for , same day",
+              "owner": "Jules",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc28",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "incident timeline",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "The incident timeline written up",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc29",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc30",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc31",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "renewal letters",
+              "owner": "Pat",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the renewal letters",
+              "owner": "Pat",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc32",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "courier labels",
+              "owner": "Sol",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc33",
+          "category": "mixed-status",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc34",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc35",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "margin analysis",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc36",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc37",
+          "category": "revoked",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc38",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "consent form",
+              "owner": "Ann",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Finish the consent form",
+              "owner": "Ann",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc39",
+          "category": "mixed-status",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc40",
+          "category": "assignment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "loaner laptops",
+              "owner": "Rosa",
+              "due": "2026-12-31",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        }
+      ]
+    },
+    "improvedLocal": {
+      "totals": {
+        "tp": 21,
+        "fp": 7,
+        "fn": 11,
+        "negativeThreads": 10,
+        "falsePositiveThreads": 4
+      },
+      "precision": 0.75,
+      "recall": 0.6563,
+      "f1": 0.7,
+      "ownerAccuracy": 0.5938,
+      "deadlineAccuracy": 0.5938,
+      "ownerAccuracyOnMatches": 0.9048,
+      "deadlineAccuracyOnMatches": 0.9048,
+      "conflictAccuracy": 0.75,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "tn": 30
+      },
+      "falsePositiveRate": 0.4,
+      "performance": {
+        "observations": 320,
+        "medianMsPerThread": 0.2749,
+        "p95MsPerThread": 0.5719,
+        "timedLoopCpuMs": 156,
+        "processPeakRssKiB": 43732
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "cc01",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc02",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc03",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "holiday banner",
+              "owner": "Omar",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Have it up",
+              "owner": "Omar",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc04",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "kiosk checklist",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc05",
+          "category": "tentative",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc06",
+          "category": "date-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "vendor shortlist",
+              "owner": "Bea",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Circulate the vendor shortlist",
+              "owner": "Bea",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc07",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc08",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pricing memo",
+              "owner": "Amir",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc09",
+          "category": "open-request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc10",
+          "category": "parallel",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "cc11",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Book the photo studio for",
+              "owner": "Jay",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc12",
+          "category": "owner-change",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "training deck",
+              "owner": "Bo",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Prep the training deck",
+              "owner": "Kit",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc13",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "warehouse transfer",
+              "owner": "",
+              "due": "2026-12-21",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "One of them to sign it",
+              "owner": "",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc14",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc15",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "failover drill",
+              "owner": "Toby",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc16",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "audit packet",
+              "owner": "Jo",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc17",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "checkout screenshots",
+              "owner": "Nell",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "A fresh set of checkout screenshots",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc18",
+          "category": "completed",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Patch the tax calculator before lunch",
+              "owner": "Al",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc19",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc20",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "partner briefing",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc21",
+          "category": "tentative",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc22",
+          "category": "revoked",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Draft the outage notice now",
+              "owner": "Pia",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc23",
+          "category": "date-change",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "stock forecast",
+              "owner": "Noor",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc24",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "support rota",
+              "owner": "Drew",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc25",
+          "category": "parallel",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "cc26",
+          "category": "hypothetical",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Mock one up someday if the idea gets traction",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc27",
+          "category": "owner-change",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc28",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "incident timeline",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "The incident timeline written up",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc29",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc30",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc31",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "renewal letters",
+              "owner": "Pat",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the renewal letters",
+              "owner": "Pat",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc32",
+          "category": "ownership",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "courier labels",
+              "owner": "Sol",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "cc33",
+          "category": "mixed-status",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc34",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc35",
+          "category": "owner-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "margin analysis",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Deliver the margin analysis",
+              "owner": "",
+              "due": "2026-12-30",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc36",
+          "category": "request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "cc37",
+          "category": "revoked",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "cc38",
+          "category": "date-dispute",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "consent form",
+              "owner": "Ann",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Finish the consent form",
+              "owner": "Ann",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc39",
+          "category": "mixed-status",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "survey responses",
+              "owner": "Jan",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Export the survey responses",
+              "owner": "Jan",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Clean up the mailing list",
+              "owner": "Jan",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "cc40",
+          "category": "assignment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "loaner laptops",
+              "owner": "Rosa",
+              "due": "2026-12-31",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        }
+      ]
+    }
+  }
+}

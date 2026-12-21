@@ -6,15 +6,19 @@ const final = process.argv.includes('--final');
 const judge = process.argv.includes('--judge');
 const confirmation = process.argv.includes('--confirmation');
 const firstBlind = process.argv.includes('--context-blind');
-const blind = firstBlind || confirmation;
+const prospective = process.argv.includes('--prospective');
+const blind = firstBlind || confirmation || prospective;
 const includePrevious = blind || process.argv.includes('--with-v31');
-if ([final,judge,firstBlind,confirmation].filter(Boolean).length > 1) throw new Error('Select one holdout.');
+if ([final,judge,firstBlind,confirmation,prospective].filter(Boolean).length > 1) throw new Error('Select one holdout.');
 if ((final || judge || blind) && process.argv.includes('--check')) throw new Error('Development thresholds apply only to the development set.');
-const {rows, today} = await import(confirmation ? './context-confirmation.mjs' : firstBlind ? './context-blind.mjs' : judge ? './judge-holdout.mjs' : final ? './final-holdout.mjs' : './v3-challenge.mjs');
+const {rows, today} = await import(prospective ? './context-prospective.mjs' : confirmation ? './context-confirmation.mjs' : firstBlind ? './context-blind.mjs' : judge ? './judge-holdout.mjs' : final ? './final-holdout.mjs' : './v3-challenge.mjs');
 
 const modes = ['rulesOnly', 'existingHybrid', 'improvedLocal'];
 if(includePrevious)modes.splice(2,0,'v31');
 const datasetSha256 = createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+if (prospective && datasetSha256 !== 'c6e8207f382a3f6b74f12b2054f061d1bd3f58ca25b7d6d3bd4fe1dd65347fd2') {
+  throw new Error('Frozen prospective holdout changed.');
+}
 if (firstBlind && datasetSha256 !== '1446ccd73c6382b39732616715aa801c47df3eed358e6a0aab4c14006a09ed1f') {
   throw new Error('Frozen context holdout changed.');
 }
@@ -159,7 +163,7 @@ if (modes.includes(arm)) {
 } else {
   const results = Object.fromEntries(modes.map(name => {
     const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), name,
-      ...(confirmation ? ['--confirmation'] : firstBlind ? ['--context-blind'] : judge ? ['--judge'] : final ? ['--final'] : []),
+      ...(prospective ? ['--prospective'] : confirmation ? ['--confirmation'] : firstBlind ? ['--context-blind'] : judge ? ['--judge'] : final ? ['--final'] : []),
       ...(blind && !ignoreDeterminers ? ['--literal'] : []),
       ...(!blind && ignoreDeterminers ? ['--ignore-determiners'] : []),
       ...(includePrevious ? ['--with-v31'] : [])], {encoding: 'utf8'});
@@ -191,7 +195,7 @@ if (modes.includes(arm)) {
   }));
   console.log(JSON.stringify(summary, null, 2));
   if (process.argv.includes('--save')) {
-    const output = blind ? ((confirmation ? 'context-confirmation' : 'context-blind') +
+    const output = blind ? ((prospective ? 'context-prospective' : confirmation ? 'context-confirmation' : 'context-blind') +
       (ignoreDeterminers ? '.json' : '-literal.json')) :
       judge ? 'judge-holdout.json' : final ? 'final-holdout.json' : 'v3bench.json';
     await writeFile(new URL('../evidence/' + output, import.meta.url), JSON.stringify(report, null, 2) + '\n');
