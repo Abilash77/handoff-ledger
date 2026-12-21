@@ -171,11 +171,46 @@ async function journey() {
     !get('#warning').hidden && frame.contentWindow.localStorage.getItem('handoff-demo-v2') === 'concurrent',
     'Damaged storage must remain intact'
   );
+  const win = frame.contentWindow;
+  const workspace = { version: 2, items: [], audit: [], settings: { monitor: false, staleDays: 7 } };
+  const hash = await win.crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(workspace)));
+  const digest = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  page('backup');
+  function pickBackup(checksum) {
+    const transfer = new win.DataTransfer();
+    transfer.items.add(
+      new win.File([JSON.stringify({ schema: 3, workspace, digest: checksum })], 'synthetic.json')
+    );
+    get('#restore-file').files = transfer.files;
+    get('#inspect').click();
+  }
+  async function until(predicate, error) {
+    for (let attempt = 0; attempt < 100; attempt++) {
+      if (predicate()) return;
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    throw Error(error);
+  }
+  pickBackup('wrong');
+  await until(
+    () => /integrity check failed/i.test(get('#notice').innerText),
+    'Missing invalid checksum warning'
+  );
+  check(win.localStorage.getItem('handoff-demo-v2') === 'concurrent', 'Bad checksum overwrote storage');
+  pickBackup(digest);
+  await until(() => doc().querySelector('dialog[open] #restore'), 'Valid backup did not open confirmation');
+  check(get('dialog').contains(doc().activeElement), 'Restore dialog did not receive focus');
+  check(win.localStorage.getItem('handoff-demo-v2') === 'concurrent', 'Inspection wrote before consent');
+  get('#restore').click();
+  const restored = JSON.parse(win.localStorage.getItem('handoff-demo-v2'));
+  check(!restored.items.length && restored.audit.at(-1)?.action === 'Restored', 'Restored snapshot missing');
+  check(get('#warning').hidden, 'Recovery warning persisted after restore');
   check(!audits.length, JSON.stringify(audits));
 }
 journey().then(
   () => {
-    result.textContent = 'PASS ' + seen.join(', ');
+    result.textContent =
+      'PASS ' + seen.join(', ') + (capture ? '' : ', checksum rejection and backup recovery');
   },
   (error) => {
     result.textContent = 'FAIL ' + error.message;

@@ -49,3 +49,7 @@ Score first attempts against original unit tests and three additional checks per
 Use one demonstration chain. Change the date of a reviewed prerequisite and show its acceptance and proof reset. Preview the same disruption without writing to the workspace. Compare the dependent's blocked status after a claim and after valid review. The distinctive evidence is how these safeguards work together across a chain of commitments. [Competitive discovery](../docs/product/discovery.md) · [Integrity tests](../integrity.test.mjs)
 
 Use the existing [paired pilot](../docs/pilot/README.md) and [CSV](../docs/pilot/results.csv). Enter two rows per participant code, one per workflow. Include timeouts and assistance. Share de-identified results only. Participant data is pending.
+
+## Backup recovery checked in Chrome
+
+At both 390 px and 1366 px the browser journey reached the damaged-storage state, rejected a bad checksum, preserved the stored value until explicit confirmation, moved focus into the restore dialog and restored a valid snapshot. It checked the resulting storage and recovery notice. [Browser output](backup-browser.txt) · [Assertions](../scripts/flow.js). This verifies the recovery path on the v3.1 application. Full keyboard-only and assistive-technology checks remain open.
