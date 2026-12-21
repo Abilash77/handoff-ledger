@@ -25,3 +25,5 @@ V3.1 integration ran under gpt-6.2-sol. No new controlled paired runs were measu
 [Final evidence review](../final-review.md) records the exact procedure for representative paired trials. The results remain pending.
 
 The subsequent [graph trial and keyboard check](../final-review.md#isolated-graph-trial-and-native-keyboard-check) used two isolated GPT-6.2 Sol agents at low and high effort. Both passed all 12,293 checks without logic corrections. This supports using low effort for that bounded task.
+
+The [restore preflight comparison](../final-review.md#model-and-effort) added one fixed-model effort comparison and one fixed-effort model comparison. GPT-6.2 Sol Medium, GPT-6.2 Sol High and GPT-6.3 Astra Medium each passed 544 fixtures on the first answer. Generation telemetry was unavailable. The independently authored judge holdout used GPT-6.2 Sol Medium and was frozen before scoring.

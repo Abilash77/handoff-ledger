@@ -1,0 +1,6 @@
+medium: 544/544 first-answer fixtures (29 valid inputs)
+high: 544/544 first-answer fixtures (29 valid inputs)
+astra: 544/544 first-answer fixtures (29 valid inputs)
+medium: accepted inputs median 0.0264 ms, p95 0.0355 ms per fixture (20 batch means)
+high: accepted inputs median 0.0245 ms, p95 0.0329 ms per fixture (20 batch means)
+astra: accepted inputs median 0.0254 ms, p95 0.0298 ms per fixture (20 batch means)

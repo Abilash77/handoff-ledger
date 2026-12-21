@@ -1,0 +1,1701 @@
+{
+  "synthetic": true,
+  "cases": 28,
+  "scenarioFamilies": 28,
+  "today": "2026-12-21",
+  "datasetSha256": "c023436e119b4f0be07afabfc463af02ce15ebedfb981e9bf2bf5a963956cf13",
+  "runtime": {
+    "node": "v20.11.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "byCategory": {
+    "commitment": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "accepted request": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "unassigned request": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "cancellation": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "partial cancellation": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 0
+    },
+    "completed status": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "informational status": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "indirect request": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "indirect need": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "tentative commitment": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "speculation": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "deadline correction": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "ownership correction": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "deliverable correction": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "ambiguous anaphora": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "resolved anaphora": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "owner conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "deadline conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "owner and deadline conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "resolved conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "relative deadline": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "separate active work": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "completed prerequisite": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "declined request": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "deadline withdrawn": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "deduplication": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "conditional plan": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "reopened deliverable": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    }
+  },
+  "results": {
+    "rulesOnly": {
+      "totals": {
+        "tp": 7,
+        "fp": 15,
+        "fn": 18,
+        "negativeThreads": 5,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.3182,
+      "recall": 0.28,
+      "f1": 0.2979,
+      "ownerAccuracy": 0.28,
+      "deadlineAccuracy": 0.24,
+      "ownerAccuracyOnMatches": 1,
+      "deadlineAccuracyOnMatches": 0.8571,
+      "conflictAccuracy": 0.8929,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 25
+      },
+      "falsePositiveRate": 0.4,
+      "performance": {
+        "observations": 224,
+        "medianMsPerThread": 0.0437,
+        "p95MsPerThread": 0.0929,
+        "timedLoopCpuMs": 15,
+        "processPeakRssKiB": 35940
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "judge-01",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-02",
+          "category": "accepted request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "check payout totals",
+              "owner": "Nikhil",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Check the payout totals",
+              "owner": "Nikhil",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-03",
+          "category": "unassigned request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-04",
+          "category": "cancellation",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-05",
+          "category": "partial cancellation",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-06",
+          "category": "completed status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-07",
+          "category": "informational status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-08",
+          "category": "indirect request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "add freight charges to margin report",
+              "owner": "Omar",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-09",
+          "category": "indirect need",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "incident summary",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-10",
+          "category": "tentative commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-11",
+          "category": "speculation",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Sell through distributors. Do you think they'd like our packaging",
+              "owner": "someday we",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-12",
+          "category": "deadline correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "update warehouse map",
+              "owner": "Pia",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the warehouse map",
+              "owner": "Pia",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-13",
+          "category": "ownership correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "publish returns guide",
+              "owner": "Luis",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Publish the returns guide",
+              "owner": "Jana",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-14",
+          "category": "deliverable correction",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "store launch SMS",
+              "owner": "Kim",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Write the store launch email",
+              "owner": "Kim",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Write the store launch SMS instead, same deadline",
+              "owner": "Kim",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-15",
+          "category": "ambiguous anaphora",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "refresh badge inventory",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "topic": "refresh visitor list",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Take that",
+              "owner": "Rui",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Confirm",
+              "owner": "Rui",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-16",
+          "category": "resolved anaphora",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "check sample invoices",
+              "owner": "Uma",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Check the sample invoices",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "title": "Do that",
+              "owner": "Uma",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-17",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "account migration checklist",
+              "owner": "",
+              "due": "2027-01-08",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-18",
+          "category": "deadline conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "security training slides",
+              "owner": "Ed",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-19",
+          "category": "owner and deadline conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "signage proof",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-20",
+          "category": "resolved conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "customer interview guide",
+              "owner": "Jo",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-21",
+          "category": "relative deadline",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "upload partner logos",
+              "owner": "Ana",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Upload the partner logos",
+              "owner": "Ana",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-22",
+          "category": "separate active work",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "reconcile December receipts",
+              "owner": "Micah",
+              "due": "2027-01-04",
+              "conflict": false
+            },
+            {
+              "topic": "January budget template",
+              "owner": "Aya",
+              "due": "2027-01-06",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Reconcile the December receipts",
+              "owner": "Micah",
+              "due": "2027-01-04",
+              "conflict": false
+            },
+            {
+              "title": "Send the January budget template",
+              "owner": "Aya",
+              "due": "2027-01-06",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-23",
+          "category": "completed prerequisite",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-24",
+          "category": "declined request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Make a list of booth volunteers",
+              "owner": "Morgan",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-25",
+          "category": "deadline withdrawn",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "audit seat licenses",
+              "owner": "Gia",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Audit our seat licenses",
+              "owner": "Gia",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-26",
+          "category": "deduplication",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "refresh call routing chart",
+              "owner": "Ben",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Refresh the call routing chart",
+              "owner": "Ben",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-27",
+          "category": "conditional plan",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pick up sample labels",
+              "owner": "Raj",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Pick up the sample labels by noon . I'm penciling it in now",
+              "owner": "Raj",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-28",
+          "category": "reopened deliverable",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "update SKU mapping sheet",
+              "owner": "Eve",
+              "due": "2027-01-07",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        }
+      ]
+    },
+    "existingHybrid": {
+      "totals": {
+        "tp": 7,
+        "fp": 16,
+        "fn": 18,
+        "negativeThreads": 5,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.3043,
+      "recall": 0.28,
+      "f1": 0.2917,
+      "ownerAccuracy": 0.28,
+      "deadlineAccuracy": 0.24,
+      "ownerAccuracyOnMatches": 1,
+      "deadlineAccuracyOnMatches": 0.8571,
+      "conflictAccuracy": 0.8929,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 25
+      },
+      "falsePositiveRate": 0.4,
+      "performance": {
+        "observations": 224,
+        "medianMsPerThread": 0.0506,
+        "p95MsPerThread": 0.0905,
+        "timedLoopCpuMs": 15,
+        "processPeakRssKiB": 35972
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "judge-01",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-02",
+          "category": "accepted request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "check payout totals",
+              "owner": "Nikhil",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Check the payout totals",
+              "owner": "Nikhil",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-03",
+          "category": "unassigned request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-04",
+          "category": "cancellation",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-05",
+          "category": "partial cancellation",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-06",
+          "category": "completed status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-07",
+          "category": "informational status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-08",
+          "category": "indirect request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "add freight charges to margin report",
+              "owner": "Omar",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-09",
+          "category": "indirect need",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "incident summary",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-10",
+          "category": "tentative commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-11",
+          "category": "speculation",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Sell through distributors. Do you think they'd like our packaging",
+              "owner": "someday we",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-12",
+          "category": "deadline correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "update warehouse map",
+              "owner": "Pia",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the warehouse map",
+              "owner": "Pia",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-13",
+          "category": "ownership correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "publish returns guide",
+              "owner": "Luis",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Publish the returns guide",
+              "owner": "Jana",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-14",
+          "category": "deliverable correction",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "store launch SMS",
+              "owner": "Kim",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Write the store launch email",
+              "owner": "Kim",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Write the store launch SMS instead, same deadline",
+              "owner": "Kim",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-15",
+          "category": "ambiguous anaphora",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "refresh badge inventory",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "topic": "refresh visitor list",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Take that",
+              "owner": "Rui",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Confirm",
+              "owner": "Rui",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-16",
+          "category": "resolved anaphora",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "check sample invoices",
+              "owner": "Uma",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Check the sample invoices",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "title": "Do that",
+              "owner": "Uma",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-17",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "account migration checklist",
+              "owner": "",
+              "due": "2027-01-08",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-18",
+          "category": "deadline conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "security training slides",
+              "owner": "Ed",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-19",
+          "category": "owner and deadline conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "signage proof",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-20",
+          "category": "resolved conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "customer interview guide",
+              "owner": "Jo",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-21",
+          "category": "relative deadline",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "upload partner logos",
+              "owner": "Ana",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Upload the partner logos",
+              "owner": "Ana",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-22",
+          "category": "separate active work",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "reconcile December receipts",
+              "owner": "Micah",
+              "due": "2027-01-04",
+              "conflict": false
+            },
+            {
+              "topic": "January budget template",
+              "owner": "Aya",
+              "due": "2027-01-06",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Reconcile the December receipts",
+              "owner": "Micah",
+              "due": "2027-01-04",
+              "conflict": false
+            },
+            {
+              "title": "Send the January budget template",
+              "owner": "Aya",
+              "due": "2027-01-06",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-23",
+          "category": "completed prerequisite",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-24",
+          "category": "declined request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Make a list of booth volunteers",
+              "owner": "Morgan",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-25",
+          "category": "deadline withdrawn",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "audit seat licenses",
+              "owner": "Gia",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Audit our seat licenses",
+              "owner": "Gia",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-26",
+          "category": "deduplication",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "refresh call routing chart",
+              "owner": "Ben",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Refresh the call routing chart",
+              "owner": "Ben",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "For the record, put me down for the call routing chart refresh",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-27",
+          "category": "conditional plan",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pick up sample labels",
+              "owner": "Raj",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Pick up the sample labels by noon . I'm penciling it in now",
+              "owner": "Raj",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-28",
+          "category": "reopened deliverable",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "update SKU mapping sheet",
+              "owner": "Eve",
+              "due": "2027-01-07",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        }
+      ]
+    },
+    "improvedLocal": {
+      "totals": {
+        "tp": 8,
+        "fp": 19,
+        "fn": 17,
+        "negativeThreads": 5,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.2963,
+      "recall": 0.32,
+      "f1": 0.3077,
+      "ownerAccuracy": 0.28,
+      "deadlineAccuracy": 0.24,
+      "ownerAccuracyOnMatches": 0.875,
+      "deadlineAccuracyOnMatches": 0.75,
+      "conflictAccuracy": 0.8929,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 25
+      },
+      "falsePositiveRate": 0.4,
+      "performance": {
+        "observations": 224,
+        "medianMsPerThread": 0.1586,
+        "p95MsPerThread": 0.317,
+        "timedLoopCpuMs": 31,
+        "processPeakRssKiB": 37880
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "judge-01",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-02",
+          "category": "accepted request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "check payout totals",
+              "owner": "Nikhil",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Check the payout totals",
+              "owner": "Nikhil",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-03",
+          "category": "unassigned request",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-04",
+          "category": "cancellation",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-05",
+          "category": "partial cancellation",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "onboarding packet",
+              "owner": "Jules",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Assemble the onboarding packet",
+              "owner": "Jules",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-06",
+          "category": "completed status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-07",
+          "category": "informational status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "judge-08",
+          "category": "indirect request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "add freight charges to margin report",
+              "owner": "Omar",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-09",
+          "category": "indirect need",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "incident summary",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-10",
+          "category": "tentative commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-11",
+          "category": "speculation",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Sell through distributors",
+              "owner": "someday we",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-12",
+          "category": "deadline correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "update warehouse map",
+              "owner": "Pia",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the warehouse map",
+              "owner": "Pia",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-13",
+          "category": "ownership correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "publish returns guide",
+              "owner": "Luis",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Publish the returns guide",
+              "owner": "Jana",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Handle the name wrong",
+              "owner": "Mo",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Handle the returns guide, still",
+              "owner": "Luis",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-14",
+          "category": "deliverable correction",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "store launch SMS",
+              "owner": "Kim",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Write the store launch email",
+              "owner": "Kim",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Write the store launch SMS instead, same deadline",
+              "owner": "Kim",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-15",
+          "category": "ambiguous anaphora",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "refresh badge inventory",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "topic": "refresh visitor list",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Take that",
+              "owner": "Rui",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Confirm",
+              "owner": "Rui",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-16",
+          "category": "resolved anaphora",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "check sample invoices",
+              "owner": "Uma",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Check the sample invoices",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "title": "Check the sample invoices",
+              "owner": "Uma",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-17",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "account migration checklist",
+              "owner": "",
+              "due": "2027-01-08",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Handle the account migration checklist",
+              "owner": "Dante",
+              "due": "2027-01-08",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-18",
+          "category": "deadline conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "security training slides",
+              "owner": "Ed",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-19",
+          "category": "owner and deadline conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "signage proof",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-20",
+          "category": "resolved conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "customer interview guide",
+              "owner": "Jo",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "judge-21",
+          "category": "relative deadline",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "upload partner logos",
+              "owner": "Ana",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Upload the partner logos",
+              "owner": "Ana",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-22",
+          "category": "separate active work",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "reconcile December receipts",
+              "owner": "Micah",
+              "due": "2027-01-04",
+              "conflict": false
+            },
+            {
+              "topic": "January budget template",
+              "owner": "Aya",
+              "due": "2027-01-06",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Reconcile the December receipts",
+              "owner": "Micah",
+              "due": "2027-01-04",
+              "conflict": false
+            },
+            {
+              "title": "Send the January budget template",
+              "owner": "Aya",
+              "due": "2027-01-06",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-23",
+          "category": "completed prerequisite",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "judge-24",
+          "category": "declined request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Make a list of booth volunteers",
+              "owner": "Morgan",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-25",
+          "category": "deadline withdrawn",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "audit seat licenses",
+              "owner": "Gia",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Audit our seat licenses",
+              "owner": "Gia",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-26",
+          "category": "deduplication",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "refresh call routing chart",
+              "owner": "Ben",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Refresh the call routing chart",
+              "owner": "Ben",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-27",
+          "category": "conditional plan",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "pick up sample labels",
+              "owner": "Raj",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Pick up the sample labels by noon",
+              "owner": "Raj",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "judge-28",
+          "category": "reopened deliverable",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "update SKU mapping sheet",
+              "owner": "Eve",
+              "due": "2027-01-07",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the SKU mapping sheet again",
+              "owner": "",
+              "due": "2027-01-07",
+              "conflict": false
+            },
+            {
+              "title": "Reopen it",
+              "owner": "Eve",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

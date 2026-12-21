@@ -67,3 +67,49 @@ The lower effort sufficed for this bounded graph task. Both approaches use topol
 [Native Chrome keyboard check](../scripts/keyboard.py) on the offline v3.1 HTML exercised Tab and Enter through Evidence and Backups, verified visible focus, and checked that Escape closed the restore dialog and returned focus. The test assigned a synthetic backup programmatically. The first harness attempt did not activate Enter and was corrected to issue a native keydown with carriage-return text. [Result](keyboard.txt). A full keyboard-only upload and screen-reader assessment remain open.
 
 Internal assessment **83/100**. Lifecycle 24, Codex 22, model 15, craft 14, originality 8. The additional point reflects a first-attempt controlled engineering trial. The pilot and official eligibility and rules are still pending.
+
+## Independent judge checks
+
+Evidence checkpoint after v3.1.0. The released application and Pages artifact are unchanged.
+
+### Extraction
+
+A separate Codex agent using GPT-6.2 Sol Medium authored 28 synthetic conversations before seeing the extractor or prior score reports. Fixtures and annotations were frozen at `62ee7b1` before the first scoring run. They contain 25 active commitments, three contradiction threads and five threads with no active commitments. Reproduce with `node eval/v3.mjs --judge`. [Frozen cases](../eval/judge-holdout.mjs) · [Raw and per-case results](judge-holdout.json)
+
+| Metric | Rules only | Original hybrid | v3.1 |
+| --- | ---: | ---: | ---: |
+| F1, original literal matcher | 29.79% | 29.17% | 30.77% |
+| F1, determiner sensitivity pass | 68.09% | 66.67% | 69.23% |
+| Precision / recall, literal | 31.82% / 28% | 30.43% / 28% | 29.63% / 32% |
+| Exact owner / deadline, literal | 28% / 24% | 28% / 24% | 28% / 24% |
+| Negative threads with an extra proposal | 2 / 5 | 2 / 5 | 2 / 5 |
+| Contradictions detected | 0 / 3 | 0 / 3 | 0 / 3 |
+| p95 per thread, local Node run | 0.0929 ms | 0.0905 ms | 0.3170 ms |
+
+The original matcher counts a title containing “check the payout totals” as a miss when the label says “check payout totals”. The post-hoc sensitivity pass ignores five determiners for all arms and keeps every other rule fixed. It leaves the frozen cases and original report intact. Reproduce with `node eval/v3.mjs --judge --ignore-determiners`. The remaining errors include indirect requests with no suggestion, rejected assignments that remain proposed, and corrected dates that are lost. All three contradictions were missed. The earlier 18-thread holdout and 224-thread development set are separate results and were retained. Review source notes and resolve omissions and disputed terms manually.
+
+### Model and effort
+
+Three isolated Codex runs received the same instruction. They received neither the test harness nor the other responses. The first answers were formatting-normalized for replay. The task is a preflight design exercise and its code does not ship in the app.
+
+> Controlled engineering trial. No tools, no discussion. Return only JavaScript function prepareRestore(snapshot, json) implementing safe restore preflight for a browser ledger. snapshot is {raw:string|null,currentMode:'demo'|'personal'}. json is untrusted text. Parse JSON, demand exactly keys schema,mode,items, schema numeric 1, mode matches currentMode, items an array at most 250, each entry exactly keys id and deps where id is a string 1..64 characters matching [A-Za-z0-9_-] and deps is array of unique existing IDs with no self-links or cycles. Reject duplicate IDs. On any invalid input throw Error. On success output {expectedRaw:snapshot.raw, encoded:JSON.stringify(parsed)}, with no writes, mutations or external dependencies. Preserve the original ordering of valid arrays. Return the function in your final response.
+
+| Model and effort | First-answer correctness | Corrections | Run median / p95 |
+| --- | ---: | ---: | ---: |
+| GPT-6.2 Sol Medium | 544 / 544 | 0 | 0.0264 / 0.0355 ms |
+| GPT-6.2 Sol High | 544 / 544 | 0 | 0.0245 / 0.0329 ms |
+| GPT-6.3 Astra Medium | 544 / 544 | 0 | 0.0254 / 0.0298 ms |
+
+The fixtures include all 512 directed three-node graphs, a 250-node boundary and malformed input. A graph-peeling oracle checks cycle handling independently of the candidates' DFS solutions. Timings summarize 20 batch means for accepted inputs, excluding four warm-up rounds, with model order rotated. They measure function execution and do not establish a generation speed or cost advantage. Generation latency and tokens were unavailable. Sol Medium sufficed here. The earlier low/high graph comparison remains separate evidence. [Harness](../scripts/restore-trial.mjs) · [Captured results](restore-trial.txt)
+
+### Keyboard, review and restore
+
+Chrome DevTools sent native Tab, Enter, Space and Escape to a disposable profile at 390 and 1366 px. The offline release passed source evidence entry, separate reviewer approval, restore cancel and confirm, and focus return. The accessibility tree exposed names and roles for eight checked controls and the confirmation dialog. Cancel preserved approval. The successful checksum-verified restore reset all prior approvals. The synthetic file was attached programmatically, and no screen-reader speech or native file picker was assessed. [Test script](../scripts/keyboard.py) · [Captured checks](keyboard-ax.txt)
+
+### Lifecycle and differentiation
+
+Understand and Test used a blind synthetic author to prevent iteration on the final fixture. Plan and Review used executable acceptance rules and two fixed model comparisons to assess cost-of-effort fit and surface actual extraction limits. Document corrected v3.1 claims to describe the deterministic extractor and included both holdout failures and the new reproduction commands. Ship keeps the unchanged [v3.1.0 release](https://github.com/Abilash77/handoff-ledger/releases/tag/v3.1.0) and the [Pages demo](https://abilash77.github.io/handoff-ledger/?v=3.1.0). Automate adds read-only holdout replay and model-trial assertions to CI. The underlying implementation and the eight-stage trace remain inspectable above.
+
+For a judge walkthrough, compare three decisions on the same chain. Enter a claim and observe the prerequisite remains blocked. Record a separate evidence review and observe the release. Simulate proof loss to see the downstream impact without writing to the workspace. The distinctive value is protection against stale acceptance and premature release at the same time. The paired pilot remains the next test of real-world utility. [Demo](../submission/demo-script.md) · [Pilot](../docs/pilot/README.md)
+
+The updated internal assessment is **85/100**. [Rubric and remaining deductions](../submission/rubric.md)

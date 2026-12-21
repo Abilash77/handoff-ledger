@@ -20,6 +20,32 @@ I voluntarily agree to try two handoff workflows with fictional data. The facili
 
 ## Measurement and reporting
 
+### Paste-ready participant packets
+
+Show the same packet text in both workflows. Keep the evidence excerpt and facilitator key hidden until identification ends. Use fictional data in a fresh workspace.
+
+**A**
+
+```text
+Maya: I'll deliver the launch pricing sheet by 2026-09-09.
+Ravi: I'll publish the launch page by 2026-09-11 after Maya's pricing sheet clears review.
+Team: Someone will finish mobile layout by 2026-09-10.
+Nina: I'm cancelling my launch FAQ task.
+```
+
+**B**
+
+```text
+Leo: I'll deliver the onboarding checklist by 2026-09-09.
+Sara: I'll send the welcome pack by 2026-09-11 after Leo's checklist clears review.
+Team: Someone will finish the account walkthrough by 2026-09-10.
+Omar: I'm cancelling my kickoff FAQ task.
+```
+
+Report the launch or welcome-pack decision in both workflows as `May start: yes/no`, followed by one sentence of reasoning. Enter two rows per anonymous participant and note timeouts in the existing CSV.
+
+### Timing and scoring
+
 Start identification timing when the packet opens and stop at the submitted list. Start review timing with the review excerpt visible and stop at the recorded gate decision. Record wall-clock seconds, interruptions and assistance. Cap identification at 150 seconds and review at 90 seconds per workflow, flag timeouts and score completed answers. Count missed active items out of three, incorrect owner assignments among identified items including invented names, extra items, and premature releases out of one. Keep the raw outcomes for paired comparisons. Record a usability issue with the step, observed behavior, assistance and consequence.
 
 After each workflow ask for overall satisfaction and confidence in the release decision on a 1–5 scale from very low to very high. Ask “Which step slowed you down?”, “What could lead you to make a wrong decision?”, and “What would you change first?”

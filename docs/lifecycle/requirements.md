@@ -4,6 +4,8 @@ Checked 20 December 2026. The [submission form supplied by the entrant](https://
 
 ## Organizer confirmation
 
+The public page was rechecked for challenge stage names, deadline and submission details. It confirms the program audience and prizes. It still does not establish the eight contest stages or the entrant-specific deadline. The public reader could not retrieve the supplied Google Form. Confirm actual eligibility, deadline and time zone, exact labels, required links and AI disclosures from the invitation or signed-in form.
+
 [GeeksforGeeks' program description and FAQ](https://www.geeksforgeeks.org/build-with-codex) identify GeeksforGeeks as the organizer of a month-long competition with a ₹6 lakh prize pool and ₹3 lakh first prize. The invitation-only program targets working software professionals with at least one year of full-time experience. It requires no previous AI experience. Selected applicants receive invitations by email.
 
 The page describes five checkpoints in a 90-minute workshop and explains how to earn the certificate. It does not establish the contest's stage names, cutoff, grading weights or whether workshop attendance or certification is a condition of prize eligibility. The entrant's eligibility remains unverified.

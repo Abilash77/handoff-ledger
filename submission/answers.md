@@ -12,7 +12,7 @@ When the owner, deliverable or due date changes, agreement to the earlier terms 
 
 ## Solution and differentiation
 
-The Inbox uses an offline classifier and deterministic rules to suggest commitments. A coordinator checks the source and approves the suggestions. The ledger records acceptance of current terms and requires fresh acceptance after material changes. A dependency can clear after a human reviews the claimed evidence and records an acceptance decision with a rationale. Follow-ups surface missing decisions and the Timeline records the sequence. The What-If Simulator traces downstream risk and shows corrective actions while preserving actual decisions. Structured workspace backups include integrity checks. The product hypothesis is that connecting these steps in one workspace reduces coordination work. [Product discovery](../docs/product/discovery.md)
+The v3.1 Inbox proposes commitments using offline context rules. A coordinator checks the source and approves the suggestions. The ledger records acceptance of current terms and requires fresh acceptance after material changes. A dependency can clear after a human reviews the claimed evidence and records a reason for approval. The What-If Simulator previews downstream risk without editing the ledger. Follow-ups surface missing decisions and the Timeline records the sequence. The pilot will test whether this workflow reduces coordination work. [Product discovery](../docs/product/discovery.md)
 
 ## How Codex was used
 
@@ -27,3 +27,5 @@ The v3.1 checkout uses Node.js 20 or later. Run `npm ci`, `npm test`, `npm run c
 The synthetic demo follows Maya's pricing sheet, Ravi's dependent launch page and a mobile layout task awaiting an owner. Check the demo script for the review sequence. The workflow and regression checks provide engineering evidence. User adoption, coordination time savings and real-world extraction reliability remain to be evaluated. A timed, counterbalanced paired pilot is prepared for 5–10 consenting participants. [Pilot protocol](../docs/pilot/README.md) [One-minute demo](demo-script.md) · [Product discovery](../docs/product/discovery.md)
 
 A separate frozen 18-thread synthetic holdout measured 96.77% F1 and 66.67% contradiction precision with v3.1. The sample is small. Read the [final evidence review](../evidence/final-review.md) for the observed errors and the separate development benchmark.
+
+A later blind 28-thread synthetic check measured 30.77% F1 under literal topic matching and 69.23% when disregarding common determiners. It missed all three contradictions. Use suggestions as a review aid. No participant outcomes are available. The Codex restore preflight trial passed 544 fixtures per configuration across two models and two effort settings. [Latest evidence](../evidence/final-review.md#independent-judge-checks)

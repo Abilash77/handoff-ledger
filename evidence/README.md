@@ -2,6 +2,8 @@
 
 [Final evidence review, holdout results and model trial instructions](final-review.md)
 
+[Latest judge checks](final-review.md#independent-judge-checks) compare three restore preflight configurations, record a harder independent extractor benchmark and verify the keyboard review and restore path. The v3.1 code is unchanged.
+
 Start with [the v3 iteration](v3.md), [conversation benchmark](v3bench.md), [pilot protocol](../docs/pilot/README.md) and [current rubric](../submission/rubric.md). The material below preserves the v2 record.
 
 **Can Ravi safely publish the launch page?** A local classifier proposes promises, a person reviews each suggestion, and the dependency graph keeps the launch blocked until the required proof is accepted. Changing the agreement reopens work.

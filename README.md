@@ -38,7 +38,7 @@ The [development log](evidence/benchmarks/README.md) preserves a 40% F1 transfer
 
 ```mermaid
 flowchart LR
-  A[Text and notes] --> B[Local classifier and rules]
+  A[Text and notes] --> B[Local context rules]
   B --> C[Editable source review]
   C --> D[Accepted terms]
   D --> E[Evidence claim]

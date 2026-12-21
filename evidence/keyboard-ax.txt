@@ -1,0 +1,2 @@
+PASS 390px offline. Keyboard claim, review, cancel and restore. Named Chrome AX controls and dialog. Valid checksum; approvals reset on restore. Synthetic file assigned programmatically.
+PASS 1366px offline. Keyboard claim, review, cancel and restore. Named Chrome AX controls and dialog. Valid checksum; approvals reset on restore. Synthetic file assigned programmatically.
