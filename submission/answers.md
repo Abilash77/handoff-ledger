@@ -16,7 +16,7 @@ The Inbox uses an offline classifier and deterministic rules to suggest commitme
 
 ## How Codex was used
 
-Codex helped define acceptance criteria, implement the workflow, diagnose stale acceptance and replay it across historical revisions. Separate Codex runs authored independent synthetic examples and reviewed the implementation. The final check reached 96.15% candidate detection F1 on 40 synthetic lines. The rules-only baseline tied that score. The running application extracts locally with no remote inference API or account. [Codex Evidence Pack](../evidence/README.md) · [Project instructions](../AGENTS.md)
+Codex helped define acceptance criteria, implement the workflow, diagnose stale acceptance and replay it across historical revisions. Separate Codex runs authored independent synthetic examples and reviewed the implementation. The earlier v2 check tied rules at 96.15% F1 on 40 synthetic lines. On 224 harder synthetic conversations v3 scored 69.09% F1, versus 68% for rules and 66.67% for the old hybrid. V3 detects more candidates but also requires more filtering. [Benchmark](../evidence/v3bench.md) The running application extracts locally with no remote inference API or account. [Codex Evidence Pack](../evidence/README.md) · [Project instructions](../AGENTS.md)
 
 ## Runnable artifact
 
