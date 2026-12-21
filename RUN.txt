@@ -1,4 +1,4 @@
-Handoff Ledger 2.0.0
+Handoff Ledger 3.0.0
 
 Open Handoff-Ledger.html in Chrome. No installation or account is needed.
 Select Demo workspace, Try the demo, Extract commitments and Approve selected.

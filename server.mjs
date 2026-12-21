@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const files = new Map([
-  ...['extract', 'ledger', 'graph'].map((name) => [
+  ...['extract', 'ledger', 'graph', 'context', 'integrity'].map((name) => [
     '/' + name + '.mjs',
     [name + '.mjs', 'text/javascript; charset=utf-8'],
   ]),

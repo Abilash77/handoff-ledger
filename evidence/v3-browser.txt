@@ -1,0 +1,14 @@
+
+> handoff-ledger@3.0.0 browser
+> node scripts/browser-check.mjs && node scripts/journey.mjs && node scripts/replay.mjs
+
+Browser smoke check passed: localhost
+Browser smoke check passed: standalone HTML
+390px PASS overview, simulator, backup, transparency, commitments, risks, inbox, graph, evidence, timeline, automation
+1366px PASS overview, simulator, backup, transparency, commitments, risks, inbox, graph, evidence, timeline, automation
+390px captured inbox
+1366px captured graph
+cff1e957b6111b79ce3ce8212479a7a0818b8d23 reproduced the expected failure
+INTERACTION_FAIL: changed deadline cancels acceptance
+49f18f93a92a55332bbe10f18a7d87ba9019821c passed the same check
+Interaction check passed: mobile and desktop width, filters, creation, proof gate, revised deadlines, draft privacy, history, reload and damaged storage.

@@ -21,7 +21,7 @@ def package():
     evidence = DIST / 'Codex-Evidence-Pack.zip'
     standalone = DIST / 'Handoff-Ledger.html'
     names = ['RUN.txt', 'index.html', 'app.mjs', 'core.mjs', 'extract.mjs',
-             'graph.mjs', 'ledger.mjs', 'server.mjs', 'style.css']
+             'graph.mjs', 'ledger.mjs', 'server.mjs', 'style.css','context.mjs','integrity.mjs']
     with ZipFile(runtime, 'w') as archive:
         for name in sorted(names + [standalone.name]):
             data = (DIST / name).read_bytes()

@@ -14,6 +14,8 @@ import {
   validateItem,
 } from './ledger.mjs';
 import { extract } from './extract.mjs';
+import { improved } from './context.mjs';
+import { simulate, digestOf, restoreSnapshot } from './integrity.mjs';
 
 const $ = (id) => document.getElementById(id);
 const uid = () => crypto.randomUUID();
@@ -118,8 +120,11 @@ const pages = {
   risks: 'Risk intelligence',
   timeline: 'Timeline',
   automation: 'Automation',
+  simulator: 'What-if simulator',
+  backup: 'Backups',
+  transparency: 'Evaluation',
 };
-const marks = ['◫', '↓', '≡', '⑂', '✓', '!', '◷', '↻'];
+const marks = ['◫', '↓', '≡', '⑂', '✓', '!', '◷', '↻', '∆', '↥', '◎'];
 function demo() {
   const result = migrate(seed());
   result.audit = [];
@@ -163,6 +168,19 @@ function storageWarning() {
     'Storage unavailable, changed elsewhere or unreadable. This session is temporary. Export before refreshing. Saved data remains untouched.';
 }
 function save(next) {
+  for (const x of next.items) {
+    const prior = byId(x.id);
+    if (prior && JSON.stringify(x) === JSON.stringify(prior)) continue;
+    x.revision = (prior?.revision || 0) + 1;
+    record(
+      next,
+      x,
+      'Version ' + x.revision,
+      [x.owner || 'Unassigned', x.due || 'Undated', x.deliverable, x.status, x.decision, x.evidence].join(
+        ' · '
+      )
+    );
+  }
   assertWorkspace(next);
   if (!protectedData) {
     try {
@@ -234,7 +252,7 @@ function render() {
   };
   $('mode').replaceChildren(switcher, badge(mode === 'demo' ? 'Synthetic data' : 'Local only', 'mint'));
   const actions = [
-    button('Export', () => download(db, 'handoff-' + mode + '-' + day())),
+    button('Export', exportBackup),
     button('+ New commitment', () => edit(), 'primary', 'new'),
   ];
   if (mode === 'demo')
@@ -271,6 +289,9 @@ function render() {
     risks: () => list(true),
     timeline,
     automation,
+    simulator,
+    backup,
+    transparency,
   })[page]();
 }
 const add = (...nodes) => $('view').append(...nodes);
@@ -529,7 +550,7 @@ function inbox() {
     if (new Blob([text.value]).size > 49152 || text.value.split(/\r\n?|\n/).length > 500)
       throw Error('Use up to 500 lines and 48 KiB per batch.');
     const started = performance.now();
-    const found = extract(text.value, date.value);
+    const found = improved(text.value, date.value);
     if (found.length > 100)
       throw Error('More than 100 suggestions. Split the conversation into smaller batches.');
     batch = { text: text.value, date: date.value, name, elapsed: (performance.now() - started).toFixed(1) };
@@ -540,8 +561,14 @@ function inbox() {
       owner: c.owner,
       due: c.due,
       unresolved: c.dependency,
-      source: { name, line: c.line, quote: c.quote, confidence: c.confidence, reason: c.reason },
-      include: c.confidence !== 'Low' || !c.owner,
+      source: {
+        name,
+        line: c.line,
+        quote: c.quote,
+        confidence: c.confidence,
+        reason: (c.conflict ? 'Contradiction · ' : '') + c.reason,
+      },
+      include: !c.conflict && (c.confidence !== 'Low' || !c.owner),
     }));
     for (const x of drafts) {
       if (!x.unresolved) continue;
@@ -1027,6 +1054,158 @@ function evidence() {
     if (r.verified) right.append(button('Inspect downstream impact →', () => go('graph', x.id)));
   }
   add(box('pair', left, right));
+}
+function simulator() {
+  add(muted('Private preview only. No changes are written to your workspace.'));
+  if (!db.items.length) return add(muted('Add a commitment first.'));
+  const pick = select(
+    opt(db.items),
+    db.items.slice().sort((a, b) => analysis(b).impact.length - analysis(a).impact.length)[0].id,
+    'sim-item'
+  );
+  const what = select(
+    [
+      ['slip', 'Deadline slips'],
+      ['reject', 'Commitment rejected'],
+      ['proof', 'Evidence invalidated'],
+      ['owner', 'Owner unavailable'],
+      ['failure', 'Dependency fails'],
+    ],
+    'slip',
+    'scenario'
+  );
+  const days = input('7', 'number');
+  days.min = 1;
+  days.max = 365;
+  const out = box('panel');
+  out.id = 'preview';
+  function run() {
+    days.disabled = what.value !== 'slip';
+    out.replaceChildren();
+    const result = simulate(db.items, pick.value, what.value, day(), days.disabled ? 7 : Number(days.value));
+    out.append(eyebrow('Scenario · ' + (result.rows.length - 1) + ' downstream'), title(result.action));
+    for (const x of result.rows)
+      out.append(
+        box(
+          'row',
+          box('grow', el('strong', '', x.title), muted((x.due || 'No date') + ' · ' + x.risks.join(' · '))),
+          badge(x.was + ' → ' + x.now, x.now === 'Blocked' ? 'red' : 'mint'),
+          x.late ? badge('Reschedule', 'red') : null
+        )
+      );
+  }
+  add(
+    box(
+      'panel',
+      field('Commitment', pick),
+      box('pair', field('What changes?', what), field('Days delayed', days)),
+      button('Simulate', run, 'primary', 'simulate')
+    ),
+    out
+  );
+  pick.onchange = what.onchange = () => {
+    days.disabled = what.value !== 'slip';
+    out.replaceChildren(muted('Run the revised scenario.'));
+  };
+  days.oninput = () => out.replaceChildren();
+  run();
+}
+async function exportBackup() {
+  const workspace = structuredClone(db),
+    name = 'handoff-' + mode + '-' + day();
+  download({ schema: 3, workspace, digest: await digestOf(workspace) }, name);
+}
+function backup() {
+  const file = input('', 'file', 'restore-file');
+  file.accept = '.json';
+  add(
+    box(
+      'panel',
+      title('Restore a workspace'),
+      muted(
+        'Export your current workspace first. Restore replaces this workspace, resets approvals and discards pending suggestions. Use trusted backups only. A checksum cannot authenticate the author.'
+      ),
+      field('Backup JSON · up to 8 MiB', file),
+      button(
+        'Review backup',
+        async () => {
+          const f = file.files[0],
+            original = db;
+          if (!f || f.size > 8388608) throw Error('Select a JSON backup up to 8 MiB.');
+          const data = JSON.parse(await f.text()),
+            next = await restoreSnapshot(data);
+          if (!file.isConnected || db !== original) return;
+          showDialog(
+            'Replace ' + mode + ' workspace?',
+            muted(
+              next.items.length +
+                ' records · ' +
+                (data.schema === 3 ? 'Checksum matched' : 'Legacy export without checksum')
+            ),
+            button(
+              'Replace workspace',
+              () => {
+                if (localStorage.getItem(keys[mode]) !== raw)
+                  throw Error('Workspace changed. Reload before restoring.');
+                const encoded = JSON.stringify(next);
+                localStorage.setItem(keys[mode], encoded);
+                raw = encoded;
+                protectedData = temporaryEdits = false;
+                storageWarning();
+                db = next;
+                drafts = [];
+                batch = null;
+                $('modal').close();
+                go('overview');
+                notify('Restored. All imported approvals require a new review.');
+              },
+              'primary',
+              'restore'
+            )
+          );
+        },
+        'primary',
+        'inspect'
+      )
+    )
+  );
+  const attached = db.items.filter((x) => x.evidence.startsWith('File · '));
+  if (attached.length) {
+    const pick = select(opt(attached)),
+      proof = input('', 'file');
+    add(
+      box(
+        'panel',
+        title('Check file integrity'),
+        field('Record', pick),
+        field('Original file', proof),
+        button('Compare fingerprint', async () => {
+          if (!proof.files.length) throw Error('Select the original file.');
+          const actual = await fileProof(proof.files[0]);
+          const match = actual.slice(-64) === byId(pick.value).evidence.slice(-64);
+          notify(match ? 'File bytes match.' : 'Different file. Review the claim again.', !match);
+        })
+      )
+    );
+  }
+}
+function transparency() {
+  add(
+    box(
+      'panel',
+      title('How decisions are made'),
+      muted(
+        'An offline classifier and language rules propose work. You decide what to add. A separate named reviewer and clear prerequisites are required for verification. Names are self-reported.'
+      ),
+      title('Synthetic evaluation'),
+      muted(
+        'V2 scored 96.15% F1 on 40 synthetic lines, tied with rules alone. On 224 harder synthetic conversations, context extraction scored 69.09% F1 versus 68% rules and 66.67% hybrid. Review every proposal. These are software tests, not user outcomes.'
+      ),
+      muted(
+        'See the evidence pack for all benchmark runs and remaining errors. Monitoring operates only while open.'
+      )
+    )
+  );
 }
 function timeline() {
   add(muted('Latest activity first. Expand a commitment’s history by filtering below.'));

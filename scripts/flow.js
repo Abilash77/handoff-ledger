@@ -53,6 +53,17 @@ async function journey() {
     }
   }
   await inspect('overview');
+  page('simulator');
+  for (const type of ['owner', 'reject', 'failure', 'slip', 'proof']) {
+    set('#scenario', type);
+    get('#simulate').click();
+    check(get('#preview').innerText.includes('Blocked'), 'Expected downstream impact');
+  }
+  await inspect('simulator');
+  page('backup');
+  await inspect('backup');
+  page('transparency');
+  await inspect('transparency');
   page('commitments');
   await inspect('commitments');
   page('risks');
