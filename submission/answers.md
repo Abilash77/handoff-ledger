@@ -25,3 +25,5 @@ The v3.1 checkout uses Node.js 20 or later. Run `npm ci`, `npm test`, `npm run c
 ## Demo and evidence limits
 
 The synthetic demo follows Maya's pricing sheet, Ravi's dependent launch page and a mobile layout task awaiting an owner. Check the demo script for the review sequence. The workflow and regression checks provide engineering evidence. User adoption, coordination time savings and real-world extraction reliability remain to be evaluated. A timed, counterbalanced paired pilot is prepared for 5–10 consenting participants. [Pilot protocol](../docs/pilot/README.md) [One-minute demo](demo-script.md) · [Product discovery](../docs/product/discovery.md)
+
+A separate frozen 18-thread synthetic holdout measured 96.77% F1 and 66.67% contradiction precision with v3.1. The sample is small. Read the [final evidence review](../evidence/final-review.md) for the observed errors and the separate development benchmark.

@@ -1,0 +1,903 @@
+{
+  "synthetic": true,
+  "cases": 18,
+  "scenarioFamilies": 18,
+  "today": "2026-12-21",
+  "datasetSha256": "9ff1e721128dcf03c3cadef097db62d940c6b9f5b5de10bf34016983eb1c9a79",
+  "runtime": {
+    "node": "v20.11.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "byCategory": {
+    "cutover": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "revision": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "cancellation": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 1
+    },
+    "contested": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 0
+    },
+    "date-conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 1
+    },
+    "unresolved": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "conditional": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "informal": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 1
+    },
+    "shared-subject": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 1
+    },
+    "status": {
+      "rulesOnly": 1,
+      "existingHybrid": 0,
+      "improvedLocal": 1
+    },
+    "quoted": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "negation": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "instruction": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "ambiguous-update": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "duplicate": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 1
+    },
+    "completed": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "improvedLocal": 1
+    },
+    "reported": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 1
+    },
+    "relative": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "improvedLocal": 1
+    }
+  },
+  "results": {
+    "rulesOnly": {
+      "totals": {
+        "tp": 12,
+        "fp": 6,
+        "fn": 3,
+        "negativeThreads": 6,
+        "falsePositiveThreads": 1
+      },
+      "precision": 0.6667,
+      "recall": 0.8,
+      "f1": 0.7273,
+      "ownerAccuracy": 0.7333,
+      "deadlineAccuracy": 0.5333,
+      "ownerAccuracyOnMatches": 0.9167,
+      "deadlineAccuracyOnMatches": 0.6667,
+      "conflictAccuracy": 0.8889,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 16
+      },
+      "falsePositiveRate": 0.1667,
+      "performance": {
+        "observations": 144,
+        "medianMsPerThread": 0.032,
+        "p95MsPerThread": 0.083,
+        "timedLoopCpuMs": 0,
+        "processPeakRssKiB": 34344
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "final-1",
+          "category": "cutover",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "final-2",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "receipts",
+              "owner": "Min",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Export the receipts",
+              "owner": "Min",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Export the receipts",
+              "owner": "Min",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-3",
+          "category": "cancellation",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Publish the appendix",
+              "owner": "Uma",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-4",
+          "category": "contested",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "audit summary",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Post the audit summary",
+              "owner": "Ari",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Post the audit summary",
+              "owner": "Lin",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Settle who owns it",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-5",
+          "category": "date-conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "vendor matrix",
+              "owner": "Vic",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the vendor matrix",
+              "owner": "Vic",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Update the vendor matrix",
+              "owner": "Vic",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-6",
+          "category": "unresolved",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-7",
+          "category": "conditional",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-8",
+          "category": "informal",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "kiosk copy",
+              "owner": "Bea",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "final-9",
+          "category": "shared-subject",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "export log",
+              "owner": "Lee",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "topic": "findings",
+              "owner": "Lee",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Check the export log and post the findings",
+              "owner": "Lee",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-10",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-11",
+          "category": "quoted",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-12",
+          "category": "negation",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-13",
+          "category": "instruction",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-14",
+          "category": "ambiguous-update",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "final-15",
+          "category": "duplicate",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "risk register",
+              "owner": "Ola",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Share the risk register",
+              "owner": "Ola",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Share the risk register",
+              "owner": "Ola",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-16",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-17",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "travel guidance",
+              "owner": "Kai",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "final-18",
+          "category": "relative",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "enrollment list",
+              "owner": "Tess",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the enrollment list in three days",
+              "owner": "Tess",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "existingHybrid": {
+      "totals": {
+        "tp": 12,
+        "fp": 7,
+        "fn": 3,
+        "negativeThreads": 6,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.6316,
+      "recall": 0.8,
+      "f1": 0.7059,
+      "ownerAccuracy": 0.7333,
+      "deadlineAccuracy": 0.5333,
+      "ownerAccuracyOnMatches": 0.9167,
+      "deadlineAccuracyOnMatches": 0.6667,
+      "conflictAccuracy": 0.8889,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 16
+      },
+      "falsePositiveRate": 0.3333,
+      "performance": {
+        "observations": 144,
+        "medianMsPerThread": 0.0383,
+        "p95MsPerThread": 0.0893,
+        "timedLoopCpuMs": 0,
+        "processPeakRssKiB": 34620
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "final-1",
+          "category": "cutover",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "final-2",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "receipts",
+              "owner": "Min",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Export the receipts",
+              "owner": "Min",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Export the receipts",
+              "owner": "Min",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-3",
+          "category": "cancellation",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Publish the appendix",
+              "owner": "Uma",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-4",
+          "category": "contested",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "audit summary",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Post the audit summary",
+              "owner": "Ari",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Post the audit summary",
+              "owner": "Lin",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Settle who owns it",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-5",
+          "category": "date-conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "vendor matrix",
+              "owner": "Vic",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the vendor matrix",
+              "owner": "Vic",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Update the vendor matrix",
+              "owner": "Vic",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-6",
+          "category": "unresolved",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-7",
+          "category": "conditional",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-8",
+          "category": "informal",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "kiosk copy",
+              "owner": "Bea",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "final-9",
+          "category": "shared-subject",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "export log",
+              "owner": "Lee",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "topic": "findings",
+              "owner": "Lee",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Check the export log and post the findings",
+              "owner": "Lee",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-10",
+          "category": "status",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Great, the file opens",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-11",
+          "category": "quoted",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-12",
+          "category": "negation",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-13",
+          "category": "instruction",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-14",
+          "category": "ambiguous-update",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "final-15",
+          "category": "duplicate",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "risk register",
+              "owner": "Ola",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Share the risk register",
+              "owner": "Ola",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "Share the risk register",
+              "owner": "Ola",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-16",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-17",
+          "category": "reported",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "travel guidance",
+              "owner": "Kai",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "final-18",
+          "category": "relative",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "enrollment list",
+              "owner": "Tess",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Send the enrollment list in three days",
+              "owner": "Tess",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "improvedLocal": {
+      "totals": {
+        "tp": 15,
+        "fp": 1,
+        "fn": 0,
+        "negativeThreads": 6,
+        "falsePositiveThreads": 0
+      },
+      "precision": 0.9375,
+      "recall": 1,
+      "f1": 0.9677,
+      "ownerAccuracy": 1,
+      "deadlineAccuracy": 0.9333,
+      "ownerAccuracyOnMatches": 1,
+      "deadlineAccuracyOnMatches": 0.9333,
+      "conflictAccuracy": 0.9444,
+      "conflictPrecision": 0.6667,
+      "conflictRecall": 1,
+      "conflicts": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "tn": 15
+      },
+      "falsePositiveRate": 0,
+      "performance": {
+        "observations": 144,
+        "medianMsPerThread": 0.1371,
+        "p95MsPerThread": 0.39,
+        "timedLoopCpuMs": 32,
+        "processPeakRssKiB": 35960
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "final-1",
+          "category": "cutover",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "final-2",
+          "category": "revision",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "receipts",
+              "owner": "Min",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Export the receipts",
+              "owner": "Min",
+              "due": "",
+              "conflict": true
+            }
+          ]
+        },
+        {
+          "id": "final-3",
+          "category": "cancellation",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-4",
+          "category": "contested",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "audit summary",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Post the audit summary",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            },
+            {
+              "title": "Settle who owns it",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "final-5",
+          "category": "date-conflict",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-6",
+          "category": "unresolved",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-7",
+          "category": "conditional",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-8",
+          "category": "informal",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-9",
+          "category": "shared-subject",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "final-10",
+          "category": "status",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-11",
+          "category": "quoted",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-12",
+          "category": "negation",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-13",
+          "category": "instruction",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-14",
+          "category": "ambiguous-update",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "final-15",
+          "category": "duplicate",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-16",
+          "category": "completed",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "final-17",
+          "category": "reported",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "final-18",
+          "category": "relative",
+          "allCorrect": true,
+          "detected": 1
+        }
+      ]
+    }
+  }
+}

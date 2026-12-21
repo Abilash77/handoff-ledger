@@ -1,0 +1,51 @@
+# Final evidence review · v3.1.0
+
+Product code remains at `0071ddc`. Evidence additions sit above the release tag.
+
+## Frozen holdout
+
+[18 new synthetic threads](../eval/final-holdout.mjs) with 15 labeled commitments and two contradiction threads were frozen at `6e7d202` before scoring. The evaluator knew the product behavior. These are fresh cases for the unchanged extractor, with no label or implementation changes after scoring. The sample is small and manually authored. [Raw cases and metrics](final-holdout.json)
+
+| Metric | Rules | Original hybrid | v3.1 |
+| --- | ---: | ---: | ---: |
+| Precision | 66.67% | 63.16% | 93.75% |
+| Recall | 80.00% | 80.00% | 100% |
+| F1 | 72.73% | 70.59% | 96.77% |
+| Owner exact | 73.33% | 73.33% | 100% |
+| Deadline exact | 53.33% | 53.33% | 93.33% |
+| Contradiction precision / recall | — / 0% | — / 0% | 66.67% / 100% |
+| p95 local time per thread | 0.083 ms | 0.089 ms | 0.390 ms |
+
+Reproduce with `node eval/v3.mjs --final`. One explicit correction cleared a valid deadline and triggered a false contradiction. One coordination request returned an extra candidate. This does not supersede the harder [224-thread development result](v3.md).
+
+## Eight-stage trace
+
+| Stage (provisional label) | Inspectable work and outcome |
+| --- | --- |
+| Understand | `dd32206` compared six concepts. [Discovery](../docs/product/discovery.md) records the originality hypothesis and interview plan. |
+| Plan | `0b09a28` defined acceptance and trust boundaries. [Release decisions](../docs/decisions/release.md) explain offline operation. |
+| Build | `ebf02da` integrated the review flow. `53ad83e` added five read-only scenarios and recovery. |
+| Test | `4f497c6` exercised the complete browser journey. `3836127` preserved early transfer failure. `6e7d202` froze the new holdout. |
+| Review | `72496ea` corrected invisible proof and stale links. `0071ddc` reduced false contradictions and preserved contested fields for review. |
+| Document | `8f4c530` supplied paired pilot material. [Model ledger](model-usage/ledger.md) attributes actual settings and capabilities. |
+| Ship | [Tagged v3.1.0 release](https://github.com/Abilash77/handoff-ledger/releases/tag/v3.1.0) and [live Pages](https://abilash77.github.io/handoff-ledger/?v=3.1.0) share the tested HTML. |
+| Automate | [Final CI](https://github.com/Abilash77/handoff-ledger/actions/runs/50749023232) ran historical replay, evaluation, tests, browser checks and packaging. |
+
+The entrant supplied objectives and release authorization. Codex performed analysis, implementation, review and verification as documented in the [model ledger](model-usage/ledger.md). Rechecking the [organizer page](https://www.geeksforgeeks.org/build-with-codex) and [form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) left exact stage labels, signed-in prompts and the personal deadline unverified.
+
+## Controlled trial instructions
+
+Create four fresh Codex chats from a clean checkout of v3.1.0. Select GPT-6.2 Sol in each. For each task run one chat at medium and one at high. Give each chat exactly the task text below plus the shared instruction. Use separate worktrees or ask for a patch in chat. Run each arm once and retain the entire first answer before providing feedback.
+
+Shared instruction: “Use the named files from tag v3.1.0. Return a minimal patch plus one regression test. Keep the app offline and preserve existing behavior. Do not publish. Report elapsed turn time and token counts only if exposed.”
+
+- Extraction trial: “In context.mjs, handle explicit corrections such as ‘Changed plan: I will export the receipts Friday’ after the same owner promised Tuesday. Preserve unresolved disagreements between different speakers and preserve the exact source quote.”
+- State trial: “In integrity.mjs, validate the simulator delay only for the deadline scenario. Keep what-if analysis immutable, preserve all transitively impacted commitments, and reject invalid dates for a deadline slip.”
+
+Score first attempts against original unit tests and three additional checks per task. Extraction checks named correction, contested ownership and quote fidelity. State checks ignored delay for owner loss, invalid slip date message and no mutation of input. Record task, model, effort, initial checks passed, final checks passed, edits after feedback, actual turn wall time and tokens if shown. Use identical checks for both arms. The existing [low/medium trial](v3.md) covered a small predicate. No new paired model results are claimed. This turn used GPT-6.2 Sol. Its exact effort was unavailable here.
+
+## Originality and pilot
+
+Use one demonstration chain. Change the date of a reviewed prerequisite and show its acceptance and proof reset. Preview the same disruption without writing to the workspace. Compare the dependent's blocked status after a claim and after valid review. The distinctive evidence is how these safeguards work together across a chain of commitments. [Competitive discovery](../docs/product/discovery.md) · [Integrity tests](../integrity.test.mjs)
+
+Use the existing [paired pilot](../docs/pilot/README.md) and [CSV](../docs/pilot/results.csv). Enter two rows per participant code, one per workflow. Include timeouts and assistance. Share de-identified results only. Participant data is pending.

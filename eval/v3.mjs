@@ -2,11 +2,15 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {rows, today} from './v3-challenge.mjs';
+const final = process.argv.includes('--final');
+const {rows, today} = await import(final ? './final-holdout.mjs' : './v3-challenge.mjs');
 
 const modes = ['rulesOnly', 'existingHybrid', 'improvedLocal'];
 const datasetSha256 = createHash('sha256').update(JSON.stringify(rows)).digest('hex');
-if (datasetSha256 !== 'dd0e76cb6fde1299e12be06e52e0c66ab0bee9668a0686ef239ff2b1f2f59721') {
+if (final && datasetSha256 !== '9ff1e721128dcf03c3cadef097db62d940c6b9f5b5de10bf34016983eb1c9a79') {
+  throw new Error('Frozen final holdout changed.');
+}
+if (!final && datasetSha256 !== 'dd0e76cb6fde1299e12be06e52e0c66ab0bee9668a0686ef239ff2b1f2f59721') {
   throw new Error('Frozen v3 challenge data differs from the preregistered snapshot.');
 }
 const round = value => Number(value.toFixed(4));
@@ -123,7 +127,7 @@ if (modes.includes(arm)) {
   console.log(JSON.stringify(await evaluate(arm)));
 } else {
   const results = Object.fromEntries(modes.map(name => {
-    const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), name], {encoding: 'utf8'});
+    const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), name, ...(final ? ['--final'] : [])], {encoding: 'utf8'});
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(`${name} failed\n${result.stderr}`);
     return [name, JSON.parse(result.stdout)];
@@ -151,7 +155,7 @@ if (modes.includes(arm)) {
   }));
   console.log(JSON.stringify(summary, null, 2));
   if (process.argv.includes('--save')) {
-    await writeFile(new URL('../evidence/v3bench.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
+    await writeFile(new URL(final ? '../evidence/final-holdout.json' : '../evidence/v3bench.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
   }
   if (process.argv.includes('--check')) {
     const baseline = results.improvedLocal;

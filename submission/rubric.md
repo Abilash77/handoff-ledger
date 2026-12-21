@@ -23,3 +23,17 @@ The provisional internal estimate is **82 / 100**.
 | P1 | Reasoning configuration evidence | Model discipline, Codex fit | Run equivalent isolated tasks with exposed settings, compare verified correctness and correction counts, and record available timing and usage. |
 | P1 | Official stage and capability traceability | Lifecycle, Codex fit | Confirm signed-in stage labels, map real artifacts and commits, and record failure, correction and human contribution where available. |
 | P2 | Keyboard, mobile and assistive technology | Craft | Verify keyboard focus and mobile overflow, then document boundaries of actual accessibility testing. |
+
+## Final evidence review
+
+The estimate stays **82/100**. These deductions are internal allocations, with no claim about organizer scoring granularity.
+
+| Unclaimed | Evidence needed |
+| --- | --- |
+| Lifecycle · 6 | 2 for official stage and artifact requirements, 2 for observed pilot outcomes and 2 for a verified iteration responding to those outcomes. |
+| Codex fit · 3 | 2 for a reproducible Codex diagnosis of an observed user problem followed by verified improvement, 1 for a controlled capability comparison with measurable benefit. |
+| Model discipline · 6 | 4 for two representative matched trials and 2 for recorded effort decisions, corrections and actual timing or available usage. |
+| Engineering · 1 | Observed keyboard and assistive-technology completion of the review and restore workflows. |
+| Originality · 2 | Evidence that the combined confirmation, review and simulator workflow improves a real decision compared with the user's current process. |
+
+[Final holdout, execution instructions and lifecycle trace](../evidence/final-review.md). The existing live and offline release checks are complete. The pilot, official confirmation and paired trials remain open.
