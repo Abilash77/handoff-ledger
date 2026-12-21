@@ -1,0 +1,156 @@
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {rows, today} from './v3-challenge.mjs';
+
+const modes = ['rulesOnly', 'existingHybrid', 'improvedLocal'];
+const datasetSha256 = createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+if (datasetSha256 !== 'dd0e76cb6fde1299e12be06e52e0c66ab0bee9668a0686ef239ff2b1f2f59721') {
+  throw new Error('Frozen v3 challenge data differs from the preregistered snapshot.');
+}
+const round = value => Number(value.toFixed(4));
+const ratio = (count, denominator) => denominator ? round(count / denominator) : null;
+const topicText = text => String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const includesTopic = (candidate, topic) => (
+  ` ${topicText(candidate.title)} `.includes(` ${topicText(topic)} `)
+);
+
+// Match each returned candidate once, using topic alone. A merged candidate
+// cannot get credit for multiple promises. No owner or deadline affects pairing.
+function match(expected, actual) {
+  const observed = actual.map(() => -1);
+  function assign(gold, visited) {
+    for (const [index, candidate] of actual.entries()) {
+      if (visited.has(index) || !includesTopic(candidate, expected[gold].topic)) continue;
+      visited.add(index);
+      if (observed[index] === -1 || assign(observed[index], visited)) {
+        observed[index] = gold;
+        return true;
+      }
+    }
+    return false;
+  }
+  expected.forEach((_, index) => assign(index, new Set()));
+  return observed;
+}
+
+async function evaluate(mode) {
+  const {extract} = await import('../extract.mjs');
+  const extractArm = mode === 'improvedLocal'
+    ? (await import('../context.mjs')).improved
+    : (text, date) => extract(text, date, mode === 'existingHybrid');
+  const totals = {tp: 0, fp: 0, fn: 0, negativeThreads: 0, falsePositiveThreads: 0};
+  const conflicts = {tp: 0, fp: 0, fn: 0, tn: 0};
+  const exact = {owner: 0, due: 0};
+  const cases = [];
+
+  for (const {id, category, text, expected} of rows) {
+    const raw = extractArm(text, today);
+    const actual = raw.map(candidate => ({
+      title: candidate.title,
+      owner: candidate.owner ?? '',
+      due: candidate.due ?? '',
+      conflict: candidate.conflict === true
+    }));
+    const pairs = match(expected, actual);
+    const tp = pairs.filter(gold => gold !== -1).length;
+    totals.tp += tp;
+    totals.fp += actual.length - tp;
+    totals.fn += expected.length - tp;
+    totals.negativeThreads += Number(!expected.length);
+    totals.falsePositiveThreads += Number(!expected.length && !!actual.length);
+    const expectedConflict = expected.some(candidate => candidate.conflict);
+    const actualConflict = actual.some(candidate => candidate.conflict);
+    conflicts[expectedConflict ? (actualConflict ? 'tp' : 'fn') : (actualConflict ? 'fp' : 'tn')]++;
+
+    const fields = {owner: 0, due: 0};
+    pairs.forEach((gold, index) => {
+      if (gold === -1) return;
+      for (const field of Object.keys(fields)) {
+        if (expected[gold][field] === actual[index][field]) fields[field]++;
+      }
+    });
+    for (const field of Object.keys(fields)) exact[field] += fields[field];
+    const allCorrect = tp === actual.length && tp === expected.length &&
+      fields.owner === tp && fields.due === tp && expectedConflict === actualConflict;
+    cases.push({id, category, allCorrect, detected: tp, ...(allCorrect ? {} : {expected, actual})});
+  }
+
+  const {tp, fp, fn, negativeThreads, falsePositiveThreads} = totals;
+  const samples = [];
+  for (const {text} of rows) extractArm(text, today);
+  const cpuStart = process.cpuUsage();
+  const runs = 8;
+  for (let run = 0; run < runs; run++) {
+    for (const {text} of rows) {
+      const start = performance.now();
+      extractArm(text, today);
+      samples.push(performance.now() - start);
+    }
+  }
+  const cpu = process.cpuUsage(cpuStart);
+  const sorted = samples.sort((a, b) => a - b);
+  const percentile = fraction => round(sorted[Math.ceil(fraction * sorted.length) - 1]);
+  return {
+    totals,
+    precision: ratio(tp, tp + fp),
+    recall: ratio(tp, tp + fn),
+    f1: ratio(2 * tp, 2 * tp + fp + fn),
+    ownerAccuracy: ratio(exact.owner, tp + fn),
+    deadlineAccuracy: ratio(exact.due, tp + fn),
+    ownerAccuracyOnMatches: ratio(exact.owner, tp),
+    deadlineAccuracyOnMatches: ratio(exact.due, tp),
+    conflictAccuracy: ratio(conflicts.tp + conflicts.tn, rows.length),
+    conflictPrecision: ratio(conflicts.tp, conflicts.tp + conflicts.fp),
+    conflictRecall: ratio(conflicts.tp, conflicts.tp + conflicts.fn),
+    conflicts,
+    falsePositiveRate: ratio(falsePositiveThreads, negativeThreads),
+    performance: {
+      observations: sorted.length,
+      medianMsPerThread: percentile(0.5),
+      p95MsPerThread: percentile(0.95),
+      timedLoopCpuMs: (cpu.user + cpu.system) / 1000,
+      processPeakRssKiB: process.resourceUsage().maxRSS
+    },
+    localApiCostUsd: 0,
+    cases
+  };
+}
+
+const arm = process.argv[2];
+if (modes.includes(arm)) {
+  console.log(JSON.stringify(await evaluate(arm)));
+} else {
+  const results = Object.fromEntries(modes.map(name => {
+    const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), name], {encoding: 'utf8'});
+    if (result.error) throw result.error;
+    if (result.status !== 0) throw new Error(`${name} failed\n${result.stderr}`);
+    return [name, JSON.parse(result.stdout)];
+  }));
+  const byCategory = {};
+  for (const name of modes) {
+    for (const {category, allCorrect} of results[name].cases) {
+      byCategory[category] ??= Object.fromEntries(modes.map(mode => [mode, 0]));
+      byCategory[category][name] += Number(allCorrect);
+    }
+  }
+  const report = {
+    synthetic: true,
+    cases: rows.length,
+    scenarioFamilies: Object.keys(byCategory).length,
+    today,
+    datasetSha256,
+    runtime: {node: process.version, platform: process.platform, arch: process.arch},
+    byCategory,
+    results
+  };
+  const summary = Object.fromEntries(modes.map(name => {
+    const {cases, ...scores} = results[name];
+    return [name, scores];
+  }));
+  console.log(JSON.stringify(summary, null, 2));
+  if (process.argv.includes('--save')) {
+    await writeFile(new URL('../evidence/v3bench.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
+  }
+}
