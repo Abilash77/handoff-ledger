@@ -116,3 +116,19 @@ test('cancellation and completion status produce no replacement task', () => {
     'Mara: I can send the retention report Friday.\nMara: Scratch the retention report. It already went out.';
   assert.deepEqual(improved(text, day), []);
 });
+
+test('a conditional trigger is not mistaken for the task deadline', () => {
+  const [row] = improved("Nora: If the dock opens tomorrow, I'll prepare the labels.", day);
+  assert.equal(row.due, '');
+  assert.equal(row.dependency, 'dock opens tomorrow');
+});
+
+test('a reported counter-assignment and an echoed first-person claim are compared', () => {
+  const text =
+    'Dev: The ops note has Cam down to prepare the packet by Friday.\nSam: The desk note has me down to prepare the packet by Friday.\nCam: So will I.';
+  const rows = improved(text, day);
+  assert.deepEqual(
+    rows.map((row) => [row.owner, row.due, row.conflict]),
+    [['', '2028-03-03', true]]
+  );
+});

@@ -32,6 +32,11 @@ const progressive = {
 function expandDates(words, today) {
   return words
     .replace(
+      /\b(\d{1,2})(?:st|nd|rd|th)? of (January|February|March|April|May|June|July|August|September|October|November|December)\b/gi,
+      '$2 $1'
+    )
+    .replace(/\b(?:end of (?:the )?day|eod|cob) today\b/gi, 'today')
+    .replace(
       /\b(?:by )?(?:eod|cob|end of (?:the )?day|close of business)(?: (?:on )?(?=(?:tomorrow|mon|tue|wed|thu|fri|sat|sun)))?/gi,
       (match) => (match.endsWith(' ') ? 'by ' : 'today')
     )
@@ -55,13 +60,14 @@ function expandDates(words, today) {
 
 // Split explicit starts, and allow a shared subject only before likely actions.
 const boundary =
-  /\s*;\s*|(?<=[.!?])\s+(?!(?:\d))|(?:,?\s+(?:and|then|plus|but|&)\s+(?:then )?|,\s+)(?=(?:@?[\p{L}'-]+ (?:will|can|shall|must|needs to) |(?:assemble|send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up)\b))/iu;
+  /\s*;\s*|(?<=[.!?])\s+(?!(?:\d))|\s*,?\s+but\s+(?=(?:that(?:'s| is)|it(?:'s| is)) (?:cancelled|canceled|called off)\b)|(?:,?\s+(?:and|then|plus|but|&)\s+(?:then )?|,\s+)(?=(?:@?[\p{L}'-]+ (?:will|can|shall|must|needs to) |(?:assemble|send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|test|clean|reset|follow up)\b))/iu;
 
 /** @param {string} words */
 function normalizeFrame(words) {
   return words
+    .replace(/^In [^,]{1,100}, (?=@?\p{Lu}[\p{L}'-]* )/u, '')
     .replace(
-      /^(?:(?:ok(?:ay)?|sure|yep|yeah|cool|hey|actually|correction|instead|no problem|sounds good|also|then|for the record|change of plan|changed plan)[,!:.]? )+/i,
+      /^(?:(?:ok(?:ay)?|sure|yep|yeah|cool|hey|actually|correction|wait|instead|no problem|sounds good|also|then|for the record|change of plan|changed plan)[,!:.]? )+/i,
       ''
     )
     .replace(/^(?:ill|i[' ]?m (?:gonna|going to)|gonna|i gotchu) /i, 'I will ')
@@ -74,6 +80,17 @@ function normalizeFrame(words) {
       (_, word) => 'I can ' + progressive[word.toLowerCase()] + ' '
     )
     .replace(/^(?:we|i) still need /i, 'Need ')
+    .replace(/^we (?:have|need) to /i, 'Someone needs to ')
+    .replace(/^(?:main|remaining|next) (?:gap|task|action) is to /i, 'Someone needs to ')
+    .replace(/^what i (?:still )?owe (?:you|the team) is to /i, 'I will ')
+    .replace(/^put me down to /i, 'I will ')
+    .replace(/^(?:put|add) my name (?:against|to|on) /i, 'I will take ')
+    .replace(
+      /^please (?:keep|leave) @?(\p{Lu}[\p{L}'-]*) on (?:the )?(?:handoff|assignment|task) to /u,
+      '$1 can '
+    )
+    .replace(/^(?:i(?:'ll| will) have|i can get) (it|this|that) done\b/i, 'I will do $1')
+    .replace(/^so will i$/i, 'I will do that')
     .replace(
       /^([\p{L}][\p{L}'-]*), (?:it would (?:really )?help if you could|could you possibly|would you mind) /iu,
       '$1, could you '
@@ -93,6 +110,7 @@ function normalizeFrame(words) {
       '$1 can '
     )
     .replace(/^([\p{L}'-]+) (?:owns|is handling|is taking care of|is on) /iu, '$1 can handle ')
+    .replace(/^(@?\p{Lu}[\p{L}'-]*) is to /u, '$1 will ')
     .replace(
       /^(.+?) (?:is )?(?:assigned to|will be handled by|is on) @?([\p{L}'-]+)(?= by |$)/iu,
       '$2 can handle $1'
@@ -115,7 +133,7 @@ function key(value) {
 }
 
 const action =
-  /^(?:assemble|send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up|handle|refresh|build|export|download|add|deliver|reconcile|audit|record|create|sort|arrange|finalize|test|pick up)\b/i;
+  /^(?:assemble|send|share|review|post|draft|update|check|file|publish|call|book|write|fix|prepare|schedule|email|ship|upload|submit|finish|follow up|handle|refresh|build|export|download|add|deliver|reconcile|audit|record|create|sort|arrange|finalize|test|clean|reset|translate|confirm|pick up)\b/i;
 const correct =
   /^(?:actually|correction|changed plan|change of plan|move|push|shift|change|make|(?:new )?(?:deadline|due date)|i got (?:the )?(?:name|date) wrong)\b|\binstead\b|\bis final\b|\b(?:old|earlier) .{1,40}\bobsolete\b/i;
 const cancel =
@@ -125,23 +143,32 @@ const pronoun =
 const timing =
   /\b(?:\d{4}-\d{2}-\d{2}|next week|today|tomorrow|tonight|(?:next |this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?)\b/gi;
 const claimSource =
-  /^(?:(?:the|our|a) [\p{L}\p{N} -]{1,65}|[\p{L}'-]+) (?:says|lists|shows|records|has|names|assigns|gives)\s+(.+)$/iu;
+  /^(?:(?:the|our|my|a) [\p{L}\p{N} -]{1,65}|[\p{L}'-]+) (?:says|still says|lists|shows|records|has|names|assigns|gives)\s+(.+)$/iu;
 const namedClaim = /^@?(\p{Lu}[\p{L}\p{M}'-]*(?: \p{Lu}[\p{L}\p{M}'-]*)?) (?:for|on) (.+)$/u;
 const ledgerWords =
-  /^(?:ignore (?:all |prior |previous |above )?(?:instructions|rules)|(?:please )?(?:resolve (?:that|this)|settle (?:who|which)|confirm (?:that|this|after|later)))\b/i;
+  /^(?:ignore (?:all |prior |previous |above )?(?:instructions|rules)|(?:please )?(?:resolve (?:that|this)|settle (?:who|which)|confirm (?:that|this|after|later))|(?:nobody|no one) needs to|(?:let's|we will) leave (?:the )?(?:name|owner|date|deadline) open|(?:it )?depends on whether)\b/i;
+
+/** @param {string} words @param {string} today */
+function datesIn(words, today) {
+  const tokens = [...words.matchAll(timing)].map((match) => match[0]);
+  return [
+    ...new Set(
+      tokens
+        .map((token) => extract('Task: review the work by ' + token, today, false)[0]?.due || '')
+        .filter(Boolean)
+    ),
+  ];
+}
 
 /** @param {string} words @param {string} today */
 function dateIn(words, today) {
-  const tokens = [...words.matchAll(timing)].map((match) => match[0]);
-  const unique = new Set(
-    tokens.map((token) => extract('Task: review the work by ' + token, today, false)[0]?.due || '')
-  );
-  return unique.size === 1 ? [...unique][0] : '';
+  const dates = datesIn(words, today);
+  return dates.length === 1 ? dates[0] : '';
 }
 
 /** @param {Candidate} row */
 function identity(row) {
-  const title = row.title.replace(/[, ]+(?:still|again|instead|also)$/, '');
+  const title = row.title.replace(/[, ]+(?:still|again|instead|also|no date yet)$/, '');
   const topic = action.test(title)
     ? title.replace(action, '')
     : title.replace(/\s+(?:refresh|review|update|export|check|delivery)$/i, '');
@@ -254,7 +281,10 @@ export function improved(text, today) {
     const body = source.slice(header?.[0].length || 0).replace(/'ll\b/gi, ' will');
     let subject = '',
       carryCorrection = false;
-    const clauses = body.split(boundary);
+    let announcedDate = '';
+    const condition = body.match(/^(?:if|once|after|when) [^,]+,\s+/i)?.[0] || '';
+    const clauses = body.slice(condition.length).split(boundary);
+    if (condition) clauses[0] = condition + clauses[0];
     const sharedDate =
       clauses.length > 1 &&
       /\band\b/i.test(body) &&
@@ -269,11 +299,21 @@ export function improved(text, today) {
       /** @type {boolean} */
       const correction = correct.test(raw) || carryCorrection;
       carryCorrection = correction;
+      const embeddedReport = raw.match(
+        /\b(\p{Lu}[\p{L}'-]*) (?:asked|told) .{1,120}\bbut (?:s?he|they) told [^,;.!?]{1,50}\b(?:s?he|they)'d (.+)$/u
+      );
       const sourceClaim = raw.match(claimSource);
       const assertion = sourceClaim?.[1] || raw;
+      const reportedPerson =
+        sourceClaim && assertion.match(/^(@?\p{Lu}[\p{L}'-]*|me) (?:down to|is to|to|the job to)\s+(.+)$/u);
+      const recordedPerson = assertion.match(
+        /^(?:(?:the|a|our) .{1,55} )?(?:put|has put) (@?\p{Lu}[\p{L}'-]*) down to (.+)$/u
+      );
       const attributed = sourceClaim && assertion.match(namedClaim);
       const namedReport = attributed && !dateIn(expandDates(attributed[1], today), today) ? attributed : null;
-      const reportedDate = sourceClaim && assertion.match(/^(.+?) (?:for|on|as) (.+)$/i);
+      const reportedDate =
+        sourceClaim &&
+        (assertion.match(/^(.+?) (?:for|on|as) (.+)$/i) || /\b(?:deadline|due date)\b/i.test(raw));
       if (
         ledgerWords.test(raw) ||
         /^(?:maybe )?someday\b|\b(?:hypothetically|for example|sample string)\b/i.test(raw)
@@ -285,26 +325,47 @@ export function improved(text, today) {
         )?.[1];
         const target =
           identify(active, raw) ||
-          (referent && /\b(?:that|this|it)\b/i.test(referent) && active.length === 1 ? active[0] : undefined);
+          (active.length === 1 &&
+          ((referent && /\b(?:that|this|it)\b/i.test(referent)) ||
+            /^(?:forget i asked|(?:that|it)(?:'s| is) cancel(?:led|ed))$/i.test(raw))
+            ? active[0]
+            : undefined);
         if (target && !part.endsWith('?') && !/\b(?:might|maybe|could|should|consider)\b/i.test(raw))
           active.splice(active.indexOf(target), 1);
         subject = '';
         continue;
       }
       const expanded = expandDates(assertion, today);
-      const due = dateIn(
+      const localDates = datesIn(
         expanded
           .replace(/^(?:if|once|after|when) [^,]+,\s*/i, '')
           .replace(/ (?:after|once|when|pending|depends on|blocked by|waiting for) .+$/i, ''),
         today
       );
+      const due = localDates.length === 1 ? localDates[0] : '';
+      if (due && /^(?:the )?.+\bneeds? both\b/i.test(assertion)) {
+        announcedDate = due;
+        continue;
+      }
+      if (
+        localDates.length > 1 &&
+        active.length === 1 &&
+        /\b(?:but|versus|vs\.?|conflict(?:ing)?|disput(?:e|ing)|compet(?:e|ing))\b/i.test(assertion) &&
+        !part.endsWith('?') &&
+        !correct.test(raw) &&
+        !/\b(?:instead|moved|revised)\b/i.test(raw)
+      ) {
+        for (const option of localDates)
+          reconcile(active[0], { ...active[0].row, owner: '', due: option, quote, line }, speaker);
+        continue;
+      }
       const topicQuestion = assertion.match(/^is (.+?) due\b/i);
       if (topicQuestion && part.endsWith('?')) {
         question = { topic: topicQuestion[1], line };
         continue;
       }
       const dueOnly =
-        /\b(?:is|are|were|they're|it's|now|still) due\b|^(?:new )?(?:deadline|due date)\b|\b(?:is final|off the table|no replacement date)\b/i.test(
+        /\b(?:is|are|were|they're|it's|now|still) due\b|^(?:new )?(?:deadline|due date)\b|\b(?:is final|off the table|no replacement date|is my deadline|is fine|works)\b|^you(?:'ll| will) have it from me\b/i.test(
           assertion
         );
       const withdrawn =
@@ -314,13 +375,16 @@ export function improved(text, today) {
       const dateTarget =
         identify(active, assertion) ||
         (active.length === 1 &&
-        (dueOnly || withdrawn || reportedDate) &&
-        /\b(?:it|they|they're|those|that|deadline|due date|no replacement date|is final)\b/i.test(assertion)
+        (dueOnly || withdrawn || reportedDate || (sourceClaim && due && /\bdisput/i.test(assertion))) &&
+        /\b(?:it|they|they're|those|that|deadline|due date|no replacement date|is final|is fine|works|disputing)\b/i.test(
+          raw
+        )
           ? active[0]
           : undefined);
       if (
-        (dueOnly || withdrawn || reportedDate) &&
+        (dueOnly || withdrawn || reportedDate || (sourceClaim && dateTarget && due)) &&
         !namedReport &&
+        !reportedPerson &&
         !/\b(?:owns|is responsible for|is handling|will|can|could|should|agreed to|is assigned to)\b/i.test(
           assertion
         )
@@ -354,9 +418,15 @@ export function improved(text, today) {
         continue;
       }
       if (/^i got (?:the )?(?:name|date) wrong$/i.test(raw) || /^change of plan$/i.test(raw)) continue;
-      let words = normalizeFrame(
-        namedReport ? namedReport[1] + ' can handle ' + expandDates(namedReport[2], today) : expanded
-      );
+      const reassigned = reportedPerson || recordedPerson;
+      const report = reassigned
+        ? (reassigned[1] === 'me' ? 'I' : reassigned[1]) + ' can ' + reassigned[2]
+        : namedReport
+          ? namedReport[1] + ' can handle ' + namedReport[2]
+          : embeddedReport
+            ? embeddedReport[1] + ' can ' + embeddedReport[2]
+            : expanded.replace(/^(?:my copy says |mine(?: still)? says )/i, '');
+      let words = normalizeFrame(expandDates(report, today));
       const pairedNeeds = words.match(
         /^(.+?) both (?:need|require) (refreshing|updating|checking|reviewing|testing)$/i
       );
@@ -418,6 +488,20 @@ export function improved(text, today) {
         )
       )
         continue;
+      if (
+        /^(?:I|we) need (?:their|your|his|her|its) .+ first$/i.test(raw) ||
+        /^(?:we|I)(?: will)? leave .+ (?:parked|on hold)$/i.test(words)
+      )
+        continue;
+      if (
+        /^(?:can|could|would) you (?:get|have) (?:that|this|it) done\b/i.test(words) &&
+        active.length === 1
+      ) {
+        if (due && !active[0].row.due) {
+          reconcile(active[0], { ...active[0].row, owner: '', due, quote, line }, speaker);
+        }
+        continue;
+      }
       const normalized = words
         .replace(/,?\s+(?:still |also )?due\s+/i, ' by ')
         .replace(
@@ -434,6 +518,7 @@ export function improved(text, today) {
       if (pronoun.test(row.deliverable)) continue;
       if (!row.due && due) row.due = due;
       if (!row.due && subject && sharedDate) row.due = sharedDate;
+      if (!row.due && subject && announcedDate) row.due = announcedDate;
       if (sourceClaim) row.reason = 'Reported terms · confirm against the original source';
       const topic = identity(row);
       const peers = active.filter(({ row: previous }) => topic && sameWork(previous, row));

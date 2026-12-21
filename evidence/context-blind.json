@@ -1,0 +1,2585 @@
+{
+  "synthetic": true,
+  "cases": 36,
+  "scenarioFamilies": 23,
+  "today": "2026-12-21",
+  "datasetSha256": "1446ccd73c6382b39732616715aa801c47df3eed358e6a0aab4c14006a09ed1f",
+  "matching": "contiguous topic tokens excluding common determiners",
+  "runtime": {
+    "node": "v20.11.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "byCategory": {
+    "commitment": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 2
+    },
+    "attribution": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "dependency": {
+      "rulesOnly": 2,
+      "existingHybrid": 2,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "correction": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "resolved reference": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "hesitation resolved": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "unknown date": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "unknown owner": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "multiple deliverables": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "scoped commitment": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "date confirmed later": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "owner conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "date conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "owner and date conflict": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "conflict and separate commitment": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "status only": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "unaccepted proposal": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    },
+    "cancelled": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "hypothetical": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "ambiguous reference": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "negated": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "update only": {
+      "rulesOnly": 1,
+      "existingHybrid": 1,
+      "v31": 1,
+      "improvedLocal": 1
+    },
+    "retracted request": {
+      "rulesOnly": 0,
+      "existingHybrid": 0,
+      "v31": 0,
+      "improvedLocal": 0
+    }
+  },
+  "results": {
+    "rulesOnly": {
+      "totals": {
+        "tp": 16,
+        "fp": 8,
+        "fn": 16,
+        "negativeThreads": 8,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.6667,
+      "recall": 0.5,
+      "f1": 0.5714,
+      "ownerAccuracy": 0.4063,
+      "deadlineAccuracy": 0.3125,
+      "ownerAccuracyOnMatches": 0.8125,
+      "deadlineAccuracyOnMatches": 0.625,
+      "conflictAccuracy": 0.7778,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 28
+      },
+      "falsePositiveRate": 0.25,
+      "performance": {
+        "observations": 288,
+        "medianMsPerThread": 0.0332,
+        "p95MsPerThread": 0.0612,
+        "timedLoopCpuMs": 46,
+        "processPeakRssKiB": 35032
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "CB-01",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "export the November refunds",
+              "owner": "Marco",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Export the November refunds",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Export the November refunds",
+              "owner": "Marco",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-02",
+          "category": "attribution",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "replace the bent shelf brackets",
+              "owner": "Tariq",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-03",
+          "category": "dependency",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-04",
+          "category": "correction",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-05",
+          "category": "correction",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "print the route cards",
+              "owner": "Frankie",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Print the route cards . Wait, the printer booking is . Put me down to print the route cards",
+              "owner": "Frankie",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-06",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "clean the demo tablets",
+              "owner": "Ravi",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Have that done",
+              "owner": "Ravi",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-07",
+          "category": "hesitation resolved",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "enter the east site forms",
+              "owner": "Nadia",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-08",
+          "category": "unknown date",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-09",
+          "category": "unknown owner",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "remove the expired visitor codes",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-10",
+          "category": "multiple deliverables",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "CB-11",
+          "category": "scoped commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-12",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "reissue the donation receipt",
+              "owner": "Marta",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Take that. You will have it from me",
+              "owner": "Marta",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-13",
+          "category": "attribution",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "approve the catering estimate",
+              "owner": "Mina",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-14",
+          "category": "dependency",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-15",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "inspect the damaged crates",
+              "owner": "Joelle",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-16",
+          "category": "multiple deliverables",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "update the menu prices",
+              "owner": "Kiran",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "test the receipt printer",
+              "owner": "Kiran",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "leave the register unlocked",
+              "owner": "Liv",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the menu prices and test the receipt printer",
+              "owner": "Kiran",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Leave the register unlocked for you",
+              "owner": "Liv",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-17",
+          "category": "date confirmed later",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "photograph the west entrance sign",
+              "owner": "Elsie",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Photograph the west entrance sign",
+              "owner": "Elsie",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Get that done",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-18",
+          "category": "correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "reserve the freight elevator",
+              "owner": "Wes",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-19",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-20",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "translate the bus stop notice into Somali",
+              "owner": "Keisha",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-21",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "sweep the storage bay",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Leave the name open until the supervisor confirms",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-22",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "post the footfall chart",
+              "owner": "Yasmin",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-23",
+          "category": "owner and date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "review the witness statements",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-24",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "submit the compost pickup request",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Submit the compost pickup request",
+              "owner": "Jun",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "I. We should have just one owner for that request",
+              "owner": "So",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-25",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "renew the staging permit",
+              "owner": "Neha",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-26",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "revise the audio guide script",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-27",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "restore the missing thumbnails",
+              "owner": "Andie",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Keep Andie on the handoff to restore the missing thumbnails. Ops has the deadline as",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-28",
+          "category": "conflict and separate commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "tape the loose floor mats",
+              "owner": "Anika",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "order the podium cable",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Tape the loose floor mats . The same list says Layla will order the podium cable",
+              "owner": "Anika",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-29",
+          "category": "status only",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-30",
+          "category": "unaccepted proposal",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Sketch another layout for the welcome table",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-31",
+          "category": "cancelled",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-32",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-33",
+          "category": "ambiguous reference",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-34",
+          "category": "negated",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-35",
+          "category": "update only",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-36",
+          "category": "retracted request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Duplicate the sign-in sheet before 's class",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "existingHybrid": {
+      "totals": {
+        "tp": 16,
+        "fp": 9,
+        "fn": 16,
+        "negativeThreads": 8,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.64,
+      "recall": 0.5,
+      "f1": 0.5614,
+      "ownerAccuracy": 0.4063,
+      "deadlineAccuracy": 0.3125,
+      "ownerAccuracyOnMatches": 0.8125,
+      "deadlineAccuracyOnMatches": 0.625,
+      "conflictAccuracy": 0.7778,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 28
+      },
+      "falsePositiveRate": 0.25,
+      "performance": {
+        "observations": 288,
+        "medianMsPerThread": 0.0388,
+        "p95MsPerThread": 0.0676,
+        "timedLoopCpuMs": 16,
+        "processPeakRssKiB": 35312
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "CB-01",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "export the November refunds",
+              "owner": "Marco",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Export the November refunds",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Export the November refunds",
+              "owner": "Marco",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-02",
+          "category": "attribution",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "replace the bent shelf brackets",
+              "owner": "Tariq",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-03",
+          "category": "dependency",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-04",
+          "category": "correction",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-05",
+          "category": "correction",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "print the route cards",
+              "owner": "Frankie",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Print the route cards . Wait, the printer booking is . Put me down to print the route cards",
+              "owner": "Frankie",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-06",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "clean the demo tablets",
+              "owner": "Ravi",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Have that done",
+              "owner": "Ravi",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-07",
+          "category": "hesitation resolved",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "enter the east site forms",
+              "owner": "Nadia",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Just the two from the east site",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-08",
+          "category": "unknown date",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-09",
+          "category": "unknown owner",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "remove the expired visitor codes",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-10",
+          "category": "multiple deliverables",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "CB-11",
+          "category": "scoped commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-12",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "reissue the donation receipt",
+              "owner": "Marta",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Take that. You will have it from me",
+              "owner": "Marta",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-13",
+          "category": "attribution",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "approve the catering estimate",
+              "owner": "Mina",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-14",
+          "category": "dependency",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-15",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "inspect the damaged crates",
+              "owner": "Joelle",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-16",
+          "category": "multiple deliverables",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "update the menu prices",
+              "owner": "Kiran",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "test the receipt printer",
+              "owner": "Kiran",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "leave the register unlocked",
+              "owner": "Liv",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the menu prices and test the receipt printer",
+              "owner": "Kiran",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Leave the register unlocked for you",
+              "owner": "Liv",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-17",
+          "category": "date confirmed later",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "photograph the west entrance sign",
+              "owner": "Elsie",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Photograph the west entrance sign",
+              "owner": "Elsie",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Get that done",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-18",
+          "category": "correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "reserve the freight elevator",
+              "owner": "Wes",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-19",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-20",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "translate the bus stop notice into Somali",
+              "owner": "Keisha",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-21",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "sweep the storage bay",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Leave the name open until the supervisor confirms",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-22",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "post the footfall chart",
+              "owner": "Yasmin",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-23",
+          "category": "owner and date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "review the witness statements",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-24",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "submit the compost pickup request",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Submit the compost pickup request",
+              "owner": "Jun",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "I. We should have just one owner for that request",
+              "owner": "So",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-25",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "renew the staging permit",
+              "owner": "Neha",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-26",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "revise the audio guide script",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-27",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "restore the missing thumbnails",
+              "owner": "Andie",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Keep Andie on the handoff to restore the missing thumbnails. Ops has the deadline as",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-28",
+          "category": "conflict and separate commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "tape the loose floor mats",
+              "owner": "Anika",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "order the podium cable",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Tape the loose floor mats . The same list says Layla will order the podium cable",
+              "owner": "Anika",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-29",
+          "category": "status only",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-30",
+          "category": "unaccepted proposal",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Sketch another layout for the welcome table",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-31",
+          "category": "cancelled",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-32",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-33",
+          "category": "ambiguous reference",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-34",
+          "category": "negated",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-35",
+          "category": "update only",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-36",
+          "category": "retracted request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Duplicate the sign-in sheet before 's class",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "v31": {
+      "totals": {
+        "tp": 20,
+        "fp": 13,
+        "fn": 12,
+        "negativeThreads": 8,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.6061,
+      "recall": 0.625,
+      "f1": 0.6154,
+      "ownerAccuracy": 0.4688,
+      "deadlineAccuracy": 0.4375,
+      "ownerAccuracyOnMatches": 0.75,
+      "deadlineAccuracyOnMatches": 0.7,
+      "conflictAccuracy": 0.7778,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 28
+      },
+      "falsePositiveRate": 0.25,
+      "performance": {
+        "observations": 288,
+        "medianMsPerThread": 0.1511,
+        "p95MsPerThread": 0.2831,
+        "timedLoopCpuMs": 62,
+        "processPeakRssKiB": 41164
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "CB-01",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "export the November refunds",
+              "owner": "Marco",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Export the November refunds",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Export the November refunds",
+              "owner": "Marco",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-02",
+          "category": "attribution",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "replace the bent shelf brackets",
+              "owner": "Tariq",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-03",
+          "category": "dependency",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "reconcile the credit memo totals",
+              "owner": "Mei",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Reconcile the credit memo totals",
+              "owner": "Mei",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-04",
+          "category": "correction",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-05",
+          "category": "correction",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "print the route cards",
+              "owner": "Frankie",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Print the route cards",
+              "owner": "Frankie",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-06",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "clean the demo tablets",
+              "owner": "Ravi",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Have that done",
+              "owner": "Ravi",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "title": "Leave the Wi-Fi idea parked",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-07",
+          "category": "hesitation resolved",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-08",
+          "category": "unknown date",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "request the meter readings",
+              "owner": "Milo",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Request the meter readings from facilities",
+              "owner": "Milo",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Their duty roster first",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-09",
+          "category": "unknown owner",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "remove the expired visitor codes",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-10",
+          "category": "multiple deliverables",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "CB-11",
+          "category": "scoped commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-12",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "reissue the donation receipt",
+              "owner": "Marta",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Reissue the donation receipt",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Reissue the donation receipt",
+              "owner": "Marta",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Have it from me",
+              "owner": "",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-13",
+          "category": "attribution",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "approve the catering estimate",
+              "owner": "Mina",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-14",
+          "category": "dependency",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-15",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "inspect the damaged crates",
+              "owner": "Joelle",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-16",
+          "category": "multiple deliverables",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "update the menu prices",
+              "owner": "Kiran",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "test the receipt printer",
+              "owner": "Kiran",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "leave the register unlocked",
+              "owner": "Liv",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the menu prices and test the receipt printer",
+              "owner": "Kiran",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Leave the register unlocked for you",
+              "owner": "Liv",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-17",
+          "category": "date confirmed later",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "photograph the west entrance sign",
+              "owner": "Elsie",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Photograph the west entrance sign",
+              "owner": "Elsie",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Get that done",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-18",
+          "category": "correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "reserve the freight elevator",
+              "owner": "Wes",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-19",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-20",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "translate the bus stop notice into Somali",
+              "owner": "Keisha",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-21",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "sweep the storage bay",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Leave the name open until the supervisor confirms",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-22",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "post the footfall chart",
+              "owner": "Yasmin",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Handle the weekly numbers",
+              "owner": "Yasmin",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-23",
+          "category": "owner and date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "review the witness statements",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-24",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "submit the compost pickup request",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Submit the compost pickup request",
+              "owner": "Jun",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "I",
+              "owner": "So",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-25",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "renew the staging permit",
+              "owner": "Neha",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Renew the staging permit",
+              "owner": "Neha",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-26",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "revise the audio guide script",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Revise the audio guide script, no date yet",
+              "owner": "Eli",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-27",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "restore the missing thumbnails",
+              "owner": "Andie",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Keep Andie on the handoff to restore the missing thumbnails",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-28",
+          "category": "conflict and separate commitment",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "tape the loose floor mats",
+              "owner": "Anika",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "order the podium cable",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Tape the loose floor mats",
+              "owner": "Anika",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-29",
+          "category": "status only",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-30",
+          "category": "unaccepted proposal",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Sketch another layout for the welcome table",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "title": "Start yet",
+              "owner": "Nobody",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-31",
+          "category": "cancelled",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-32",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-33",
+          "category": "ambiguous reference",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-34",
+          "category": "negated",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-35",
+          "category": "update only",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-36",
+          "category": "retracted request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Duplicate the sign-in sheet before 's class",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    },
+    "improvedLocal": {
+      "totals": {
+        "tp": 23,
+        "fp": 11,
+        "fn": 9,
+        "negativeThreads": 8,
+        "falsePositiveThreads": 2
+      },
+      "precision": 0.6765,
+      "recall": 0.7188,
+      "f1": 0.697,
+      "ownerAccuracy": 0.5313,
+      "deadlineAccuracy": 0.5,
+      "ownerAccuracyOnMatches": 0.7391,
+      "deadlineAccuracyOnMatches": 0.6957,
+      "conflictAccuracy": 0.7778,
+      "conflictPrecision": null,
+      "conflictRecall": 0,
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 28
+      },
+      "falsePositiveRate": 0.25,
+      "performance": {
+        "observations": 288,
+        "medianMsPerThread": 0.3069,
+        "p95MsPerThread": 0.5763,
+        "timedLoopCpuMs": 172,
+        "processPeakRssKiB": 43132
+      },
+      "localApiCostUsd": 0,
+      "cases": [
+        {
+          "id": "CB-01",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-02",
+          "category": "attribution",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "replace the bent shelf brackets",
+              "owner": "Tariq",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-03",
+          "category": "dependency",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "reconcile the credit memo totals",
+              "owner": "Mei",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Reconcile the credit memo totals",
+              "owner": "Mei",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-04",
+          "category": "correction",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-05",
+          "category": "correction",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "print the route cards",
+              "owner": "Frankie",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Print the route cards",
+              "owner": "Frankie",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-06",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "clean the demo tablets",
+              "owner": "Ravi",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Have that done",
+              "owner": "Ravi",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "title": "Leave the Wi-Fi idea parked",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-07",
+          "category": "hesitation resolved",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-08",
+          "category": "unknown date",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "request the meter readings",
+              "owner": "Milo",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Request the meter readings from facilities",
+              "owner": "Milo",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Their duty roster first",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-09",
+          "category": "unknown owner",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "remove the expired visitor codes",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-10",
+          "category": "multiple deliverables",
+          "allCorrect": true,
+          "detected": 2
+        },
+        {
+          "id": "CB-11",
+          "category": "scoped commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-12",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "reissue the donation receipt",
+              "owner": "Marta",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Reissue the donation receipt",
+              "owner": "Marta",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Have it from me",
+              "owner": "",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-13",
+          "category": "attribution",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "approve the catering estimate",
+              "owner": "Mina",
+              "due": "2026-12-29",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-14",
+          "category": "dependency",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-15",
+          "category": "commitment",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "inspect the damaged crates",
+              "owner": "Joelle",
+              "due": "2026-12-21",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-16",
+          "category": "multiple deliverables",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "update the menu prices",
+              "owner": "Kiran",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "test the receipt printer",
+              "owner": "Kiran",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "leave the register unlocked",
+              "owner": "Liv",
+              "due": "",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Update the menu prices and test the receipt printer",
+              "owner": "Kiran",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Leave the register unlocked for you",
+              "owner": "Liv",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-17",
+          "category": "date confirmed later",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "photograph the west entrance sign",
+              "owner": "Elsie",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ],
+          "actual": [
+            {
+              "title": "Photograph the west entrance sign",
+              "owner": "Elsie",
+              "due": "",
+              "conflict": false
+            },
+            {
+              "title": "Get that done",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-18",
+          "category": "correction",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "reserve the freight elevator",
+              "owner": "Wes",
+              "due": "2026-12-25",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-19",
+          "category": "commitment",
+          "allCorrect": true,
+          "detected": 1
+        },
+        {
+          "id": "CB-20",
+          "category": "resolved reference",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "translate the bus stop notice into Somali",
+              "owner": "Keisha",
+              "due": "2026-12-28",
+              "conflict": false
+            }
+          ],
+          "actual": []
+        },
+        {
+          "id": "CB-21",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "sweep the storage bay",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Sweep the storage bay",
+              "owner": "Blake",
+              "due": "2026-12-24",
+              "conflict": false
+            },
+            {
+              "title": "Leave the name open until the supervisor confirms",
+              "owner": "",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-22",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [
+            {
+              "topic": "post the footfall chart",
+              "owner": "Yasmin",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Handle the weekly numbers",
+              "owner": "Yasmin",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-23",
+          "category": "owner and date conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "review the witness statements",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Review the witness statements",
+              "owner": "Sid",
+              "due": "2026-12-23",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-24",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "submit the compost pickup request",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Submit the compost pickup request",
+              "owner": "Jun",
+              "due": "2026-12-22",
+              "conflict": false
+            },
+            {
+              "title": "I",
+              "owner": "So",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-25",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "renew the staging permit",
+              "owner": "Neha",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Renew the staging permit",
+              "owner": "Neha",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-26",
+          "category": "owner conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "revise the audio guide script",
+              "owner": "",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Revise the audio guide script, no date yet",
+              "owner": "Eli",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-27",
+          "category": "date conflict",
+          "allCorrect": false,
+          "detected": 1,
+          "expected": [
+            {
+              "topic": "restore the missing thumbnails",
+              "owner": "Andie",
+              "due": "",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Keep Andie on the handoff to restore the missing thumbnails",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-28",
+          "category": "conflict and separate commitment",
+          "allCorrect": false,
+          "detected": 2,
+          "expected": [
+            {
+              "topic": "tape the loose floor mats",
+              "owner": "Anika",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "topic": "order the podium cable",
+              "owner": "",
+              "due": "2026-12-24",
+              "conflict": true
+            }
+          ],
+          "actual": [
+            {
+              "title": "Tape the loose floor mats",
+              "owner": "Anika",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "title": "Order the podium cable",
+              "owner": "Layla",
+              "due": "2026-12-24",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-29",
+          "category": "status only",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-30",
+          "category": "unaccepted proposal",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Sketch another layout for the welcome table",
+              "owner": "",
+              "due": "2026-12-23",
+              "conflict": false
+            },
+            {
+              "title": "Start yet",
+              "owner": "Nobody",
+              "due": "",
+              "conflict": false
+            }
+          ]
+        },
+        {
+          "id": "CB-31",
+          "category": "cancelled",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-32",
+          "category": "hypothetical",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-33",
+          "category": "ambiguous reference",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-34",
+          "category": "negated",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-35",
+          "category": "update only",
+          "allCorrect": true,
+          "detected": 0
+        },
+        {
+          "id": "CB-36",
+          "category": "retracted request",
+          "allCorrect": false,
+          "detected": 0,
+          "expected": [],
+          "actual": [
+            {
+              "title": "Duplicate the sign-in sheet before 's class",
+              "owner": "",
+              "due": "2026-12-22",
+              "conflict": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
