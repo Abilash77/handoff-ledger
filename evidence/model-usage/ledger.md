@@ -23,3 +23,5 @@ All delegated runs were Codex model calls within one entrant's workspace. They d
 V3.1 integration ran under gpt-6.2-sol. No new controlled paired runs were measured. The prior low/medium predicate trial is narrow evidence. A representative next comparison should start two fresh isolated Codex sessions with GPT-6.2 Sol medium and GPT-6.3 Astra high, use the same frozen context repair prompt and starting revision, and compare unseen assertions, correction count and elapsed time. Token and cost figures require recorded telemetry.
 
 [Final evidence review](../final-review.md) records the exact procedure for representative paired trials. The results remain pending.
+
+The subsequent [graph trial and keyboard check](../final-review.md#isolated-graph-trial-and-native-keyboard-check) used two isolated GPT-6.2 Sol agents at low and high effort. Both passed all 12,293 checks without logic corrections. This supports using low effort for that bounded task.

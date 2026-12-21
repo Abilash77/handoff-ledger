@@ -53,3 +53,17 @@ Use the existing [paired pilot](../docs/pilot/README.md) and [CSV](../docs/pilot
 ## Backup recovery checked in Chrome
 
 At both 390 px and 1366 px the browser journey reached the damaged-storage state, rejected a bad checksum, preserved the stored value until explicit confirmation, moved focus into the restore dialog and restored a valid snapshot. It checked the resulting storage and recovery notice. [Browser output](backup-browser.txt) · [Assertions](../scripts/flow.js). This verifies the recovery path on the v3.1 application. Full keyboard-only and assistive-technology checks remain open.
+
+## Isolated graph trial and native keyboard check
+
+Two fresh Codex agents received the identical prompt below. Neither saw the harness or the other answer. Both used GPT-6.2 Sol, one at low effort and one at high.
+
+> Controlled trial, no tools, no discussion. Return only a standalone JavaScript function scope(items, root, proposed) that takes records {id,deps:string[]} and returns sorted downstream IDs of root after replacing root's deps with proposed, or throws on any cycle or missing dependency anywhere. Exclude root, do not mutate inputs. Duplicate IDs must throw. Put function in final.
+
+The [replay](../scripts/graph-trial.mjs) normalizes answer formatting and uses a separate recursive oracle. Each arm passed 12,293 cases on its first attempt with zero logic corrections. These include every directed three-vertex graph with all root dependency replacements, plus duplicate IDs and dangling references. Timings were 576.7 ms for low and 518.1 ms for high for one harness run each. This includes assertions and serialization. It does not measure generation speed. Turn time and token usage were unavailable. [Raw replay results](graph-trial.txt)
+
+The lower effort sufficed for this bounded graph task. Both approaches use topological ordering followed by reachability. A second independent task and repeated samples would be needed for a broader model claim.
+
+[Native Chrome keyboard check](../scripts/keyboard.py) on the offline v3.1 HTML exercised Tab and Enter through Evidence and Backups, verified visible focus, and checked that Escape closed the restore dialog and returned focus. The test assigned a synthetic backup programmatically. The first harness attempt did not activate Enter and was corrected to issue a native keydown with carriage-return text. [Result](keyboard.txt). A full keyboard-only upload and screen-reader assessment remain open.
+
+Internal assessment **83/100**. Lifecycle 24, Codex 22, model 15, craft 14, originality 8. The additional point reflects a first-attempt controlled engineering trial. The pilot and official eligibility and rules are still pending.
